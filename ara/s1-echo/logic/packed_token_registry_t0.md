@@ -2,7 +2,8 @@
 
 Date: 2026-10-20
 Claim: S1-PACKED-TOKEN-REGISTRY-T0
-Status: preregistered; no empirical conclusion
+Status: T0 complete; mechanics supported, contextual memory partially supported;
+tree-specific semantic advantage unproven
 Seed: 20261020
 
 ## Question and ancestry
@@ -130,4 +131,61 @@ No automated claim of 'fruit/banana' hierarchy or symbolic-free semantics.
   function receives only the resulting distribution, not that identity. This
   evaluates aggregate contextual retrieval, not automatic unknown-phrase
   discovery from a single unlabelled sentence.
-- Status at launch: running data preparation; no quality conclusion yet.
+- Status at launch: running data preparation; no quality conclusion at launch.
+
+## Result: task 694
+
+Completed 2026-10-20 08:54:25 Asia/Shanghai, exit 0, 182.5 seconds. All three
+arms ran 10,000 updates, with 256->512 actual registered parameter rows in the
+two memory arms. Split sizes: 160,093 train / 20,049 valid / 19,858 test.
+All 512 pairs and 256 untrained-target triples had test context observations.
+Portable evidence: 8/8 SHA-256 checks passed locally; all model reload max-abs
+errors 0.0. Smoke verified nonzero gradients and optimizer-preserving growth.
+
+| Arm | Mean multiscale test JS | ID-free top1 at 16 leaves | top5 | Parameters |
+| --- | ---: | ---: | ---: | ---: |
+| compose_only | 0.00994706 | 15.625% | 38.086% | 3,087 |
+| packed_tree | 0.00315637 | 74.414% | 91.992% | 10,767 |
+| flat_table | 0.00317591 | 73.633% | 91.797% | 10,767 |
+| empirical context table | 0.00315575 | 74.414% | 91.992% | statistical reference |
+
+Frequency-only top1 is 1/512 (0.195%). Packed/flat top1 differ by only four
+units, without repeated-seed or sampling uncertainty analysis. The packed
+arm nearly reproduces the empirical context table: this is learned storage
+of context statistics, not evidence of new semantic abstraction. Fewer cells
+reduce identity resolution (packed top1 at 2/4/8 leaves: 2.441/19.141/53.320%).
+These figures do not establish useful semantic equivalence classes at coarse
+scales. One-cell JS around +/-1e-8 is float32 roundoff, not negative divergence
+or meaningful root compression.
+
+For triples, mean test JS using saved/reloaded prefix q_ab:
+
+- compose_only: 0.0312982.
+- packed_tree: 0.0286433; zero registered prefix corrections: 0.0359447;
+  shuffled stored prefix: 0.0508030.
+- flat_table: 0.0291804; zero registered prefix corrections: 0.0355809;
+  shuffled stored prefix: 0.0503834.
+
+This supports a limited contextual prediction role for the registered prefix.
+Triple prefix identity was supplied here; ID-free retrieval and recursive reuse
+were evaluated separately, NOT as a single blind retrieval->composition chain.
+Triple text can occur in background/pair data although triple targets were
+never optimized. Do not call this unseen-text or general semantic recursion.
+
+Old packed entries' mean test JS changed 0.00314039->0.00312766 after growth
+and continued replay (no mean deterioration at this endpoint). This does not
+prove absence of per-item forgetting or learning without replay. The original
+base field already saw all TRAIN sentences before registry growth; new rows
+are new registered units, not an online influx of unseen corpus data.
+
+Training telemetry retained 270W limit, peak observed temperature 59C (see
+wakes.jsonl for the actual sequence), peak CUDA allocation 275,814,400 bytes.
+Post-run snapshot: 45C, 1MiB, 0% utilization, 270W limit. Kernel journal access
+was insufficient to independently audit system NVIDIA Xid records. No CUDA
+exception was reported; stderr.log empty. No new task was started.
+
+Conclusion: the finite-budget registry mechanics and aggregate contextual
+lookup work; stored distributions can be reused by Pack. A matching ordinary
+table works almost as well. Tree superiority, autonomous concept discovery,
+end-to-end hidden retrieval followed by recursive generation, and seq2seq text
+quality remain open. Do not turn 74.4% contextual retrieval into '74.4% meaning'.
