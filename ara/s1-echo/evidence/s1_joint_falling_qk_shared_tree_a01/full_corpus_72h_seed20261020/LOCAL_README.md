@@ -9,9 +9,9 @@ The current files are a partial non-model mirror, not a completed experiment.
 Task 695 failed on a missing plotting dependency before creating the run root.
 Its separate taskd log is retained as infrastructure failure evidence.
 
-Task 696 has passed real-corpus smoke and full-corpus preparation. It is now
-running matched 10K-step controls with batch 4096, and will reset the main model for 72 wall-clock
-hours. Initial and 24 three-hour checkpoint files remain on io. Large corpus
+Task 696 has passed real-corpus smoke and full-corpus preparation. Matched
+10K-step controls completed, and the main model was reset for 72 wall-clock
+hours at 2026-10-21 01:20:57 Asia/Shanghai. Initial and 24 three-hour checkpoint files remain on io. Large corpus
 shards, sparse input arrays, and model checkpoints are excluded from this
 local mirror. Data audits and receipts identify their hashes and locations.
 
@@ -31,5 +31,13 @@ Full source SHA-256 matches the preregistered release. All four staged Python
 source hashes match local implementation commit 2ad5883.
 
 Heartbeat automation `qk` checks every 30 minutes, remaining quiet during
-unchanged normal operation. Formal 72-hour timing starts after the controls;
-there is no claimed three-hour formal checkpoint at the time of this mirror.
+unchanged normal operation. The initial formal checkpoint was remotely
+SHA-256 checked against its receipt; no three-hour formal checkpoint exists
+yet at this mirror. First 3h checkpoint is expected around October 21 04:21,
+and training ends around October 24 01:21, plus final evaluation time.
+
+At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
+6.1430605 / 6.2071200 / 6.3723969 / 6.3601933. The QK vs frozen-QK gain
+was 0.0640595, with record-bootstrap 95% interval [0.0549928, 0.0729121].
+Context top-1/top-5 did not improve over frozen QK. This is a single-seed
+context-prediction comparison, not language-generation evidence.
