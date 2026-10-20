@@ -32,8 +32,11 @@ source hashes match local implementation commit 2ad5883.
 
 Heartbeat automation `qk` checks every 30 minutes, remaining quiet during
 unchanged normal operation. The initial formal checkpoint was remotely
-SHA-256 checked against its receipt; no three-hour formal checkpoint exists
-yet at this mirror. First 3h checkpoint is expected around October 21 04:21,
+SHA-256 checked against its receipt. The 3h checkpoint was saved at October 21
+04:20:57 and independently SHA-256 checked: 18,897,717 bytes, exact reload.
+At 3h, validation NLL/PPL/top1/top5 = 6.0241352 / 413.2841 / 0.1116943 /
+0.2622070. Shallow READ NLL did not uniformly improve; no quality early stop.
+Next 6h checkpoint is expected around October 21 07:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
