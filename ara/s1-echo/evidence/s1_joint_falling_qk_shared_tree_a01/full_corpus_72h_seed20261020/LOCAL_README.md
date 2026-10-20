@@ -36,7 +36,13 @@ SHA-256 checked against its receipt. The 3h checkpoint was saved at October 21
 04:20:57 and independently SHA-256 checked: 18,897,717 bytes, exact reload.
 At 3h, validation NLL/PPL/top1/top5 = 6.0241352 / 413.2841 / 0.1116943 /
 0.2622070. Shallow READ NLL did not uniformly improve; no quality early stop.
-Next 6h checkpoint is expected around October 21 07:21,
+The 6h checkpoint was saved at October 21 07:20:57 and remotely SHA-256
+verified: 4a7d361efd6d7ebd40e390d7b002bd51a695a7fa893e809906f4de1e825dbf33.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 6h, validation NLL/PPL/top1/top5 = 6.0048639 / 405.3958 / 0.1119385 /
+0.2637939. Depths 0-6 worsened relative to 3h, while depths 7-8 improved.
+This remains context prediction, not sentence generation or all-scale success.
+Next 9h checkpoint is expected around October 21 10:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
