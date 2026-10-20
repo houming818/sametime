@@ -115,3 +115,19 @@ Supported conclusions must distinguish: working registry mechanics; useful
 held-out contextual memory; recursive transfer; semantic abstraction (not yet
 established). A flat-table tie is not evidence for a tree-specific advantage.
 No automated claim of 'fruit/banana' hierarchy or symbolic-free semantics.
+
+## Launch record
+
+- Preregistered implementation: 42918d2; io task 694.
+- Started 2026-10-20 08:51:23 Asia/Shanghai, six-hour safety timeout.
+- Frozen source directory: /tmp/packed-token-20261020-bYAUgwNC.
+- Output: evidence/s1_packed_token_registry_t0/formal_200k_seed20261020.
+- CPU numeric contracts passed (2 tests). Real-corpus preparation reached
+  200,000 accepted unique sentences at source cursor 203,960.
+- Existing host Python/Torch is reused; no package, clock or power changes.
+  Runtime versions and source hashes are recorded in contract.json.
+- Context queries are pooled by known evaluation phrase identity. The lookup
+  function receives only the resulting distribution, not that identity. This
+  evaluates aggregate contextual retrieval, not automatic unknown-phrase
+  discovery from a single unlabelled sentence.
+- Status at launch: running data preparation; no quality conclusion yet.
