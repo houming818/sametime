@@ -42,7 +42,13 @@ It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
 At 6h, validation NLL/PPL/top1/top5 = 6.0048639 / 405.3958 / 0.1119385 /
 0.2637939. Depths 0-6 worsened relative to 3h, while depths 7-8 improved.
 This remains context prediction, not sentence generation or all-scale success.
-Next 9h checkpoint is expected around October 21 10:21,
+The 9h checkpoint was saved at October 21 10:20:57 and remotely SHA-256
+verified: c95f58275bf2f560cb5285419b306113dfbef491b1611fcce628fe93a80b6cbe.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 9h, validation NLL/PPL/top1/top5 = 5.9962446 / 401.9166 / 0.1126709 /
+0.2641602. Depths 0-4 worsened relative to 6h, while depths 5-8 improved.
+The smaller recent NLL increments do not establish saturation or trigger a stop.
+Next 12h checkpoint is expected around October 21 13:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
