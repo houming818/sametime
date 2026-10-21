@@ -68,7 +68,14 @@ At 18h, validation NLL/PPL/top1/top5 = 5.9776008 / 394.4928 / 0.1120605 /
 Depths 0-5 worsened; depths 6-8 improved. No quality early stop.
 Interpretation correction: depth-0 READ is a shared unconditional background,
 not an input-dependent sentence root. Its NLL cannot diagnose sentence loss.
-Next 21h checkpoint is expected around October 21 22:21,
+The 21h checkpoint was saved at October 21 22:20:57 and remotely SHA-256
+verified: 8ead86512404e86d932f1b70928c34070c4d5388f69611a1222e0dd50cc929ec.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 21h, validation NLL/PPL/top1/top5 = 5.9744933 / 393.2688 / 0.1118164 /
+0.2652588. Top1 fell while NLL and top5 improved relative to 18h.
+Depths 0-4 worsened; depths 5-8 improved. No quality early stop.
+The later energy hypothesis has not changed the registered training contract.
+Next 24h checkpoint is expected around October 22 01:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
