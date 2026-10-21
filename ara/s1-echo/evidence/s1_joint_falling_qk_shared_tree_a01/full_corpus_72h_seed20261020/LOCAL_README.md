@@ -11,7 +11,9 @@ Its separate taskd log is retained as infrastructure failure evidence.
 
 Task 696 has passed real-corpus smoke and full-corpus preparation. Matched
 10K-step controls completed, and the main model was reset for 72 wall-clock
-hours at 2026-10-21 01:20:57 Asia/Shanghai. Initial and 24 three-hour checkpoint files remain on io. Large corpus
+hours at 2026-10-21 01:20:57 Asia/Shanghai. The initial checkpoint and 24 scheduled
+three-hour checkpoints are retained on io as they are produced. At 24h there
+are nine receipts: the initial checkpoint and eight timed checkpoints. Large corpus
 shards, sparse input arrays, and model checkpoints are excluded from this
 local mirror. Data audits and receipts identify their hashes and locations.
 
@@ -75,7 +77,13 @@ At 21h, validation NLL/PPL/top1/top5 = 5.9744933 / 393.2688 / 0.1118164 /
 0.2652588. Top1 fell while NLL and top5 improved relative to 18h.
 Depths 0-4 worsened; depths 5-8 improved. No quality early stop.
 The later energy hypothesis has not changed the registered training contract.
-Next 24h checkpoint is expected around October 22 01:21,
+The 24h checkpoint was saved at October 22 01:20:57 and remotely SHA-256
+verified: c836a0b835ffe8512efecc0a4c488c6c3a64086799589fc160b39628a942d9a7.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 24h, validation NLL/PPL/top1/top5 = 5.9703368 / 391.6376 / 0.1115723 /
+0.2655029. Top1 fell while NLL and top5 improved relative to 21h.
+Depths 0-6 worsened; depths 7-8 improved. No quality early stop.
+Next 27h checkpoint is expected around October 22 04:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
