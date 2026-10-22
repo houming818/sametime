@@ -95,8 +95,15 @@ It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
 At 30h, validation NLL/PPL/top1/top5 = 5.9654735 / 389.7375 / 0.1131592 /
 0.2650146. NLL improved slightly while top1 and top5 fell relative to 27h.
 Only depths 6 and 8 improved; other depths worsened. No quality early stop.
-There are eleven receipts, for the initial checkpoint and ten timed checkpoints.
-Next 33h checkpoint is expected around October 22 10:21,
+The 33h checkpoint was saved at October 22 10:20:57 and remotely SHA-256
+verified: 45854eba9a62851e9be4c8b642a1b16f9bfb1616d72c1a5219c5f9157e482780.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 33h, validation NLL/PPL/top1/top5 = 5.9627116 / 388.6626 / 0.1130371 /
+0.2664795. NLL and top5 improved while top1 fell slightly relative to 30h.
+Only depth 8 improved; depths 0-7 worsened. No quality early stop.
+The IDEA-005 recursive child-state proposal has not changed this run.
+There are twelve receipts, for the initial checkpoint and eleven timed checkpoints.
+Next 36h checkpoint is expected around October 22 13:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
