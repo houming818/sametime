@@ -122,8 +122,14 @@ It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
 At 42h, validation NLL/PPL/top1/top5 = 5.9601721 / 387.6768 / 0.1140137 /
 0.2683105. NLL and top5 improved while top1 fell relative to 39h.
 Only depth 8 improved; depths 0-7 worsened. No quality early stop.
-There are fifteen receipts, for the initial checkpoint and fourteen timed checkpoints.
-Next 45h checkpoint is expected around October 22 22:21,
+The 45h checkpoint was saved at October 22 22:20:57 and remotely SHA-256
+verified: 79a468196d2b7a5197051391c256533e3e06a0d93919010cdced0d3c77d799f1.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 45h, validation NLL/PPL/top1/top5 = 5.9602249 / 387.6973 / 0.1125488 /
+0.2673340. NLL was nearly unchanged; top1 and top5 fell relative to 42h.
+All depth NLLs rose slightly. No quality early stop or saturation claim.
+There are sixteen receipts, for the initial checkpoint and fifteen timed checkpoints.
+Next 48h checkpoint is expected around October 23 01:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
