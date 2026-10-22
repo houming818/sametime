@@ -102,8 +102,15 @@ At 33h, validation NLL/PPL/top1/top5 = 5.9627116 / 388.6626 / 0.1130371 /
 0.2664795. NLL and top5 improved while top1 fell slightly relative to 30h.
 Only depth 8 improved; depths 0-7 worsened. No quality early stop.
 The IDEA-005 recursive child-state proposal has not changed this run.
-There are twelve receipts, for the initial checkpoint and eleven timed checkpoints.
-Next 36h checkpoint is expected around October 22 13:21,
+The 36h checkpoint was saved at October 22 13:20:57 and remotely SHA-256
+verified: 24a6059b799761284f8b5719aec6f1b2524559e6ba9645accea08d37659b5a0a.
+It is 18,897,717 bytes; prediction reload error is zero and optimizer restored.
+At 36h, validation NLL/PPL/top1/top5 = 5.9630396 / 388.7901 / 0.1135254 /
+0.2663574. NLL/PPL and top5 regressed slightly while top1 improved relative to 33h.
+Depths 0,1,6 improved; other depths worsened. No quality early stop.
+Half of the 72h training budget is complete, not the whole experiment.
+There are thirteen receipts, for the initial checkpoint and twelve timed checkpoints.
+Next 39h checkpoint is expected around October 22 16:21,
 and training ends around October 24 01:21, plus final evaluation time.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
