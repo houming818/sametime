@@ -6,6 +6,8 @@ Claim：`S1-JOINT-FALLING-QK-SHARED-TREE-A01`。
 
 后续研究目标另记于 [IDEA-004：能量、可选槽与递归衰减](../../idea-vault/IDEA-004-energy-depth-slot-attenuation.zh.md)。该假设不改变本任务的预注册目标、训练配置、预算或停止规则，不作为本轮事后判定标准。
 
+2026-10-22 新候选另记于 [IDEA-005：父隐态矩阵展开与左右子隐态递归](../../idea-vault/IDEA-005-parent-matrix-child-expansion.zh.md)：一次矩阵计算生成两支隐态，再递归展开；与本轮固定 query 的 QK 概率路由不同。仅记录、待独立验证，不改变任务 696。
+
 ## 1. 已对齐的目标
 
 让单词和联合词汇的语料证据进入同一棵带参数的 TreeHeap。QK 在每个分支计算左右匹配，概率质量递归下坠形成 embedding；READ 使用同一棵树的背景。训练误差同时更新路由与背景参数。
