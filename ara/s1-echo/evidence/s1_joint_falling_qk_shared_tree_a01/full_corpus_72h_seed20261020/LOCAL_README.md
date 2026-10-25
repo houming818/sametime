@@ -1,11 +1,13 @@
-# Local mirror of the running A01 experiment
+# Local non-model archive of the completed A01 experiment
 
 Task: io nio-taskd 696. Code/preregistration commit: 2ad5883.
 
 Remote root:
 `/home/nio/log/holds/SameTime/ara/s1-echo/evidence/s1_joint_falling_qk_shared_tree_a01/full_corpus_72h_seed20261020`
 
-The current files are a partial non-model mirror, not a completed experiment.
+Task 696 is complete. This archive contains non-model evidence; model and
+corpus payloads remain on io. Final per-event NPZ files are retained locally
+but not staged in Git (each exceeds 100 MB); SHA256SUMS identifies them.
 Task 695 failed on a missing plotting dependency before creating the run root.
 Its separate taskd log is retained as infrastructure failure evidence.
 
@@ -142,8 +144,30 @@ At 51h, validation NLL/PPL/top1/top5 = 5.9585680 / 387.0555 / 0.1131592 /
 0.2680664. NLL and top1 improved while top5 fell slightly relative to 48h.
 Depths 7-8 improved; depths 0-6 worsened. No quality early stop.
 There are eighteen receipts, for the initial checkpoint and seventeen timed checkpoints.
-Next 54h checkpoint is expected around October 23 07:21,
-and training ends around October 24 01:21, plus final evaluation time.
+Final archive (2026-10-25): task 696 completed with exit 0 on October 24 01:33:29
+Asia/Shanghai. Formal training reached 259200.049918 seconds, step 2828354,
+11584937984 repeated events, cursor 34795094, and 221 completed B passes.
+The initial plus all 24 scheduled checkpoints exist; all 25 remote hashes
+match their receipts, with zero prediction reload difference and restored optimizers.
+Final checkpoint SHA-256:
+d20a72a3cdb82534eff50ec42054b67869adffcc60d3796f58ac8a0984adeb81.
+All 118 final non-model manifest entries passed local SHA-256 checks.
+81 JSON files and 11351 JSONL records parsed. Task 695 failure evidence remains.
+No large checkpoints, corpus shards, bin, npy, or sqlite payloads were fetched.
+
+Fixed 8192-event validation NLL at 72h: 5.955280127 (PPL 385.784964).
+The 48h-to-72h NLL improvement was only 0.005437698, with nonmonotonic steps.
+Full valid: 13058872 covered events, NLL 5.956606092, PPL 386.296841,
+top1 0.115348401, top5 0.267447755.
+Full test: 13069801 covered events, NLL 5.955501081, PPL 385.870215,
+top1 0.115485232, top5 0.267470331.
+Coverage remains approximately 74 percent; these are not all raw events.
+Formal audit took 259950.910069 seconds including final evaluation.
+The stage file remains formal_72h and periodic progress lags the final receipt
+by 23 steps; use summary and the 72h receipt for authoritative endpoint progress.
+The 72h result is context prediction, not translation or sentence generation.
+Only the 10K controls are budget-matched; no 72h cross-arm superiority claim.
+No new tasks were launched. The qk monitor is retired after this archive.
 
 At 10K matched updates, QK/frozen-QK/JS/hash validation NLL was
 6.1430605 / 6.2071200 / 6.3723969 / 6.3601933. The QK vs frozen-QK gain
