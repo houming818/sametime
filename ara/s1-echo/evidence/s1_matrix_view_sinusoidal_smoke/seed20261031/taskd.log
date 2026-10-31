@@ -1,0 +1,239 @@
+=== taskd run 697 2026-10-31T07:18:15Z ===
+=== cwd=/home/nio/log/holds/SameTime ===
+=== cmd=["python3", "/tmp/s1_matrix_view_sinusoidal_smoke_20261031.py", "--data", "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv", "--spm", "/home/nio/datasets/wmt_massive/sp_bpe_massive.model", "--out", "/home/nio/log/holds/SameTime/ara/s1-echo/evidence/s1_matrix_view_sinusoidal_smoke/seed20261031", "--steps", "300"] ===
+SOURCE_INDEX_MATRIX [[0, 0, 0, 0, 1, 2, 4, 7], [1, 1, 1, 1, 0, 3, 5, 6], [2, 2, 2, 2, 3, 0, 6, 5], [3, 3, 3, 3, 2, 1, 7, 4], [4, 4, 4, 4, 5, 6, 0, 3], [5, 5, 5, 5, 4, 7, 1, 2], [6, 6, 6, 6, 7, 4, 2, 1], [7, 7, 7, 7, 6, 5, 3, 0]]
+SIN_COS_COEFFICIENTS [[1.0, 1.0, 1.0, 1.0, 0.8414709568023682, 0.4794255495071411, 0.9689124226570129, 0.9921976923942566], [1.0, 1.0, 1.0, 1.0, 0.9092974066734314, 0.8414709568023682, 0.8775825500488281, 0.9689124226570129], [1.0, 1.0, 1.0, 1.0, 0.14112000167369843, 0.9974949955940247, 0.7316888570785522, 0.9305076003074646], [1.0, 1.0, 1.0, 1.0, -0.756802499294281, 0.9092974066734314, 0.5403023362159729, 0.8775825500488281], [1.0, 1.0, 1.0, 1.0, -0.9589242935180664, 0.5984721183776855, 0.3153223693370819, 0.8109630942344666], [1.0, 1.0, 1.0, 1.0, -0.279415488243103, 0.14112000167369843, 0.07073719799518585, 0.7316888570785522], [1.0, 1.0, 1.0, 1.0, 0.6569865942001343, -0.35078322887420654, -0.17824605107307434, 0.6409968733787537], [1.0, 1.0, 1.0, 1.0, 0.9893582463264465, -0.756802499294281, -0.416146844625473, 0.5403023362159729]]
+DATA {'train': 12000, 'valid': 1000, 'test': 1000} scanned 18702 device cuda
+/tmp/s1_matrix_view_sinusoidal_smoke_20261031.py:161: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(arm, "step", step + 1, "train_nll", float(loss), flush=True)
+original step 1 train_nll 10.377019882202148
+original step 101 train_nll 8.37926197052002
+original step 201 train_nll 7.636990070343018
+original step 300 train_nll 7.142129421234131
+matrix_constant step 1 train_nll 10.376132011413574
+matrix_constant step 101 train_nll 8.304021835327148
+matrix_constant step 201 train_nll 7.639984130859375
+matrix_constant step 300 train_nll 7.157007217407227
+matrix_sincos step 1 train_nll 10.375240325927734
+matrix_sincos step 101 train_nll 8.286277770996094
+matrix_sincos step 201 train_nll 7.637051582336426
+matrix_sincos step 300 train_nll 7.166110992431641
+{
+  "claim": "exploratory; no significance or architecture superiority claim",
+  "args": {
+    "data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "out": "/home/nio/log/holds/SameTime/ara/s1-echo/evidence/s1_matrix_view_sinusoidal_smoke/seed20261031",
+    "steps": 300,
+    "train_size": 12000,
+    "valid_size": 1000,
+    "test_size": 1000,
+    "batch": 64,
+    "dim": 32,
+    "seed": 20261031
+  },
+  "device": "cuda",
+  "torch": "2.12.0+cu130",
+  "spm_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+  "data_path": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+  "source_records_scanned": 18702,
+  "data_sha256": "3f4a5189a6b2f06a8a928165a69e119d6e0afe71ffece2bbe7c049ecef7a44df",
+  "split": "unique normalized English text sha256 modulo 100; 80/10/10",
+  "source_indices": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      4,
+      7
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      3,
+      5,
+      6
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      3,
+      0,
+      6,
+      5
+    ],
+    [
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      7,
+      4
+    ],
+    [
+      4,
+      4,
+      4,
+      4,
+      5,
+      6,
+      0,
+      3
+    ],
+    [
+      5,
+      5,
+      5,
+      5,
+      4,
+      7,
+      1,
+      2
+    ],
+    [
+      6,
+      6,
+      6,
+      6,
+      7,
+      4,
+      2,
+      1
+    ],
+    [
+      7,
+      7,
+      7,
+      7,
+      6,
+      5,
+      3,
+      0
+    ]
+  ],
+  "coefficients": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.8414709568023682,
+      0.4794255495071411,
+      0.9689124226570129,
+      0.9921976923942566
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9092974066734314,
+      0.8414709568023682,
+      0.8775825500488281,
+      0.9689124226570129
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.14112000167369843,
+      0.9974949955940247,
+      0.7316888570785522,
+      0.9305076003074646
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -0.756802499294281,
+      0.9092974066734314,
+      0.5403023362159729,
+      0.8775825500488281
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -0.9589242935180664,
+      0.5984721183776855,
+      0.3153223693370819,
+      0.8109630942344666
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -0.279415488243103,
+      0.14112000167369843,
+      0.07073719799518585,
+      0.7316888570785522
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.6569865942001343,
+      -0.35078322887420654,
+      -0.17824605107307434,
+      0.6409968733787537
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9893582463264465,
+      -0.756802499294281,
+      -0.416146844625473,
+      0.5403023362159729
+    ]
+  ],
+  "results": {
+    "original": {
+      "valid_nll": 8.3019437789917,
+      "valid_top1": 0.05400000140070915,
+      "test_nll": 8.236474990844727,
+      "test_top1": 0.08100000023841858,
+      "parameters": 2082080,
+      "seconds_including_eval": 1.0121740968897939,
+      "peak_gpu_bytes": 75275776
+    },
+    "matrix_constant": {
+      "valid_nll": 8.28903579711914,
+      "valid_top1": 0.05400000140070915,
+      "test_nll": 8.22146224975586,
+      "test_top1": 0.08100000023841858,
+      "parameters": 2082080,
+      "seconds_including_eval": 0.8013682761229575,
+      "peak_gpu_bytes": 76258816
+    },
+    "matrix_sincos": {
+      "valid_nll": 8.296757698059082,
+      "valid_top1": 0.05400000140070915,
+      "test_nll": 8.227787971496582,
+      "test_top1": 0.08100000023841858,
+      "parameters": 2082080,
+      "seconds_including_eval": 0.8417932740412652,
+      "peak_gpu_bytes": 75603456
+    }
+  },
+  "test_paired_delta_sincos_minus_original": -0.008686668239533901,
+  "test_paired_delta_sincos_minus_constant": 0.006326133385300636
+}
+=== status=done exit=0 elapsed=11.5s 2026-10-31T07:18:26Z ===
