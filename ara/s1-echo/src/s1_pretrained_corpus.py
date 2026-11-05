@@ -1,5 +1,6 @@
 """Streaming text-hash partition for tokenizer-aligned source windows."""
 import hashlib
+import json
 
 
 def prepare_windows(corpus, tokenizer, limits, width=8):
@@ -32,3 +33,12 @@ def prepare_windows(corpus, tokenizer, limits, width=8):
     if any(len(samples[key]) < limits[key] for key in samples):
         raise ValueError("insufficient unique valid records")
     return samples, scanned
+
+
+def fingerprint_windows(samples):
+    """Identify exact ordered token windows in each immutable split."""
+    fingerprints = {}
+    for name, windows in samples.items():
+        data = json.dumps(windows, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+        fingerprints[name] = hashlib.sha256(data).hexdigest()
+    return fingerprints

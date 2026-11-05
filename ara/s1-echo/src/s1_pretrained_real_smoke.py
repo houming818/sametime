@@ -46,8 +46,19 @@ def main():
     max_error = float((expected - actual).abs().max())
     if max_error != 0:
         raise RuntimeError("checkpoint output mismatch")
+    # Verify the next real-corpus GPU optimizer update, not only inference reload.
+    original_batch = inputs[:8]
+    for current_model, current_optimizer in ((model, optimizer), (restored, restored_optimizer)):
+        current_optimizer.zero_grad(set_to_none=True)
+        next_loss = F.cross_entropy(current_model(original_batch[:, :8], "sincos"), original_batch[:, 8])
+        next_loss.backward()
+        current_optimizer.step()
+    parameter_error = max(float((a - b).abs().max()) for a, b in zip(model.parameters(), restored.parameters()))
+    if parameter_error != 0:
+        raise RuntimeError("checkpoint next update mismatch")
     result = dict(scanned=scanned, sizes={k: len(v) for k, v in records.items()},
                   losses=losses, checkpoint_max_error=max_error, steps=3,
+                  resumed_next_update_max_error=parameter_error,
                   scope="integration only; arms not independently trained")
     (out / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result), flush=True)

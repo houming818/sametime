@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from s1_pretrained_corpus import prepare_windows
+from s1_pretrained_corpus import fingerprint_windows, prepare_windows
 
 
 class FakeTokenizer:
@@ -32,6 +32,12 @@ class CorpusTests(unittest.TestCase):
                              {"train": 3, "valid": 3, "test": 3})
             self.assertTrue(all(len(window) == 9 for values in data.values() for window in values))
             self.assertEqual(len({tuple(window) for values in data.values() for window in values}), 9)
+            fingerprints = fingerprint_windows(data)
+            self.assertEqual(len(set(fingerprints.values())), 3)
+            changed = {key: list(value) for key, value in data.items()}
+            changed["train"] = list(reversed(changed["train"]))
+            self.assertNotEqual(fingerprint_windows(changed)["train"], fingerprints["train"])
+            self.assertEqual(fingerprint_windows(changed)["valid"], fingerprints["valid"])
 
 
 if __name__ == "__main__":

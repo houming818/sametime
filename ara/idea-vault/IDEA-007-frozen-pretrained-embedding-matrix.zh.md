@@ -19,6 +19,8 @@
 
 离线 tokenizer 预检：snapshot `408d9bc410a388e1d9aef112a2daba955b945255` 的 MarianTokenizer 可加载，词表大小 65001，示例英文能编码；环境提示缺少推荐依赖 `sacremoses`，因此不能据此声称归一化与预训练完全一致。权重表形状及 ID 一致性仍待实测。
 
+当前 transformers MarianTokenizer 源码表明缺失 sacremoses 时标点归一化退化为恒等函数，且 SentencePiece ID 不可直接充当 Marian 词表 ID。io 的系统 pip 在读取 requests 的 dist-info 时遭遇权限错误，未对系统环境作安装或权限修改；正式版本必须固定实际归一化行为并测试，不应静默假定与模型默认预处理等价。
+
 同 snapshot 的 `pytorch_model.bin` 已用 `torch.load(weights_only=True)` 离线读取：shared、encoder 和 decoder 的 token embedding 条目形状均为 `(65001, 512)`，与 tokenizer 词表大小一致。形状匹配只是必要条件，并不能证明预处理、token ID 语义或权重与词表来源完全一致；尚需验证 revision 与冻结训练路径。
 
 进一步检查：这三个 embedding 张量逐元素相等，shared 表全为有限数。编码归一化及版本来源仍须单独核实；这不是训练 smoke。
