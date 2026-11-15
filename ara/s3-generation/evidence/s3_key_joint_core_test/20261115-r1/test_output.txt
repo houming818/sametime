@@ -1,0 +1,26 @@
+host: io
+python: Python 3.10.12
+torch: 2.12.0+cu130 (cuda available True; this test builds CPU tensors only)
+working directory: /home/nio/log/holds/SameTime/ara/s3-generation/src
+
+source sha256:
+  3b7411c53f7edc64d6677a2099d56718f2db9327fc2eed7f0aaff67b7274a995  test_key_joint_core.py
+  9d84201b19ddea02e551decbf00d1d62a0bf5b950d6774fd2a1bb08cd0a6dcad  s3_key_joint_core.py
+
+command:
+  python3 -m unittest test_key_joint_core -v
+
+output:
+test_bad_shape (test_key_joint_core.JointTransformTests) ... ok
+test_fixed_mixing_inverse (test_key_joint_core.JointTransformTests) ... ok
+test_shapes_and_gradients (test_key_joint_core.JointTransformTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.143s
+
+OK
+
+exit code: 0
+
+run by: Flash-01 (duty: 大副 / 施工), 2026-11-15
+no taskd job submitted; no GPU task started; test runs on CPU tensors
