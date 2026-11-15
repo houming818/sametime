@@ -1,0 +1,90 @@
+{
+  "status": "registered_before_run",
+  "schema_version": 1,
+  "task": "key_joint_short_gpu_verifications",
+  "registered_by": "Flash-01",
+  "registered_on": "2026-11-15",
+  "authorization": "engineer explicit instruction 2026-11-15; the Cen-01 signature line in bridge/tasks/2026-11-15-key-joint-gpu-verify/task.md is still outstanding and this run proceeds on the engineer instruction alone",
+  "preregistration_note": "All conditions below are fixed before any of these runs. Reaching or missing a condition is a recorded observation, not a verdict on a score formula and not authorization for the ten-day contract.",
+
+  "dataset": {
+    "source": "NioClean-ZHEN-S098-7M-v2",
+    "side": "en",
+    "split_rule": "reuse the 20261115-r1 splits exactly; no new split is created here",
+    "prior_limits_used_for_exclusion": {"train": 512, "valid": 128, "test": 128},
+    "train_pairs": 8192,
+    "valid_pairs": 512,
+    "test_pairs": 512,
+    "new_test_deferred": "a fresh untouched test requires the used_digests exclusion manifest first and is a separate task",
+    "tokens_per_side": 1
+  },
+
+  "tokenizer_embedding": {
+    "model": "Helsinki-NLP/opus-mt-en-zh",
+    "revision": "408d9bc410a388e1d9aef112a2daba955b945255",
+    "frozen": true,
+    "embedding_dim": 512,
+    "combined_dim": 1024,
+    "key_count": 4
+  },
+
+  "verifications": {
+    "interrupt_resume": {
+      "script": "s3_key_joint_resume_gpu.py",
+      "arm": "qk_keys",
+      "steps": 20000,
+      "interrupt_at_step": 10000,
+      "segment_checkpoint_seconds": 5,
+      "mechanism": "phase segment trains 0 -> steps in a child process with checkpoint_seconds=segment_checkpoint_seconds, the parent waits for the first periodic checkpoint then SIGKILLs the child so the exit is abnormal and the save is mid-run; phase resume restores that checkpoint and continues to steps; phase baseline trains 0 -> steps uninterrupted",
+      "pass_condition": "max_abs_diff between baseline and resumed fixed-probe predictions == 0",
+      "pass_rationale": "train_arm seeds the batch generator with seed + step, so both runs draw identical batches; optimizer state must come from the checkpoint, and resume additionally refuses any restored step outside (0, steps) so a finished run cannot masquerade as an interruption",
+      "on_fail": "record and review; do not declare the runner invalid automatically",
+      "revision_note": "taskd 727 produced no result: it failed before any comparison because the parent checked the child exit status before the checkpoint file, and because segment_checkpoint_seconds was absent so the only save landed on end_step, which is not an interruption. This revision adds segment_checkpoint_seconds=5 and reorders that check. No threshold, split, budget or pass condition changed, and no result had been observed when it changed."
+    },
+    "attention_grad": {
+      "script": "s3_key_joint_attn_grad_probe.py",
+      "arms": ["qk_keys", "qk_quadratic"],
+      "steps": 20000,
+      "log_every": 500,
+      "pass_condition": null,
+      "report": ["logit grad norm finite at every logged step", "fraction of logged steps with nonzero norm", "distribution of norms"],
+      "note": "registered as measurement only; a zero norm at some steps is a recordable phenomenon (branch saturation), not a failure"
+    },
+    "shuffle_weight": {
+      "script": "s3_key_joint_shuffle_weight_eval.py",
+      "kind": "read-only evaluation on the checkpoints left by taskd 726",
+      "arms": ["qk_keys", "qk_quadratic"],
+      "pass_condition": null,
+      "report": ["test top-1 with original weights", "test top-1 with within-batch permuted weights", "paired difference and 95% CI, record-cluster bootstrap, 2000 resamples, seed 20261115"],
+      "out_of_distribution_note": "permuting weights is an off-manifold intervention on a trained checkpoint; register it as an intervention and state the OOD limit, not as a trained arm"
+    }
+  },
+
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0,
+    "batch_size": 8,
+    "seed": 20261115,
+    "batch_seed_offset": 1,
+    "checkpoint_seconds": 1800,
+    "early_stopping": false,
+    "objective": "mse + echo_ce (frozen-table cosine logits, temperature 0.1)",
+    "no_quality_early_stop": true
+  },
+
+  "safety": {
+    "gpu_power_limit_w": 270,
+    "taskd_timeout_sec": 3600,
+    "no_ten_day_training": true,
+    "no_modification_of_archived_scripts": [
+      "s3_key_joint_core.py",
+      "s3_key_joint_train_loop.py",
+      "s3_key_joint_gpu_gate.py",
+      "s3_key_joint_medium_gate.py"
+    ],
+    "reason": "their SHA-256 values are recorded in the 726 summary and editing them would break the audit"
+  },
+
+  "evidence_root": "ara/s3-generation/evidence/s3_key_joint_gpu_verify/"
+}

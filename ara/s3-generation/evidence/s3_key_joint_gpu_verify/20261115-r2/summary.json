@@ -1,0 +1,59 @@
+{
+  "split_hashes": {
+    "train": "b50f5c0684f7f38e18c5c0e0806cc970656dcd6bf2316e1803d18ef99523e921",
+    "valid": "617a1a3a500706d86b88f961b5bc3bd8b105e772ed6a418d074ce14d3a4f0cbd",
+    "test": "567a5cc2c8bd3e70fe70dde519776827489cb537576e22bd4987b37c683ab9fb"
+  },
+  "prior_digests": 768,
+  "scanned": 10887,
+  "health_start": {
+    "power_limit_w": 270.0,
+    "power_draw_w": 40.78,
+    "temperature_c": 33.0,
+    "memory_mib": 4.0,
+    "utilization_percent": 0.0
+  },
+  "source_sha256": {
+    "s3_key_joint_resume_gpu.py": "afc0fca3214e37d08b9bdebd87448f359d9caee84c03b3d17bde912d857ceb5c",
+    "s3_key_joint_core.py": "9d84201b19ddea02e551decbf00d1d62a0bf5b950d6774fd2a1bb08cd0a6dcad",
+    "s3_key_joint_train_loop.py": "6dc79b9e24159c93717904ca7837aed47ef6e7c3070332c62efcff4c498df7c1",
+    "key_conditioned_joint_gpu_verify.config.json": "8175feac7ce9128a0c3955908ff83d1026e496154b20ce2f538ee297ecfe45c4"
+  },
+  "phase": "all",
+  "result": {
+    "phase": "all",
+    "config_status": "registered_before_run",
+    "baseline": {
+      "phase": "baseline",
+      "checkpoint": "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_gpu_verify/20261115-r2/baseline.pt"
+    },
+    "interruption": {
+      "child_returncode": -9,
+      "killed_by": "SIGKILL",
+      "checkpoint": "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_gpu_verify/20261115-r2/segment.pt",
+      "waited_after_first_save_sec": 3.107
+    },
+    "resume": {
+      "phase": "resume",
+      "restored_step": 1738,
+      "checkpoint": "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_gpu_verify/20261115-r2/resumed.pt"
+    },
+    "compare": {
+      "phase": "compare",
+      "baseline_step": 20000,
+      "resumed_step": 20000,
+      "probe_records": 256,
+      "max_abs_diff": 0.0,
+      "pass_condition": "max_abs_diff == 0",
+      "passed": true
+    }
+  },
+  "health_end": {
+    "power_limit_w": 270.0,
+    "power_draw_w": 209.01,
+    "temperature_c": 62.0,
+    "memory_mib": 820.0,
+    "utilization_percent": 3.0
+  },
+  "status": "completed_pending_independent_review"
+}

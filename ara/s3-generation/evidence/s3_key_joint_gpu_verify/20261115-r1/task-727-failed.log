@@ -1,0 +1,18 @@
+=== taskd run 727 2026-11-15T14:54:12Z ===
+=== cwd=/home/nio/log/holds/SameTime ===
+=== cmd=["python3", "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_resume_gpu.py", "--snapshot", "/home/nio/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-en-zh/snapshots/408d9bc410a388e1d9aef112a2daba955b945255", "--corpus", "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv", "--config", "/home/nio/log/holds/SameTime/ara/s3-generation/logic/key_conditioned_joint_gpu_verify.config.json", "--out", "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_gpu_verify/20261115-r1", "--phase", "all"] ===
+/usr/local/lib/python3.10/dist-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+/usr/local/lib/python3.10/dist-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+Traceback (most recent call last):
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_resume_gpu.py", line 243, in <module>
+    main()
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_resume_gpu.py", line 228, in main
+    result = phase_all(cfg, embedding, splits, args)
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_resume_gpu.py", line 191, in phase_all
+    out["interruption"] = spawn_and_kill_segment(args)
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_resume_gpu.py", line 177, in spawn_and_kill_segment
+    raise RuntimeError("segment produced no checkpoint before the wait expired")
+RuntimeError: segment produced no checkpoint before the wait expired
+=== status=failed exit=1 elapsed=151.9s 2026-11-15T14:56:44Z ===
