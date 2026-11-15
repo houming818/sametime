@@ -1,0 +1,184 @@
+{
+  "kind": "paired_reanalysis_of_stored_medium_gate_evidence",
+  "source_summary": "evidence/s3_key_joint_medium_gate/20261115-r1/summary.json",
+  "source_status": "completed_pending_independent_review",
+  "reference_arm": "identity",
+  "split": "test",
+  "method": "cluster bootstrap over source records; tokens 2i and 2i+1 belong to record i because evaluate() flattens [512, 2]",
+  "document_level_clustering": "unverified: select_pairs has no document id, so records from one source document cannot be grouped",
+  "token_level": {
+    "fixed_mix": {
+      "point_estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "units": 1024,
+      "group_size": 1,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "uniform_keys": {
+      "point_estimate": 0.0009765625,
+      "ci95": [
+        0.0,
+        0.0029296875
+      ],
+      "units": 1024,
+      "group_size": 1,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "qk_keys": {
+      "point_estimate": 0.0009765625,
+      "ci95": [
+        0.0,
+        0.0029296875
+      ],
+      "units": 1024,
+      "group_size": 1,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "qk_quadratic": {
+      "point_estimate": 0.0009765625,
+      "ci95": [
+        0.0,
+        0.0029296875
+      ],
+      "units": 1024,
+      "group_size": 1,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    }
+  },
+  "record_cluster_level": {
+    "fixed_mix": {
+      "point_estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "units": 512,
+      "group_size": 2,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "uniform_keys": {
+      "point_estimate": 0.0009765625,
+      "ci95": [
+        0.0,
+        0.0029296875
+      ],
+      "units": 512,
+      "group_size": 2,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "qk_keys": {
+      "point_estimate": 0.0009765625,
+      "ci95": [
+        0.0,
+        0.0029296875
+      ],
+      "units": 512,
+      "group_size": 2,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "qk_quadratic": {
+      "point_estimate": 0.0009765625,
+      "ci95": [
+        0.0,
+        0.0029296875
+      ],
+      "units": 512,
+      "group_size": 2,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    }
+  },
+  "capacity_matched_pair": {
+    "arms": [
+      "uniform_keys",
+      "qk_quadratic"
+    ],
+    "trainable_parameters": [
+      6293504,
+      6293504
+    ],
+    "same_key_init_and_reader": true,
+    "differs_only_in_weighting": "equal weights vs input-dependent score",
+    "token_level": {
+      "point_estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "units": 1024,
+      "group_size": 1,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    },
+    "record_cluster_level": {
+      "point_estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "units": 512,
+      "group_size": 2,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    }
+  },
+  "notes": [
+    "original token-level intervals in summary.json are kept unchanged",
+    "single seed, one token per side, ceiling-level accuracy",
+    "non-uniform attention is not evidence that selection is useful"
+  ],
+  "capacity_mismatched_pair": {
+    "arms": [
+      "qk_keys",
+      "qk_quadratic"
+    ],
+    "trainable_parameters": [
+      8390656,
+      6293504
+    ],
+    "warning": "parameter counts differ, so a difference cannot be attributed to the score formula alone",
+    "record_cluster_level": {
+      "point_estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "units": 512,
+      "group_size": 2,
+      "tokens": 1024,
+      "resamples": 2000,
+      "seed": 20261115,
+      "excludes_zero": false
+    }
+  }
+}
