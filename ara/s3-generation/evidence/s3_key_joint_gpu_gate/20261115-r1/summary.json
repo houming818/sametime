@@ -1,0 +1,114 @@
+{
+  "kind": "engineering_gate_not_ten_day_formal",
+  "steps_per_arm": 10000,
+  "scanned": 1273,
+  "split_hashes": {
+    "train": "a596d81521377b14b343db2e0ad220e917a98a8c4c57e8e29a859ced3988f9e1",
+    "valid": "1e7c950dfb789d05ffa241775287ddbed1010033cd3146b08429e6fc13cf3a0f",
+    "test": "643e8f9f5815a5eaa270d43cfdcdc6ec659edd951550021469894edffcb87a41"
+  },
+  "arms": {
+    "identity": {
+      "steps": 10000,
+      "valid_top1": 1.0,
+      "valid_rmse": 0.09309756755828857,
+      "reload_max_abs": 0.0,
+      "progress": [
+        {
+          "step": 10000,
+          "elapsed": 21.920607189182192,
+          "mse": 0.01115117035806179,
+          "echo_ce": 4.010924339294434,
+          "health": {
+            "power_limit_w": 270.0,
+            "power_draw_w": 266.69,
+            "temperature_c": 65.0,
+            "memory_mib": 830.0,
+            "utilization_percent": 31.0
+          }
+        }
+      ],
+      "trainable_parameters": 2099200
+    },
+    "fixed_mix": {
+      "steps": 10000,
+      "valid_top1": 1.0,
+      "valid_rmse": 0.09435445070266724,
+      "reload_max_abs": 0.0,
+      "progress": [
+        {
+          "step": 10000,
+          "elapsed": 17.154936361592263,
+          "mse": 0.011575937271118164,
+          "echo_ce": 4.016833305358887,
+          "health": {
+            "power_limit_w": 270.0,
+            "power_draw_w": 269.12,
+            "temperature_c": 63.0,
+            "memory_mib": 884.0,
+            "utilization_percent": 64.0
+          }
+        }
+      ],
+      "trainable_parameters": 2099200
+    },
+    "uniform_keys": {
+      "steps": 10000,
+      "valid_top1": 0.99609375,
+      "valid_rmse": 0.1587231457233429,
+      "reload_max_abs": 0.0,
+      "progress": [
+        {
+          "step": 10000,
+          "elapsed": 26.20972787681967,
+          "mse": 0.04031777381896973,
+          "echo_ce": 4.137823104858398,
+          "health": {
+            "power_limit_w": 270.0,
+            "power_draw_w": 269.6,
+            "temperature_c": 63.0,
+            "memory_mib": 956.0,
+            "utilization_percent": 73.0
+          }
+        }
+      ],
+      "trainable_parameters": 6293504
+    },
+    "qk_keys": {
+      "steps": 10000,
+      "valid_top1": 0.99609375,
+      "valid_rmse": 0.15783454477787018,
+      "reload_max_abs": 0.0,
+      "progress": [
+        {
+          "step": 10000,
+          "elapsed": 33.55561541393399,
+          "mse": 0.03887905180454254,
+          "echo_ce": 4.1313042640686035,
+          "health": {
+            "power_limit_w": 270.0,
+            "power_draw_w": 268.98,
+            "temperature_c": 63.0,
+            "memory_mib": 980.0,
+            "utilization_percent": 64.0
+          }
+        }
+      ],
+      "trainable_parameters": 8390656
+    }
+  },
+  "source_sha256": {
+    "s3_key_joint_gpu_gate.py": "3ca0120a4e066ae0a37425af8d6c61253a8279f0a79eeda337cf640f14504ad1",
+    "s3_key_joint_core.py": "468f8096baedcebc212a283d2fd3b57aaafe551c5555f710c1d3b9ccb8a4426b",
+    "s3_key_joint_train_loop.py": "6dc79b9e24159c93717904ca7837aed47ef6e7c3070332c62efcff4c498df7c1"
+  },
+  "limitations": [
+    "512 training pairs only",
+    "validation overlaps prior smoke",
+    "test not evaluated",
+    "no independent review",
+    "no matched-capacity control"
+  ],
+  "status": "completed_engineering_gate",
+  "finished_unix": 1794737563.04288
+}

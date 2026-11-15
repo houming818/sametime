@@ -1,0 +1,14 @@
+=== taskd run 724 2026-11-15T11:29:46Z ===
+=== cwd=/home/nio/log/holds/SameTime ===
+=== cmd=["python3", "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_medium_gate.py", "--snapshot", "/home/nio/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-en-zh/snapshots/408d9bc410a388e1d9aef112a2daba955b945255", "--corpus", "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv", "--config", "/home/nio/log/holds/SameTime/ara/s3-generation/logic/key_conditioned_joint_echo_medium_gate.config.json", "--out", "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_medium_gate/preflight-20261115", "--preflight"] ===
+/usr/local/lib/python3.10/dist-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+Traceback (most recent call last):
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_medium_gate.py", line 280, in <module>
+    main()
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_medium_gate.py", line 162, in main
+    splits, split_hashes, prior_set, scanned = build_splits(cfg, tokenizer, args.corpus)
+  File "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_medium_gate.py", line 130, in build_splits
+    raise RuntimeError(f"split overlaps prior runs: {overlap}")
+RuntimeError: split overlaps prior runs: {'train': 512, 'valid': 128, 'test': 128}
+=== status=failed exit=1 elapsed=4.8s 2026-11-15T11:29:51Z ===

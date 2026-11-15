@@ -1,0 +1,10 @@
+=== taskd run 721 2026-11-15T10:10:59Z ===
+=== cwd=/home/nio/log/holds/SameTime ===
+=== cmd=["python3", "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_gpu_gate.py", "--snapshot", "/home/nio/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-en-zh/snapshots/408d9bc410a388e1d9aef112a2daba955b945255", "--corpus", "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv", "--out", "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_gpu_gate/20261115-r1", "--steps", "10000"] ===
+/usr/local/lib/python3.10/dist-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+{"arm": "identity", "step": 10000, "elapsed": 21.920607189182192, "mse": 0.01115117035806179, "echo_ce": 4.010924339294434, "health": {"power_limit_w": 270.0, "power_draw_w": 266.69, "temperature_c": 65.0, "memory_mib": 830.0, "utilization_percent": 31.0}}
+{"arm": "fixed_mix", "step": 10000, "elapsed": 17.154936361592263, "mse": 0.011575937271118164, "echo_ce": 4.016833305358887, "health": {"power_limit_w": 270.0, "power_draw_w": 269.12, "temperature_c": 63.0, "memory_mib": 884.0, "utilization_percent": 64.0}}
+{"arm": "uniform_keys", "step": 10000, "elapsed": 26.20972787681967, "mse": 0.04031777381896973, "echo_ce": 4.137823104858398, "health": {"power_limit_w": 270.0, "power_draw_w": 269.6, "temperature_c": 63.0, "memory_mib": 956.0, "utilization_percent": 73.0}}
+{"arm": "qk_keys", "step": 10000, "elapsed": 33.55561541393399, "mse": 0.03887905180454254, "echo_ce": 4.1313042640686035, "health": {"power_limit_w": 270.0, "power_draw_w": 268.98, "temperature_c": 63.0, "memory_mib": 980.0, "utilization_percent": 64.0}}
+=== status=done exit=0 elapsed=104.5s 2026-11-15T10:12:43Z ===

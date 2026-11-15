@@ -1,0 +1,14 @@
+{
+  "status": "proposed_not_executable",
+  "schema_version": 1,
+  "task": "single_layer_joint_transform_token_echo_smoke",
+  "dataset": {"source": "NioClean-ZHEN-S098-7M-v2", "side": "en", "split_unit": "source_text_before_windows", "train_pairs": 512, "valid_pairs": 128, "test_pairs": 128, "tokens_per_side": 1},
+  "tokenizer_embedding": {"model": "Helsinki-NLP/opus-mt-en-zh", "revision": "408d9bc410a388e1d9aef112a2daba955b945255", "frozen": true, "embedding_dim": 512, "hidden_dim": 512, "projection": "none", "exclude_special_tokens": true},
+  "model": {"combined_dim": 1024, "key_count": 4, "key_init": "identity_plus_0.01_seeded_standard_normal", "key_trainable": false, "score": "x_transpose_K_x_over_sqrt_1024", "attention": "softmax_across_keys"},
+  "arms": ["identity", "fixed_mix", "uniform_keys", "qk_keys"],
+  "inverse_conditions": ["with_weights_linear_solve", "without_weights_trained_mlp"],
+  "reader": {"inverse_mlp_dims": [1024, 1024, 1024], "activation": "gelu", "echo": "frozen_embedding_cosine_nearest_neighbor", "top_k": [1, 5]},
+  "training": {"optimizer": "AdamW", "learning_rate": 0.001, "batch_size": 8, "steps_per_arm": 100, "early_stopping": false, "seed": 20261115},
+  "safety": {"gpu_power_limit_w": 270, "preflight_required": true, "no_automatic_followup_training": true},
+  "evidence_root": "ara/s3-generation/evidence/s3_key_conditioned_joint_echo_smoke/"
+}

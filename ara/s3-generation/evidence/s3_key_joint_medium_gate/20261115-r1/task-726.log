@@ -1,0 +1,17 @@
+=== taskd run 726 2026-11-15T11:39:50Z ===
+=== cwd=/home/nio/log/holds/SameTime ===
+=== cmd=["python3", "/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_key_joint_medium_gate.py", "--snapshot", "/home/nio/.cache/huggingface/hub/models--Helsinki-NLP--opus-mt-en-zh/snapshots/408d9bc410a388e1d9aef112a2daba955b945255", "--corpus", "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv", "--config", "/home/nio/log/holds/SameTime/ara/s3-generation/logic/key_conditioned_joint_echo_medium_gate.config.json", "--out", "/home/nio/log/holds/SameTime/ara/s3-generation/evidence/s3_key_joint_medium_gate/20261115-r1"] ===
+/usr/local/lib/python3.10/dist-packages/transformers/models/marian/tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+{"arm": "identity", "step": 50000, "elapsed": 93.40848995000124, "mse": 0.01781352609395981, "echo_ce": 4.205782890319824, "health": {"power_limit_w": 270.0, "power_draw_w": 266.66, "temperature_c": 65.0, "memory_mib": 830.0, "utilization_percent": 44.0}}
+{"arm_done": "identity", "valid_top1": 0.9951171875, "test_top1": 0.994140625, "seconds": 93.796}
+{"arm": "fixed_mix", "step": 50000, "elapsed": 94.36821060208604, "mse": 0.01832718774676323, "echo_ce": 4.216379165649414, "health": {"power_limit_w": 270.0, "power_draw_w": 236.97, "temperature_c": 63.0, "memory_mib": 830.0, "utilization_percent": 39.0}}
+{"arm_done": "fixed_mix", "valid_top1": 0.994140625, "test_top1": 0.994140625, "seconds": 94.745}
+{"arm": "uniform_keys", "step": 50000, "elapsed": 149.40944145433605, "mse": 0.03882862627506256, "echo_ce": 4.351318836212158, "health": {"power_limit_w": 270.0, "power_draw_w": 269.53, "temperature_c": 68.0, "memory_mib": 898.0, "utilization_percent": 47.0}}
+{"arm_done": "uniform_keys", "valid_top1": 0.9951171875, "test_top1": 0.9951171875, "seconds": 149.89}
+{"arm": "qk_keys", "step": 50000, "elapsed": 187.87787217879668, "mse": 0.03674197569489479, "echo_ce": 4.3368377685546875, "health": {"power_limit_w": 270.0, "power_draw_w": 268.84, "temperature_c": 68.0, "memory_mib": 946.0, "utilization_percent": 58.0}}
+{"arm_done": "qk_keys", "valid_top1": 0.994140625, "test_top1": 0.9951171875, "seconds": 188.401}
+{"arm": "qk_quadratic", "step": 50000, "elapsed": 151.8319726008922, "mse": 0.03922528028488159, "echo_ce": 4.350451469421387, "health": {"power_limit_w": 270.0, "power_draw_w": 266.1, "temperature_c": 69.0, "memory_mib": 898.0, "utilization_percent": 45.0}}
+{"arm_done": "qk_quadratic", "valid_top1": 0.9951171875, "test_top1": 0.9951171875, "seconds": 152.329}
+{"status": "completed_pending_independent_review", "paired_vs_identity_on_test": {"fixed_mix": {"mean_diff": 0.0, "ci95": [0.0, 0.0], "n": 1024, "arm_only_right": 0, "ref_only_right": 0}, "uniform_keys": {"mean_diff": 0.0009765625, "ci95": [0.0, 0.0029296875], "n": 1024, "arm_only_right": 1, "ref_only_right": 0}, "qk_keys": {"mean_diff": 0.0009765625, "ci95": [0.0, 0.0029296875], "n": 1024, "arm_only_right": 1, "ref_only_right": 0}, "qk_quadratic": {"mean_diff": 0.0009765625, "ci95": [0.0, 0.0029296875], "n": 1024, "arm_only_right": 1, "ref_only_right": 0}}, "attention_threshold_check": {"identity": null, "fixed_mix": null, "uniform_keys": false, "qk_keys": true, "qk_quadratic": true}}
+=== status=done exit=0 elapsed=686.3s 2026-11-15T11:51:16Z ===

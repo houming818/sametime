@@ -1,0 +1,96 @@
+{
+  "kind": "medium_gate_not_ten_day_formal",
+  "config_path": "/home/nio/log/holds/SameTime/ara/s3-generation/logic/key_conditioned_joint_echo_medium_gate.config.json",
+  "config_status": "registered_not_yet_run",
+  "registered_thresholds": {
+    "attention_nonuniform_std_within": 0.001,
+    "threshold_kind": "preregistered_diagnostic",
+    "threshold_note": "Owner 2026-11-15: 1e-3 is a registered diagnostic line, not a mathematical standard. Non-uniform weights do not by themselves show that selection is useful; input-to-input weight variation, gradient norms and the paired comparison against uniform_keys must be reported alongside it. Not reaching it records a result and triggers review, not rejection of a formula."
+  },
+  "split_hashes": {
+    "train": "b50f5c0684f7f38e18c5c0e0806cc970656dcd6bf2316e1803d18ef99523e921",
+    "valid": "617a1a3a500706d86b88f961b5bc3bd8b105e772ed6a418d074ce14d3a4f0cbd",
+    "test": "567a5cc2c8bd3e70fe70dde519776827489cb537576e22bd4987b37c683ab9fb"
+  },
+  "prior_run_digest_count": 768,
+  "overlap_with_prior_runs": 0,
+  "scanned": 10887,
+  "data_seconds": 0.953,
+  "source_sha256": {
+    "s3_key_joint_medium_gate.py": "ab501344400fe2cdd768b9563e668aed6a4889cacbdf0f43804bf4a1ec73ecc7",
+    "s3_key_joint_core.py": "9d84201b19ddea02e551decbf00d1d62a0bf5b950d6774fd2a1bb08cd0a6dcad",
+    "s3_key_joint_train_loop.py": "6dc79b9e24159c93717904ca7837aed47ef6e7c3070332c62efcff4c498df7c1",
+    "key_conditioned_joint_echo_medium_gate.config.json": "a93f8e4674db1823d028f1e6a09a22a5baecbf106293036d4808f3770d40d237"
+  },
+  "config_sha256": "a93f8e4674db1823d028f1e6a09a22a5baecbf106293036d4808f3770d40d237",
+  "health_start": {
+    "power_limit_w": 270.0,
+    "power_draw_w": 40.43,
+    "temperature_c": 31.0,
+    "memory_mib": 4.0,
+    "utilization_percent": 0.0
+  },
+  "status": "preflight_complete",
+  "arms": {
+    "identity": {
+      "trainable_parameters": 2099200,
+      "valid_top1_probe": 0.0,
+      "attention": null,
+      "attention_non_inert": null
+    },
+    "fixed_mix": {
+      "trainable_parameters": 2099200,
+      "valid_top1_probe": 0.0,
+      "attention": null,
+      "attention_non_inert": null
+    },
+    "uniform_keys": {
+      "trainable_parameters": 6293504,
+      "valid_top1_probe": 0.0,
+      "attention": {
+        "weight_mean": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "std_within_sample": 0.0,
+        "std_across_inputs": 0.0,
+        "entropy": 1.3862943649291992
+      },
+      "attention_non_inert": false
+    },
+    "qk_keys": {
+      "trainable_parameters": 8390656,
+      "valid_top1_probe": 0.0,
+      "attention": {
+        "weight_mean": [
+          0.250004,
+          0.25,
+          0.249998,
+          0.249999
+        ],
+        "std_within_sample": 3.365173142810818e-06,
+        "std_across_inputs": 1.963043359864969e-06,
+        "entropy": 1.3862943649291992
+      },
+      "attention_non_inert": false
+    },
+    "qk_quadratic": {
+      "trainable_parameters": 6293504,
+      "valid_top1_probe": 0.0,
+      "attention": {
+        "weight_mean": [
+          0.249961,
+          0.249726,
+          0.25011,
+          0.250203
+        ],
+        "std_within_sample": 0.0004342799657024443,
+        "std_across_inputs": 0.0004493463784456253,
+        "entropy": 1.3862924575805664
+      },
+      "attention_non_inert": false
+    }
+  }
+}

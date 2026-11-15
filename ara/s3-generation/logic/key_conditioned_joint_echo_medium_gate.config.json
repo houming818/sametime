@@ -1,0 +1,89 @@
+{
+  "status": "registered_not_yet_run",
+  "schema_version": 1,
+  "task": "single_layer_joint_transform_medium_gate",
+  "registered_by": "Flash-01",
+  "registered_on": "2026-11-15",
+  "preregistration_note": "All thresholds, budgets and splits below are fixed before any run of this config. Reaching or missing a threshold is a recorded observation, not a verdict on either score formula. Owner correction 2026-11-15: near-uniform attention, an echo score of 0.23 under one reader, and frozen-matrix placeholders are observations under their own settings, not general conclusions.",
+
+  "dataset": {
+    "source": "NioClean-ZHEN-S098-7M-v2",
+    "side": "en",
+    "split_unit": "source_text_before_windows",
+    "split_rule": "sha256(normalized_text) bucket mod 100: test<10, valid<20, train>=20; one token pair per record",
+    "prior_runs_excluded": ["smoke 20261115-r2", "gpu_gate 20261115-r1", "gpu_gate 20261115-r2"],
+    "prior_limits_used_for_exclusion": {"train": 512, "valid": 128, "test": 128},
+    "train_pairs": 8192,
+    "valid_pairs": 512,
+    "test_pairs": 512,
+    "disjoint_from_prior_runs": true,
+    "tokens_per_side": 1,
+    "known_limits": [
+      "no document-level or near-duplicate isolation is claimed",
+      "overlap with the Marian pretraining corpus is unknown and not claimed to be zero"
+    ]
+  },
+
+  "tokenizer_embedding": {
+    "model": "Helsinki-NLP/opus-mt-en-zh",
+    "revision": "408d9bc410a388e1d9aef112a2daba955b945255",
+    "frozen": true,
+    "embedding_dim": 512,
+    "combined_dim": 1024,
+    "projection": "none",
+    "exclude_special_tokens": true
+  },
+
+  "model": {
+    "key_count": 4,
+    "key_init": "orthogonal_rotation_per_key_seed_plus_10007",
+    "key_init_previous": "identity_plus_0.01_seeded_standard_normal",
+    "key_init_change_reason": "previous init made both scores inert: entropy 1.386294 == ln4 and std_within <= 9.4e-5 on taskd 723",
+    "key_trainable": "keys for uniform_keys/qk_keys/qk_quadratic; query and key projections only for qk_keys",
+    "score": {
+      "qk_keys": "softmax( query_projection(x) . key_projection(mean_rows(K_i)) / sqrt(width) )",
+      "qk_quadratic": "softmax( (K_i x) . x / sqrt(width) )"
+    },
+    "arms": ["identity", "fixed_mix", "uniform_keys", "qk_keys", "qk_quadratic"],
+    "capacity_note": "trainable parameters differ per arm (about 2.10M / 2.10M / 6.29M / 8.39M / 6.29M). This round reports them honestly; it does not claim matched capacity. Attributing a difference to the score formula alone requires a separately registered capacity-matched control."
+  },
+
+  "thresholds": {
+    "attention_nonuniform_std_within": 0.001,
+    "threshold_kind": "preregistered_diagnostic",
+    "threshold_note": "Owner 2026-11-15: 1e-3 is a registered diagnostic line, not a mathematical standard. Non-uniform weights do not by themselves show that selection is useful; input-to-input weight variation, gradient norms and the paired comparison against uniform_keys must be reported alongside it. Not reaching it records a result and triggers review, not rejection of a formula."
+  },
+
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0,
+    "batch_size": 8,
+    "steps_per_arm": 50000,
+    "checkpoint_seconds": 1800,
+    "early_stopping": false,
+    "objective": "mse + echo_ce (frozen-table cosine logits, temperature 0.1)",
+    "seed": 20261115,
+    "batch_seed_offset": 1,
+    "no_quality_early_stop": true
+  },
+
+  "reporting": {
+    "splits": ["valid", "test"],
+    "paired_reference_arm": "identity",
+    "paired_bootstrap_resamples": 2000,
+    "paired_bootstrap_seed": 20261115,
+    "attention_diagnostics": ["weight_mean", "std_within_sample", "std_across_inputs", "entropy"],
+    "capacity_reports": ["trainable_parameters", "seconds_per_arm"],
+    "echo_metric": "per-token top-1 against frozen embedding table, strict argmax, no tie tolerance"
+  },
+
+  "safety": {
+    "gpu_power_limit_w": 270,
+    "preflight_required": true,
+    "no_automatic_followup_training": true,
+    "taskd_timeout_sec": 21600
+  },
+
+  "evidence_root": "ara/s3-generation/evidence/s3_key_joint_medium_gate/"
+}
