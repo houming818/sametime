@@ -42,3 +42,13 @@ def fingerprint_windows(samples):
         data = json.dumps(windows, separators=(",", ":"), ensure_ascii=True).encode("ascii")
         fingerprints[name] = hashlib.sha256(data).hexdigest()
     return fingerprints
+
+
+def validate_windows(samples, vocab_size, width=8):
+    """Validate token bounds and exact window length before saving or training."""
+    for name in ("train", "valid", "test"):
+        if name not in samples or not samples[name]:
+            raise ValueError(f"missing or empty split: {name}")
+        for row in samples[name]:
+            if len(row) != width + 1 or any(not isinstance(x, int) or x < 0 or x >= vocab_size for x in row):
+                raise ValueError(f"invalid token window in {name}")

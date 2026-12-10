@@ -374,6 +374,27 @@ IID 赢家分布为 `2 exact / 1 mild / 5 random`，精确组平均质量 `0.283
 结构的环境才会筛选出保持树边和路径前缀的旋转。秩序是幸存者的事后特征，
 不是 loss 标签。候选仍来自固定算子库，尚未学习新的旋转公式或语言语义。
 
+## 2026-08：残缺态私有协议实验入口
+
+`S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09` 是承接 C08
+和 A01：C08 证明相对 descendant 地址确实被 read adapter 使用，但 K7 没有
+击败等容量 K1；A01 只看到概率分布轻微变宽，没有得到稳定的后段扩散或语义
+候选桶证据。
+
+C09 不再继续增大感受野，而是改变“协议形成时的信息条件”。实验比较三组：
+在 FOLD 以前写入有序前缀与 BLANK、在信息量相同的情况下打乱前缀、以及先
+FOLD 完整句子再做表面遮罩的泄漏对照。第一阶段结束后去掉 BLANK，冻结
+encoder、Butterfly 和 FOLD；同一个 Decoder 与一个全新 Decoder 都只能通过
+root 到 depth=3 的上层 frontier 读取完整 H，不能访问原始 leaf。
+
+真正的判定指标是完整态兼容性、新 Decoder 学习速度和地址干预损失，而不是
+第一阶段训练 loss。实验已经完成，门槛结果为 `P0/P1=true`、`P2/P3/P4=false`。
+PB 的完整态替换兼容，冻结上层状态也具有样本特异性；但新 Decoder 在 step
+4000 的 NLL 为 `PB=4.5252`、`SP=4.4119`、`PF=3.4888`，所以预注册的迁移
+优势不支持，不启动三 seed 确认。镜像子测试也缺少辨识力：同步翻转 node 和
+mask 是当前置换等变 READ 的自同构，近零损伤不能证明地址信息不存在。详见
+`s3-generation/logic/partial_state_protocol_transfer.zh.md`。
+
 ## 维护规则
 
 当新的 SPR blog 改变 claim 时，必须在同一个 commit 中更新本文，或在长实验前补 follow-up commit。

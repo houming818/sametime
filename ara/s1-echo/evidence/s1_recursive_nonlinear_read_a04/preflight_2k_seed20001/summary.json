@@ -1,0 +1,264 @@
+{
+  "experiment": "P-S1-RECURSIVE-NONLINEAR-READ-A04",
+  "claims": [
+    "S1-READ-NONLINEAR-C01",
+    "S1-READ-RECURSIVE-C02"
+  ],
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_recursive_nonlinear_read_a04/preflight_2k_seed20001",
+    "target_ids_json": "ara/s1-echo/evidence/s1_semantic_context_rank_a03/formal_500k_seed20001/target_ids.json",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "max_rows_per_source": 2000,
+    "window": 3,
+    "alpha": 0.05,
+    "leaves": 16,
+    "background_steps": 2,
+    "background_lr": 0.02,
+    "balance_weight": 0.1,
+    "stability_weight": 0.25,
+    "temperature": 0.7,
+    "read_steps": 5,
+    "read_lr": 0.01,
+    "recursive_width": 64,
+    "seed": 20001,
+    "device": "cuda"
+  },
+  "sources": {
+    "mono": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "parallel": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+    "qa": "/home/nio/datasets/nio/releases/NioQA-ZH-S090-v1/data.jsonl"
+  },
+  "target_ids": {
+    "count": 945,
+    "sha256": "f01e8fd8e9f531cff7496994bb399fe1610772b8106115fcb2253010c5702007"
+  },
+  "expansion_audit": {
+    "vocab_size": 32000,
+    "piece_stage_counts": {
+      "atomic": 4066,
+      "repeat": 113,
+      "merge2": 8425,
+      "short": 9590,
+      "long": 9802
+    },
+    "segmentation_fallbacks": {
+      "atomic": 0,
+      "repeat": 0,
+      "merge2": 0,
+      "short": 0,
+      "long": 0
+    }
+  },
+  "view_receipt": {
+    "source_rows": {
+      "mono": 2000,
+      "parallel": 2000,
+      "qa": 2000
+    },
+    "view_records": {
+      "A": 2000,
+      "B": 2000,
+      "C": 2000
+    },
+    "view_texts": {
+      "A": 3333,
+      "B": 3334,
+      "C": 3333
+    },
+    "view_pairs": {
+      "A": 1879861,
+      "B": 1864459,
+      "C": 1834492
+    },
+    "stage_pairs": {
+      "A": {
+        "atomic": 1626446,
+        "repeat": 17621,
+        "merge2": 204956,
+        "short": 28684,
+        "long": 2154
+      },
+      "B": {
+        "atomic": 1613062,
+        "repeat": 17582,
+        "merge2": 204082,
+        "short": 27774,
+        "long": 1959
+      },
+      "C": {
+        "atomic": 1585360,
+        "repeat": 17248,
+        "merge2": 201175,
+        "short": 28691,
+        "long": 2018
+      }
+    },
+    "elapsed_seconds": 5.130532264709473
+  },
+  "active_units": 941,
+  "read_train_units": 730,
+  "read_unseen_units": 211,
+  "matched_mlp_hidden": 117,
+  "background_trace": [
+    {
+      "step": 0,
+      "objective": 6.852168560028076,
+      "nll": 6.851184844970703,
+      "tree_distance": 0.0038242065347731113,
+      "balance": 0.00027883329312317073
+    },
+    {
+      "step": 2,
+      "objective": 6.8026652336120605,
+      "nll": 6.799189567565918,
+      "tree_distance": 0.004463552497327328,
+      "balance": 0.02359670028090477
+    }
+  ],
+  "read_traces": {
+    "linear16": [
+      {
+        "step": 0,
+        "nll": 6.84829044342041
+      },
+      {
+        "step": 5,
+        "nll": 6.768122673034668
+      }
+    ],
+    "matched_mlp16": [
+      {
+        "step": 0,
+        "nll": 6.85875129699707
+      },
+      {
+        "step": 5,
+        "nll": 6.48148775100708
+      }
+    ],
+    "recursive_multiply16": [
+      {
+        "step": 0,
+        "nll": 6.9741411209106445
+      },
+      {
+        "step": 5,
+        "nll": 6.170361042022705
+      }
+    ]
+  },
+  "arms": {
+    "linear16": {
+      "parameters": 16065,
+      "train_ab": {
+        "nll": 6.768122673034668,
+        "target_entropy": 4.968092441558838,
+        "kl_above_entropy": 1.8000307083129883,
+        "js": 0.3106851875782013,
+        "finite": true
+      },
+      "train_c": {
+        "nll": 6.768296718597412,
+        "target_entropy": 4.874213218688965,
+        "kl_above_entropy": 1.8940832614898682,
+        "js": 0.3249524235725403,
+        "finite": true
+      },
+      "unseen_ab": {
+        "nll": 6.767845630645752,
+        "target_entropy": 4.919437408447266,
+        "kl_above_entropy": 1.8484086990356445,
+        "js": 0.3197493851184845,
+        "finite": true
+      },
+      "unseen_c": {
+        "nll": 6.767587184906006,
+        "target_entropy": 4.816217422485352,
+        "kl_above_entropy": 1.9513697624206543,
+        "js": 0.33499881625175476,
+        "finite": true
+      }
+    },
+    "matched_mlp16": {
+      "parameters": 113499,
+      "train_ab": {
+        "nll": 6.48148775100708,
+        "target_entropy": 4.968092441558838,
+        "kl_above_entropy": 1.5133949518203735,
+        "js": 0.2803818881511688,
+        "finite": true
+      },
+      "train_c": {
+        "nll": 6.484158515930176,
+        "target_entropy": 4.874213218688965,
+        "kl_above_entropy": 1.609945297241211,
+        "js": 0.2962242364883423,
+        "finite": true
+      },
+      "unseen_ab": {
+        "nll": 6.479499340057373,
+        "target_entropy": 4.919437408447266,
+        "kl_above_entropy": 1.5600619316101074,
+        "js": 0.28696244955062866,
+        "finite": true
+      },
+      "unseen_c": {
+        "nll": 6.482664108276367,
+        "target_entropy": 4.816217422485352,
+        "kl_above_entropy": 1.6664466857910156,
+        "js": 0.30372631549835205,
+        "finite": true
+      }
+    },
+    "recursive_multiply16": {
+      "parameters": 113393,
+      "train_ab": {
+        "nll": 6.170361042022705,
+        "target_entropy": 4.968092441558838,
+        "kl_above_entropy": 1.2022687196731567,
+        "js": 0.2413245290517807,
+        "finite": true
+      },
+      "train_c": {
+        "nll": 6.169106483459473,
+        "target_entropy": 4.874213218688965,
+        "kl_above_entropy": 1.2948932647705078,
+        "js": 0.25612112879753113,
+        "finite": true
+      },
+      "unseen_ab": {
+        "nll": 6.1451005935668945,
+        "target_entropy": 4.919437408447266,
+        "kl_above_entropy": 1.225663185119629,
+        "js": 0.23942936956882477,
+        "finite": true
+      },
+      "unseen_c": {
+        "nll": 6.149643421173096,
+        "target_entropy": 4.816217422485352,
+        "kl_above_entropy": 1.3334264755249023,
+        "js": 0.2561325132846832,
+        "finite": true
+      }
+    }
+  },
+  "deltas": {
+    "mlp_minus_linear_unseen_c_nll": -0.28492307662963867,
+    "recursive_minus_linear_unseen_c_nll": -0.6179437637329102,
+    "recursive_minus_mlp_unseen_c_nll": -0.3330206871032715
+  },
+  "mechanical_gates": {
+    "fixed_a03_target_ids": true,
+    "active_units_ge_300": true,
+    "unseen_units_ge_50": true,
+    "background_conservation_lt_1e_6": true,
+    "finite": true,
+    "all_train_losses_decrease": true
+  },
+  "claim_gates": {
+    "nonlinear_unseen_c_gain_ge_0_02": true,
+    "recursive_beats_matched_mlp_by_0_01": true
+  },
+  "operational": true,
+  "elapsed_seconds": 6.736715793609619
+}

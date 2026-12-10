@@ -1,0 +1,297 @@
+{
+  "claim": "S1-PREDICTIVE-ROLE-ROUTES-P08-C01",
+  "status": "not_supported",
+  "boundary": "Training-only predictive-role TreeHeap installation; no pair token or Decoder.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_predictive_role_treeheap_routes_p08/formal_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "start_line": 100000,
+    "split_shift": 7,
+    "split_mod": 20,
+    "train_records": 3000,
+    "dev_records": 300,
+    "test_records": 300,
+    "max_chars": 1000,
+    "vocab_size": 512,
+    "context_budget": 128,
+    "context_window": 3,
+    "max_train_events": 200000,
+    "max_dev_events": 50000,
+    "max_test_events": 50000,
+    "leaves": 32,
+    "depths": "2,3,4,5",
+    "seed_tokens": 64,
+    "split_iters": 4,
+    "channel_alpha": 0.0001,
+    "profile_alpha": 0.1,
+    "beta": 8.0,
+    "ngram_alpha": 0.1,
+    "tau2": 100.0,
+    "tau_grid": "1,3,10,30,100,300,1000,3000,10000",
+    "batch_size": 2048,
+    "seed": 20260928,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 3000,
+        "first_source_line": 100000,
+        "last_source_line": 103331,
+        "source_line_sha256": "776ece04a84a8f41857491a03622acf7eb3a1e69411bca6dd0f3224adf2c9d47",
+        "tokens": 1215078
+      },
+      "dev": {
+        "documents": 300,
+        "first_source_line": 100014,
+        "last_source_line": 105994,
+        "source_line_sha256": "ea9d8e5b858147855192b73f5d960255e282ad731f7aeae43347cf83015073ca",
+        "tokens": 127728
+      },
+      "test": {
+        "documents": 300,
+        "first_source_line": 100013,
+        "last_source_line": 105993,
+        "source_line_sha256": "3d015f94c33f9381d86ca6e20e0b88e1df2c4b08f0ecb4c51b3aed05934e0b26",
+        "tokens": 121454
+      }
+    },
+    "vocabulary_size": 512,
+    "context_size": 128,
+    "train_events": 160080,
+    "dev_events": 17505,
+    "test_events": 16557,
+    "test_unseen_exact": 8172,
+    "context_leaf_utilization": 0.40625,
+    "role_leaf_utilization": 0.5625,
+    "context_root_mass": 512.0,
+    "role_root_mass": 512.0
+  },
+  "selected": {
+    "predictive_role": "role_d5",
+    "context_profile": "context_d4"
+  },
+  "results": {
+    "predictive_role": {
+      "depth": 5,
+      "tau": 3000.0,
+      "overall": {
+        "events": 16557,
+        "nll": 4.26139497756958,
+        "top1": 0.17460892673793563
+      },
+      "unseen_exact": {
+        "events": 8172,
+        "nll": 5.163597106933594,
+        "top1": 0.07403328438570729
+      },
+      "seen_exact": {
+        "events": 8385,
+        "nll": 3.382110357284546,
+        "top1": 0.27262969588550984
+      },
+      "dev_tuning": [
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.672484397888184,
+          "overall_nll": 5.16403865814209
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.656369686126709,
+          "overall_nll": 5.139533519744873
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.612138271331787,
+          "overall_nll": 5.073963165283203
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.52741813659668,
+          "overall_nll": 4.951173305511475
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.375277519226074,
+          "overall_nll": 4.73045015335083
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.219193935394287,
+          "overall_nll": 4.489974498748779
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.118631362915039,
+          "overall_nll": 4.290521621704102
+        },
+        {
+          "tau": 3000.0,
+          "unseen_nll": 5.114611625671387,
+          "overall_nll": 4.212575912475586
+        },
+        {
+          "tau": 10000.0,
+          "unseen_nll": 5.14644193649292,
+          "overall_nll": 4.194361686706543
+        }
+      ]
+    },
+    "context_profile": {
+      "depth": 4,
+      "tau": 10000.0,
+      "overall": {
+        "events": 16557,
+        "nll": 4.265475273132324,
+        "top1": 0.1750921060578607
+      },
+      "unseen_exact": {
+        "events": 8172,
+        "nll": 5.170471668243408,
+        "top1": 0.07415565345080763
+      },
+      "seen_exact": {
+        "events": 8385,
+        "nll": 3.3834683895111084,
+        "top1": 0.2734645199761479
+      },
+      "dev_tuning": [
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.759062767028809,
+          "overall_nll": 5.300254821777344
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.752414226531982,
+          "overall_nll": 5.289581775665283
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.732122421264648,
+          "overall_nll": 5.257894039154053
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.686681747436523,
+          "overall_nll": 5.189537525177002
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.582475185394287,
+          "overall_nll": 5.037400722503662
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.426934242248535,
+          "overall_nll": 4.810906887054443
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.236974239349365,
+          "overall_nll": 4.516968727111816
+        },
+        {
+          "tau": 3000.0,
+          "unseen_nll": 5.1333909034729,
+          "overall_nll": 4.313997745513916
+        },
+        {
+          "tau": 10000.0,
+          "unseen_nll": 5.122095584869385,
+          "overall_nll": 4.217501163482666
+        }
+      ]
+    },
+    "random_route": {
+      "depth": 5,
+      "tau": 3000.0,
+      "overall": {
+        "events": 16557,
+        "nll": 4.264723777770996,
+        "top1": 0.17479011898290753
+      },
+      "unseen_exact": {
+        "events": 8172,
+        "nll": 5.175116062164307,
+        "top1": 0.07403328438570729
+      },
+      "seen_exact": {
+        "events": 8385,
+        "nll": 3.3774592876434326,
+        "top1": 0.27298747763864045
+      },
+      "dev_tuning": [
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.764460563659668,
+          "overall_nll": 5.300364017486572
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.745882511138916,
+          "overall_nll": 5.2712931632995605
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.694725513458252,
+          "overall_nll": 5.193121433258057
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.597020626068115,
+          "overall_nll": 5.0474138259887695
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.422745227813721,
+          "overall_nll": 4.789122581481934
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.246957778930664,
+          "overall_nll": 4.515661239624023
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.135799407958984,
+          "overall_nll": 4.2991228103637695
+        },
+        {
+          "tau": 3000.0,
+          "unseen_nll": 5.127211570739746,
+          "overall_nll": 4.21766471862793
+        },
+        {
+          "tau": 10000.0,
+          "unseen_nll": 5.153705596923828,
+          "overall_nll": 4.1974287033081055
+        }
+      ]
+    }
+  },
+  "bigram_ruler": {
+    "overall": {
+      "events": 16557,
+      "nll": 4.246134916257209,
+      "top1": 0.17611886211270159
+    },
+    "unseen_exact": {
+      "events": 8172,
+      "nll": 5.2325542916850685,
+      "top1": 0.07501223690651003
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_role_beats_bigram_ge_0_01": true,
+    "P2_role_beats_random_ge_0_01": true,
+    "P3_role_beats_context_ge_0_01": false,
+    "P4_overall_within_0_05_of_bigram": true,
+    "P5_unseen_top1_not_lower": false
+  },
+  "elapsed_seconds": 36.167503356933594
+}

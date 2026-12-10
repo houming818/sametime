@@ -1,0 +1,500 @@
+{
+  "claim_scope": "one-seed real-corpus mechanism smoke only",
+  "host": "io",
+  "seconds": 48.5376033782959,
+  "config": {
+    "data": "/mnt/nas/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/mnt/nas/datasets/wmt_massive/sp_bpe_massive.model",
+    "evidence_dir": "ara/s3-generation/evidence/s3_corpus_fold_relation_smoke/smoke_seed20261016_r2_balanced32",
+    "seed": 20261016,
+    "source_col": 1,
+    "target_col": 0,
+    "train_samples": 6000,
+    "valid_samples": 1000,
+    "test_samples": 1000,
+    "generation_samples": 128,
+    "max_scan": 120000,
+    "min_len": 16,
+    "max_len": 31,
+    "heap_width": 32,
+    "dim": 96,
+    "hidden": 96,
+    "batch_size": 64,
+    "epochs": 3,
+    "lr": 0.002,
+    "device": "cuda"
+  },
+  "data": {
+    "direction": "en_to_zh",
+    "selected_rows_sha256": "b023c450840f231e59046769bab344ef72fc1bbe8861c2d138be53df900df19c",
+    "spm_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "scanned": 120000,
+    "eligible": 27943,
+    "selected": 8000,
+    "sampling": "deterministic_reservoir_then_shuffle"
+  },
+  "contracts": {
+    "shared_initial_state_equal": true,
+    "shared_initial_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+    "fold_parameter_spread_fraction": 0.002583979328165375,
+    "root_only_decoder": true,
+    "same_selected_rows_and_batch_seed": true
+  },
+  "results": {
+    "lifting": {
+      "arm": "lifting",
+      "parameters": 12450465,
+      "fold_parameters": 37152,
+      "finite_gradients": true,
+      "initial_shared_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+      "initial_model_sha256": "87f0228d9e8a25bb529960b16a9ff19c3f2498ea86caf1f73cd1adaebcfda96a",
+      "final_model_sha256": "e4c2a12c2734c1ef27177d68f4c2030ad372e547c340304f960c1dab57b6a3ad",
+      "seconds": 14.99156379699707,
+      "trace": [
+        {
+          "arm": "lifting",
+          "epoch": 1,
+          "train_nll": 8.472974863458187,
+          "valid_nll": 8.029236294915837,
+          "elapsed_sec": 5.103224515914917
+        },
+        {
+          "arm": "lifting",
+          "epoch": 2,
+          "train_nll": 7.754988817458457,
+          "valid_nll": 7.814675177979803,
+          "elapsed_sec": 8.963004350662231
+        },
+        {
+          "arm": "lifting",
+          "epoch": 3,
+          "train_nll": 7.345571903472251,
+          "valid_nll": 7.593586307240521,
+          "elapsed_sec": 13.665877342224121
+        }
+      ],
+      "test": {
+        "nll": 7.566348631837799,
+        "ppl": 1932.072677537177,
+        "tokens": 22042
+      },
+      "generation": {
+        "nll": 7.647433810763889,
+        "ppl": 2095.2618461262446,
+        "tokens": 2844,
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 0.3557300191166771,
+        "examples": [
+          {
+            "en": "\"Small, solid and efficient – is how I would sum this up in three words!",
+            "reference_zh": "\"我可以用三个词来形容曼富图的口袋式三脚架,那就是小巧、坚固和高效!",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,我"
+          },
+          {
+            "en": "According to the time they found they were named as Terra Cotta Warriors one, two, three, pit.",
+            "reference_zh": "按照它们发现的时间把它们分别定名为兵马 ⁇ 一、二、三号坑。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "Typing Mania: How fast can you work your keyboard to bust out the falling words on your screen.",
+            "reference_zh": "打字躁狂症:键盘出局屏幕上的下降的话,你的工作有多快。",
+            "hypothesis_zh": " ⁇ :  ⁇ :  ⁇ :  ⁇ :  ⁇ :  ⁇ :"
+          },
+          {
+            "en": "Aspirin at high dose can cause nausea or stomach upset.",
+            "reference_zh": "大剂量阿司匹林可能会引起恶心或胃肠道不适。",
+            "hypothesis_zh": " ⁇ ,你,我,我,我,你,我,你,你, 显示地图"
+          },
+          {
+            "en": "According to the results of laboratory tests, all the samples corresponded to the technical regulations of the Customs Union and were recognized as safe.",
+            "reference_zh": "根据实验室检测结果,所有样品符合海关联盟的技术法规和已被发现是安全的。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ 。"
+          },
+          {
+            "en": "Zoki Poll is a PHP-Ajax poll script that stores its data in an XML file.",
+            "reference_zh": "Zoki Poll是一个PHP-Ajax投票脚本,其数据存储在一个XML文件中。",
+            "hypothesis_zh": " ⁇ ,在在在,在在,在在,在在,在,在,在,在,他,在,他,"
+          },
+          {
+            "en": "In a sense we've come to our nation's capital to cash a check.",
+            "reference_zh": "从某种意义上说,我们来到国家的首都是为了兑现一张支票。",
+            "hypothesis_zh": " ⁇ ,我在,我,我,我,我,我,他,他,他,他,他,他,他,"
+          },
+          {
+            "en": "Medical negligence cases can be very diverse and complex and our skilled lawyers provide clients with the technical skills and expertise needed.",
+            "reference_zh": "医疗过失种类多样且复杂,我们经验丰富的律师将为客户提供所需的技术技能和专业知识。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,"
+          },
+          {
+            "en": "Single pole rubber cutting machine - Ruian Ruiri Rubber Plastic Machine Co.,Ltd.",
+            "reference_zh": "EVA造粒设备-水冷式 - 瑞安市瑞日橡塑机械有限公司",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,我, 显示地图"
+          },
+          {
+            "en": "The first one will run online from 25 September till 30 November 2018. Registration is required.",
+            "reference_zh": "第一轮是在线竞赛,将从2018年9月25日至11月30日举行。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,在在,在是,并在。"
+          },
+          {
+            "en": "- You may access our Services only using Apple's software, and may not modify or use modified versions of such software.",
+            "reference_zh": "-您仅可使用苹果软件访问我们的服务,不得修改或使用修改过的苹果软件。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我, 显示地图"
+          },
+          {
+            "en": "Check availability Map Quick description Located in Washington D.C., Global Luxury Suites at Chinatown offers an outdoor pool and a restaurant.",
+            "reference_zh": "简单描述 Global Luxury Suites at Chinatown公寓位于华盛顿特区(Washington D.C . ) ,提供室外游泳池和餐厅。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,"
+          }
+        ]
+      },
+      "source_shuffle": {
+        "nll": 7.71852422364123,
+        "ppl": 2249.637168254227,
+        "tokens": 22042
+      },
+      "source_shuffle_damage": 0.15217559180343176,
+      "pair_break": [
+        {
+          "nll": 7.598497661247562,
+          "ppl": 1995.196181832888,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.596543362175052,
+          "ppl": 1991.3007794157274,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.591293951072101,
+          "ppl": 1980.8750115071584,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.591788523578566,
+          "ppl": 1981.854940129495,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.595651332895722,
+          "ppl": 1989.5252728361957,
+          "tokens": 22042
+        }
+      ],
+      "pair_break_damage": [
+        0.03214902940976305,
+        0.030194730337253617,
+        0.024945319234302765,
+        0.025439891740766996,
+        0.02930270105792321
+      ],
+      "relation_ablation": null,
+      "relation_ablation_damage": null
+    },
+    "mlp": {
+      "arm": "mlp",
+      "parameters": 12450401,
+      "fold_parameters": 37088,
+      "finite_gradients": true,
+      "initial_shared_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+      "initial_model_sha256": "47c82091ec394196d7fb3f56e8f903e03592ef8e9336285b89a4cfca2be6fd82",
+      "final_model_sha256": "19f0bed78010ec78c29e84315129f22806f86ab58adfcc7458e97276d597b09b",
+      "seconds": 15.588411569595337,
+      "trace": [
+        {
+          "arm": "mlp",
+          "epoch": 1,
+          "train_nll": 8.391540654162144,
+          "valid_nll": 7.95121982405892,
+          "elapsed_sec": 4.653538227081299
+        },
+        {
+          "arm": "mlp",
+          "epoch": 2,
+          "train_nll": 7.640540853459784,
+          "valid_nll": 7.729570371104406,
+          "elapsed_sec": 9.41759181022644
+        },
+        {
+          "arm": "mlp",
+          "epoch": 3,
+          "train_nll": 7.198999749853256,
+          "valid_nll": 7.555547719436205,
+          "elapsed_sec": 14.281497716903687
+        }
+      ],
+      "test": {
+        "nll": 7.529751041690296,
+        "ppl": 1862.6417256926197,
+        "tokens": 22042
+      },
+      "generation": {
+        "nll": 7.6193751510856185,
+        "ppl": 2037.2887343687805,
+        "tokens": 2844,
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 0.2231057914598865,
+        "examples": [
+          {
+            "en": "\"Small, solid and efficient – is how I would sum this up in three words!",
+            "reference_zh": "\"我可以用三个词来形容曼富图的口袋式三脚架,那就是小巧、坚固和高效!",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ , 显示地图"
+          },
+          {
+            "en": "According to the time they found they were named as Terra Cotta Warriors one, two, three, pit.",
+            "reference_zh": "按照它们发现的时间把它们分别定名为兵马 ⁇ 一、二、三号坑。",
+            "hypothesis_zh": " ⁇ ,我在,我,我,我,我,我,并,并。"
+          },
+          {
+            "en": "Typing Mania: How fast can you work your keyboard to bust out the falling words on your screen.",
+            "reference_zh": "打字躁狂症:键盘出局屏幕上的下降的话,你的工作有多快。",
+            "hypothesis_zh": " ⁇ ,我在,我,我,我,我,我,我,我,并。"
+          },
+          {
+            "en": "Aspirin at high dose can cause nausea or stomach upset.",
+            "reference_zh": "大剂量阿司匹林可能会引起恶心或胃肠道不适。",
+            "hypothesis_zh": " ⁇ ,我在,我在,我,我,我,我,我,我,我,我,我,我,我"
+          },
+          {
+            "en": "According to the results of laboratory tests, all the samples corresponded to the technical regulations of the Customs Union and were recognized as safe.",
+            "reference_zh": "根据实验室检测结果,所有样品符合海关联盟的技术法规和已被发现是安全的。",
+            "hypothesis_zh": " ⁇ ,我在,我在,我在,并他,并他。"
+          },
+          {
+            "en": "Zoki Poll is a PHP-Ajax poll script that stores its data in an XML file.",
+            "reference_zh": "Zoki Poll是一个PHP-Ajax投票脚本,其数据存储在一个XML文件中。",
+            "hypothesis_zh": " ⁇ ,我在,我,我,我,我,我,并,并。"
+          },
+          {
+            "en": "In a sense we've come to our nation's capital to cash a check.",
+            "reference_zh": "从某种意义上说,我们来到国家的首都是为了兑现一张支票。",
+            "hypothesis_zh": " ⁇ ,我在,我在,我在,我在,我,我,我,我,我,我,我。"
+          },
+          {
+            "en": "Medical negligence cases can be very diverse and complex and our skilled lawyers provide clients with the technical skills and expertise needed.",
+            "reference_zh": "医疗过失种类多样且复杂,我们经验丰富的律师将为客户提供所需的技术技能和专业知识。",
+            "hypothesis_zh": " ⁇ ,我在,我在,我在,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "Single pole rubber cutting machine - Ruian Ruiri Rubber Plastic Machine Co.,Ltd.",
+            "reference_zh": "EVA造粒设备-水冷式 - 瑞安市瑞日橡塑机械有限公司",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,我,我, 显示地图"
+          },
+          {
+            "en": "The first one will run online from 25 September till 30 November 2018. Registration is required.",
+            "reference_zh": "第一轮是在线竞赛,将从2018年9月25日至11月30日举行。",
+            "hypothesis_zh": " ⁇ ,我在,我在,我在,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "- You may access our Services only using Apple's software, and may not modify or use modified versions of such software.",
+            "reference_zh": "-您仅可使用苹果软件访问我们的服务,不得修改或使用修改过的苹果软件。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,就"
+          },
+          {
+            "en": "Check availability Map Quick description Located in Washington D.C., Global Luxury Suites at Chinatown offers an outdoor pool and a restaurant.",
+            "reference_zh": "简单描述 Global Luxury Suites at Chinatown公寓位于华盛顿特区(Washington D.C . ) ,提供室外游泳池和餐厅。",
+            "hypothesis_zh": " ⁇ ,我在,我在,我,我,并,并他。"
+          }
+        ]
+      },
+      "source_shuffle": {
+        "nll": 7.727868555981195,
+        "ppl": 2270.7570475080756,
+        "tokens": 22042
+      },
+      "source_shuffle_damage": 0.19811751429089952,
+      "pair_break": [
+        {
+          "nll": 7.609230456167487,
+          "ppl": 2016.725541710987,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.603721486430734,
+          "ppl": 2005.6460081626883,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.593327776942882,
+          "ppl": 1984.9078660241285,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.583752551060192,
+          "ppl": 1965.992628207976,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.617745561031213,
+          "ppl": 2033.971492515562,
+          "tokens": 22042
+        }
+      ],
+      "pair_break_damage": [
+        0.07947941447719131,
+        0.07397044474043835,
+        0.06357673525258623,
+        0.054001509369896006,
+        0.08799451934091707
+      ],
+      "relation_ablation": null,
+      "relation_ablation_damage": null
+    },
+    "bilinear": {
+      "arm": "bilinear",
+      "parameters": 12450369,
+      "fold_parameters": 37056,
+      "finite_gradients": true,
+      "initial_shared_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+      "initial_model_sha256": "633a678b4ba114316dea2d76086b16f468c7dae9d61c2ac982f286504dd76f8d",
+      "final_model_sha256": "554be8b1819d1b45ddd24a0065d8aad1713209385e386f2bd71cf800399010df",
+      "seconds": 16.765486478805542,
+      "trace": [
+        {
+          "arm": "bilinear",
+          "epoch": 1,
+          "train_nll": 8.428927614333782,
+          "valid_nll": 7.960021761769186,
+          "elapsed_sec": 5.005823373794556
+        },
+        {
+          "arm": "bilinear",
+          "epoch": 2,
+          "train_nll": 7.637622965143082,
+          "valid_nll": 7.713727158489044,
+          "elapsed_sec": 10.334258079528809
+        },
+        {
+          "arm": "bilinear",
+          "epoch": 3,
+          "train_nll": 7.1717923549895595,
+          "valid_nll": 7.5478366894122795,
+          "elapsed_sec": 15.262306690216064
+        }
+      ],
+      "test": {
+        "nll": 7.527472477082105,
+        "ppl": 1858.4024077927425,
+        "tokens": 22042
+      },
+      "generation": {
+        "nll": 7.61880411612166,
+        "ppl": 2036.1257033670634,
+        "tokens": 2844,
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 0.21340572111287057,
+        "examples": [
+          {
+            "en": "\"Small, solid and efficient – is how I would sum this up in three words!",
+            "reference_zh": "\"我可以用三个词来形容曼富图的口袋式三脚架,那就是小巧、坚固和高效!",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "According to the time they found they were named as Terra Cotta Warriors one, two, three, pit.",
+            "reference_zh": "按照它们发现的时间把它们分别定名为兵马 ⁇ 一、二、三号坑。",
+            "hypothesis_zh": " ⁇ :  ⁇ :  ⁇ :  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ , 显示地图"
+          },
+          {
+            "en": "Typing Mania: How fast can you work your keyboard to bust out the falling words on your screen.",
+            "reference_zh": "打字躁狂症:键盘出局屏幕上的下降的话,你的工作有多快。",
+            "hypothesis_zh": " ⁇ ,我我,我我,我,我我,我就在,我。"
+          },
+          {
+            "en": "Aspirin at high dose can cause nausea or stomach upset.",
+            "reference_zh": "大剂量阿司匹林可能会引起恶心或胃肠道不适。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,我,我,我就。"
+          },
+          {
+            "en": "According to the results of laboratory tests, all the samples corresponded to the technical regulations of the Customs Union and were recognized as safe.",
+            "reference_zh": "根据实验室检测结果,所有样品符合海关联盟的技术法规和已被发现是安全的。",
+            "hypothesis_zh": " ⁇ ,我我,我我,我,我我,我就是,我。"
+          },
+          {
+            "en": "Zoki Poll is a PHP-Ajax poll script that stores its data in an XML file.",
+            "reference_zh": "Zoki Poll是一个PHP-Ajax投票脚本,其数据存储在一个XML文件中。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,"
+          },
+          {
+            "en": "In a sense we've come to our nation's capital to cash a check.",
+            "reference_zh": "从某种意义上说,我们来到国家的首都是为了兑现一张支票。",
+            "hypothesis_zh": " ⁇ ,我我,我我,我我,我就在,就他。"
+          },
+          {
+            "en": "Medical negligence cases can be very diverse and complex and our skilled lawyers provide clients with the technical skills and expertise needed.",
+            "reference_zh": "医疗过失种类多样且复杂,我们经验丰富的律师将为客户提供所需的技术技能和专业知识。",
+            "hypothesis_zh": " ⁇ ,我我,我我,我我,我我,我就,我就。"
+          },
+          {
+            "en": "Single pole rubber cutting machine - Ruian Ruiri Rubber Plastic Machine Co.,Ltd.",
+            "reference_zh": "EVA造粒设备-水冷式 - 瑞安市瑞日橡塑机械有限公司",
+            "hypothesis_zh": "便宜的,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ 。"
+          },
+          {
+            "en": "The first one will run online from 25 September till 30 November 2018. Registration is required.",
+            "reference_zh": "第一轮是在线竞赛,将从2018年9月25日至11月30日举行。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我我,我就。"
+          },
+          {
+            "en": "- You may access our Services only using Apple's software, and may not modify or use modified versions of such software.",
+            "reference_zh": "-您仅可使用苹果软件访问我们的服务,不得修改或使用修改过的苹果软件。",
+            "hypothesis_zh": " ⁇ ,我我,我,我,我,我就,我就。"
+          },
+          {
+            "en": "Check availability Map Quick description Located in Washington D.C., Global Luxury Suites at Chinatown offers an outdoor pool and a restaurant.",
+            "reference_zh": "简单描述 Global Luxury Suites at Chinatown公寓位于华盛顿特区(Washington D.C . ) ,提供室外游泳池和餐厅。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,我,我,我,他,他,他,并在,并在,并在,并。"
+          }
+        ]
+      },
+      "source_shuffle": {
+        "nll": 7.812624850427593,
+        "ppl": 2471.6095335746695,
+        "tokens": 22042
+      },
+      "source_shuffle_damage": 0.28515237334548793,
+      "pair_break": [
+        {
+          "nll": 7.668027276406973,
+          "ppl": 2138.8579052271702,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.64789326201116,
+          "ppl": 2096.224737978799,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.626970270889098,
+          "ppl": 2052.8210967909217,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.61307248661646,
+          "ppl": 2024.488766372689,
+          "tokens": 22042
+        },
+        {
+          "nll": 7.644141258556108,
+          "ppl": 2088.37443191648,
+          "tokens": 22042
+        }
+      ],
+      "pair_break_damage": [
+        0.14055479932486836,
+        0.12042078492905528,
+        0.09949779380699297,
+        0.08560000953435498,
+        0.1166687814740035
+      ],
+      "relation_ablation": {
+        "nll": 7.59781229088218,
+        "ppl": 1993.8292019939825,
+        "tokens": 22042
+      },
+      "relation_ablation_damage": 0.07033981380007504
+    }
+  },
+  "boundary": "A short one-seed corpus smoke can identify training signal or implementation failure. It cannot establish architecture superiority or a natural-language claim."
+}

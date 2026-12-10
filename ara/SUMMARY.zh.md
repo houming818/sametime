@@ -43,6 +43,13 @@ TreeHeap 目前是一个**已有多项代数与因果机制证据、但还没有
 冻结 checkpoint 收集深度、状态和输出的观察数据，再根据可重复规律设计算法。
 观察阶段不注册新的能力 Claim。
 
+架构边界更新（2026-09-28）：生成式 TreeHeap 不再默认要求每层 FOLD 都能
+通过残差精确还原 children。翻译与生成的首要目标是 parent 对注册目标近似
+充分，即 `p(Y|X) ~= p(Y|P)`；READ 输出条件分布，而不必成为 FOLD 的确定性
+逆运算。精确可逆仍适用于 codec、Echo、reload 和记忆完整性实验，但必须作为
+独立门禁。详见
+[`s1-echo/logic/generative_fold_read_sufficiency_boundary.md`](s1-echo/logic/generative_fold_read_sufficiency_boundary.md)。
+
 ## 2. 权威资料入口
 
 | 要了解的内容 | 文件 |

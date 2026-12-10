@@ -1,5 +1,40 @@
 # M0 Experiment Registry
 
+## E-BASE01: Log-evidence induction base
+
+- Claim: `M0-BASE-C01`
+- Prediction: `logic/predicts.md` P-BASE01
+- Script: `src/log_evidence_leaf_base_probe.py`
+- Evidence target: `evidence/log_evidence_leaf_base_probe/`
+
+This CPU smoke isolates the recursion start point. It tests exact group and
+probability-coordinate contracts first, then optimizes a small leaf evidence
+table while keeping the analytical Decoder fixed. No FOLD, WMT data,
+production checkpoint or GPU is involved.
+
+### Result
+
+Executed locally on CPU with seed `13201`, NumPy float64, `32` candidates,
+`4,096` random probability triples and `1,200` WRITE updates. All registered
+gates E0-E9 passed:
+
+```text
+probability encode/decode max error = 2.220446049250313e-16
+additive closure center error       = 1.4432899320127035e-14
+identity / inverse error            = 0 / 0
+associativity error                 = 3.552713678800501e-15
+normalized-product equivalence      = 5.551115123125783e-16
+permutation equivariance            <= 1.7763568394002505e-15
+learned WRITE NLL                   = 3.805338 -> 0.003282
+learned WRITE top-1                 = 1.0
+```
+
+Decision: `M0-BASE-C01 -> supported pilot`.
+
+This establishes a synthetic, decoder-readable induction base. It does not
+establish that the current language embedding uses log-evidence coordinates or
+that the production recursive FOLD preserves this group.
+
 ## treeheap_math_probe.py
 
 ### Question

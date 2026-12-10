@@ -101,7 +101,8 @@ def rows_to_batches(rows, args, rng: random.Random):
 
 def read_eval_rows(args, sp, direction_ids, eos):
     selected = {"valid": [], "test": []}
-    with open(args.data, encoding="utf-8", errors="replace") as handle:
+    eval_data = args.eval_data or args.data
+    with open(eval_data, encoding="utf-8", errors="replace") as handle:
         for line_no, line in enumerate(handle):
             split = partition(line)
             if split not in selected or len(selected[split]) >= args.eval_pairs * 2:
@@ -148,15 +149,22 @@ def iter_blocks(path: str, start_line: int, block_lines: int, max_lines: int = 0
             yield cursor, block
 
 
-def prepare_train_block(block, epoch, args, sp, direction_ids, eos):
+def prepare_train_block(block, epoch, args, sp, direction_ids, eos, excluded_pairs=None):
     rows = []
-    counts = {"raw": len(block), "train_partition": 0, "eligible": 0, "en2zh": 0, "zh2en": 0}
+    excluded_pairs = excluded_pairs or set()
+    counts = {
+        "raw": len(block), "train_partition": 0, "eval_excluded": 0,
+        "eligible": 0, "en2zh": 0, "zh2en": 0,
+    }
     for line_no, line in block:
         if partition(line) != "train":
             continue
         counts["train_partition"] += 1
         pair = parse_pair(line)
         if pair is None:
+            continue
+        if pair in excluded_pairs:
+            counts["eval_excluded"] += 1
             continue
         direction = DIRECTIONS[(stable_int(line) + epoch) & 1]
         encoded = encode_pair(pair, sp, direction, direction_ids, eos)
@@ -267,6 +275,28 @@ def render_dreams(model, dreams, args, sp, direction_ids, pad, bos, eos, pieces,
     return snapshot
 
 
+@torch.no_grad()
+def greedy_signatures(model, dreams, args, sp, direction_ids, eos, limit=32):
+    model.eval()
+    signatures = []
+    for direction, source_text, _reference in dreams[:limit]:
+        source_ids = [direction_ids[direction], *sp.encode(source_text, out_type=int), eos]
+        if len(source_ids) > args.heap_width:
+            signatures.append({"direction": direction, "source": source_text, "tokens": None})
+            continue
+        source = torch.tensor([source_ids], device=args.device)
+        length = torch.tensor([len(source_ids)], device=args.device)
+        generated, _route = model.greedy(
+            source, length, sp.bos_id(), eos, args.dream_max_output
+        )
+        signatures.append({
+            "direction": direction,
+            "source": source_text,
+            "tokens": generated[0].tolist(),
+        })
+    return signatures
+
+
 def atomic_checkpoint(path: Path, payload):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
@@ -304,6 +334,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=("smoke", "full"), default="smoke")
     parser.add_argument("--data", default="/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv")
+    parser.add_argument(
+        "--eval-data",
+        help="Optional immutable external corpus used only to build valid/test rows.",
+    )
     parser.add_argument("--spm-model", default="/home/nio/datasets/wmt_massive/sp_bpe_massive.model")
     parser.add_argument("--dreams", default="ara/s3-generation/dreams.txt")
     parser.add_argument("--evidence-dir", default="ara/s3-generation/evidence/s3_treeheap_butterfly_bilingual_full")
@@ -334,6 +368,10 @@ def main():
     parser.add_argument("--batch-256", type=int, default=8)
     parser.add_argument("--dream-max-output", type=int, default=128)
     parser.add_argument("--notify", action="store_true")
+    parser.add_argument(
+        "--full-initial-eval", action="store_true",
+        help="Evaluate the complete validation slice before the first update.",
+    )
     args = parser.parse_args()
     if args.resume and args.init_checkpoint:
         parser.error("--resume and --init-checkpoint are mutually exclusive")
@@ -391,22 +429,36 @@ def main():
         group["lr"] = args.lr
 
     eval_rows = read_eval_rows(args, sp, direction_ids, eos)
+    excluded_pairs = {
+        tuple(row[3]) for split_rows in eval_rows.values() for row in split_rows
+    }
     dreams = parse_dreams(Path(args.dreams))
     started = time.time()
     trace_path = output / "trace.jsonl"
     latest_checkpoint = output / "checkpoint_latest.pt"
     block_count = 0
 
-    initial_metrics = evaluate(model, eval_rows["valid"], args, pad, bos, eos, limit=min(256, len(eval_rows["valid"])))
+    initial_limit = None if args.full_initial_eval else min(256, len(eval_rows["valid"]))
+    initial_metrics = evaluate(
+        model, eval_rows["valid"], args, pad, bos, eos, limit=initial_limit
+    )
+    initial_test_metrics = evaluate(
+        model, eval_rows["test"], args, pad, bos, eos, limit=initial_limit
+    )
     initial_dream = render_dreams(model, dreams, args, sp, direction_ids, pad, bos, eos, pieces, global_examples, initial_metrics)
-    print(json.dumps({"event": "startup", "metrics": initial_metrics, "dream": str(initial_dream)}), flush=True)
+    print(json.dumps({
+        "event": "startup", "valid": initial_metrics,
+        "test": initial_test_metrics, "dream": str(initial_dream),
+    }), flush=True)
 
     while epoch < args.epochs and time.time() - started < args.time_budget_hours * 3600:
         reached_eof = True
         for cursor, block in iter_blocks(args.data, next_line, args.block_lines, args.max_lines):
             reached_eof = False
             previous_line = next_line
-            rows, counts = prepare_train_block(block, epoch, args, sp, direction_ids, eos)
+            rows, counts = prepare_train_block(
+                block, epoch, args, sp, direction_ids, eos, excluded_pairs
+            )
             rng = random.Random(args.seed + epoch * 1_000_003 + cursor)
             model.train()
             loss_sum = updates = block_training_tokens = 0
@@ -507,12 +559,32 @@ def main():
         "replay_tokens": replay_tokens, "elapsed_sec": time.time() - started,
         "test_native": final_native, "test_identity": final_identity,
         "identity_damage": final_identity["mean"] - final_native["mean"],
+        "initial_valid": initial_metrics, "initial_test": initial_test_metrics,
         "best_valid_mean": best, "config": vars(args),
     }
-    (output / "summary.json").write_text(json.dumps(final, ensure_ascii=False, indent=2), encoding="utf-8")
     save_state(latest_checkpoint, model, optimizer, args, epoch, next_line,
                global_examples, global_tokens, best, started,
                replay_examples, replay_tokens)
+    native_signatures = greedy_signatures(
+        model, dreams, args, sp, direction_ids, eos
+    )
+    reloaded = ButterflyRecursive(
+        vocab, args.dim, args.hidden, args.heap_width, pad,
+        "butterfly", args.coupling_scale, dynamic_width=True,
+    ).to(args.device)
+    reload_payload = torch.load(latest_checkpoint, map_location="cpu", weights_only=False)
+    reloaded.load_state_dict(reload_payload["state_dict"], strict=True)
+    reload_signatures = greedy_signatures(
+        reloaded, dreams, args, sp, direction_ids, eos
+    )
+    final["reload_audit"] = {
+        "probes": len(native_signatures),
+        "greedy_exact": native_signatures == reload_signatures,
+    }
+    del reloaded, reload_payload
+    (output / "summary.json").write_text(
+        json.dumps(final, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     final_dream = render_dreams(model, dreams, args, sp, direction_ids, pad, bos, eos, pieces, global_examples, final)
     if args.notify:
         notify(f"TreeHeap {args.mode} training finished", output / "summary.json")

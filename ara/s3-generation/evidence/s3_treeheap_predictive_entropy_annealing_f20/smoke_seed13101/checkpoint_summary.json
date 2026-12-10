@@ -1,0 +1,81 @@
+{
+  "checkpoint": "ara/s3-generation/evidence/s3_epoch_repeat_scaling_e01/formal_seed11301/treeheap-106m/checkpoint_latest.pt",
+  "checkpoint_state_sha256": "e587931ef0e475467e045aed85d4fbfd6b716610f45cdfec1e297f8023ca31c7",
+  "source_state_sha256": "5547eeced555989cacc2e663441729fbb1b971969852eae86165ff3d193d3a1e",
+  "manifest": "ara/s3-generation/evidence/s3_treeheap_multiverb_semantic_auxiliary_f18/formal_seed12902/manifest.json",
+  "manifest_sha256": "5a0a453b8b670adb5370494d2a6395d4d2ef2ab0472b78795fed89c57e757b3c",
+  "rows": 1680,
+  "concepts": [
+    "carry",
+    "eat",
+    "like",
+    "push",
+    "want"
+  ],
+  "family_count": 21,
+  "depths": [
+    5,
+    6,
+    7
+  ],
+  "head_contract": "one frozen diagonal-LDA direction and calibrator shared across every depth and level within each stage",
+  "endpoints": {
+    "fold": {
+      "leaf": {
+        "auroc": 0.5815972222222222,
+        "bce": 0.719692269916818,
+        "brier": 0.2609919736341629,
+        "predictive_entropy": 0.6502097287815364,
+        "confidence": 0.22411069150482313
+      },
+      "root": {
+        "auroc": 0.5719246031746031,
+        "bce": 0.8347925861669448,
+        "brier": 0.288683395818269,
+        "predictive_entropy": 0.5501185830451999,
+        "confidence": 0.4212928753612566
+      }
+    },
+    "read_facing": {
+      "leaf": {
+        "auroc": 0.5848214285714285,
+        "bce": 0.7035566705416247,
+        "brier": 0.2547455993537049,
+        "predictive_entropy": 0.6747691946522449,
+        "confidence": 0.1659123601712847
+      },
+      "root": {
+        "auroc": 0.564484126984127,
+        "bce": 0.7493894260740602,
+        "brier": 0.26727419618380205,
+        "predictive_entropy": 0.6233201124577247,
+        "confidence": 0.29436788763347027
+      }
+    }
+  },
+  "deltas": {
+    "fold": {
+      "root_minus_leaf_auroc": -0.009672619047619069,
+      "root_minus_leaf_bce": 0.11510031625012684,
+      "root_minus_leaf_entropy": -0.10009114573633648,
+      "bce_nonincrease_fraction": 0.4507936507936508,
+      "entropy_nonincrease_fraction": 0.8920634920634921
+    },
+    "read_facing": {
+      "root_minus_leaf_auroc": -0.020337301587301515,
+      "root_minus_leaf_bce": 0.04583275553243549,
+      "root_minus_leaf_entropy": -0.05144908219452027,
+      "bce_nonincrease_fraction": 0.42857142857142855,
+      "entropy_nonincrease_fraction": 0.7333333333333333
+    }
+  },
+  "gates": {
+    "O0_finite": true,
+    "O1_frozen_checkpoint": true,
+    "O2_label_shuffle_near_chance": true,
+    "P2_fold_effective_annealing": false,
+    "P3_read_effective_annealing": false,
+    "P4_fold_majority_adjacent_steps": false
+  },
+  "boundary": "Protocol leaves are learned, potentially overlapping slots that already observe the source tree. This diagnoses the current architecture but is not a token-by-token conditional-entropy proof."
+}

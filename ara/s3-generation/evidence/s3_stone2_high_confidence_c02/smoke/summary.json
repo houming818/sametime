@@ -1,0 +1,74 @@
+{
+  "claim": "S3-STONE2-HIGH-CONFIDENCE-C02",
+  "host": "io",
+  "mode": "smoke",
+  "epoch": 4,
+  "next_line": 0,
+  "global_examples": 62983146,
+  "global_tokens": 1331969090,
+  "replay_examples": 6063,
+  "replay_tokens": 147702,
+  "elapsed_sec": 460.58213567733765,
+  "test_native": {
+    "en2zh": 3.0209786238687446,
+    "zh2en": 2.6508440708630965,
+    "mean": 2.8359113473659203
+  },
+  "test_identity": {
+    "en2zh": 3.365135181606432,
+    "zh2en": 2.931262328537427,
+    "mean": 3.1481987550719293
+  },
+  "identity_damage": 0.31228740770600893,
+  "initial_valid": {
+    "en2zh": 3.3115013128817328,
+    "zh2en": 2.8012874411800195,
+    "mean": 3.056394377030876
+  },
+  "initial_test": {
+    "en2zh": 2.9938558929707275,
+    "zh2en": 2.6312144876501122,
+    "mean": 2.81253519031042
+  },
+  "best_valid_mean": 2.9164078754129594,
+  "config": {
+    "mode": "smoke",
+    "data": "/home/nio/datasets/nio_clean_zhen_s098_14m_v1/train.zh-en.tsv",
+    "eval_data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "dreams": "ara/s3-generation/dreams_product_v1_core.tsv",
+    "evidence_dir": "ara/s3-generation/evidence/s3_stone2_high_confidence_c02/smoke",
+    "resume": null,
+    "init_checkpoint": "ara/s3-generation/evidence/s3_stone1_butterfly_product_v1/product_bi_seed9301/checkpoint_best.pt",
+    "run_claim": "S3-STONE2-HIGH-CONFIDENCE-C02",
+    "identity_replay_ratio": 0.2,
+    "wake_lines": "",
+    "device": "cuda",
+    "seed": 14201,
+    "heap_width": 256,
+    "max_content": 253,
+    "dim": 256,
+    "hidden": 256,
+    "coupling_scale": 0.25,
+    "lr": 0.0002,
+    "epochs": 4,
+    "time_budget_hours": 0.5,
+    "block_lines": 10000,
+    "max_lines": 30000,
+    "wake_blocks": 1,
+    "save_blocks": 1,
+    "eval_pairs": 256,
+    "eval_scan": 3000000,
+    "batch_32": 64,
+    "batch_64": 32,
+    "batch_128": 16,
+    "batch_256": 8,
+    "dream_max_output": 128,
+    "notify": false,
+    "full_initial_eval": true
+  },
+  "reload_audit": {
+    "probes": 32,
+    "greedy_exact": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "claim": "NIO-MONO-CLEAN-C01",
+  "family": "mono",
+  "status": "scorer_smoke",
+  "rows": 2000,
+  "rows_scanned": 100000,
+  "source_counts": {
+    "news2016zh": 50000,
+    "wiki_zh": 50000
+  },
+  "sample_sha256": "df154024d0b8043c97e21cd597c36df757bd71068ec2b753a55010b3f84efac3",
+  "seed": 15101,
+  "model": "/home/nio/models/bge-reranker-v2-m3",
+  "observed_quantiles": {
+    "0": 1.9988918211311102e-05,
+    "0.01": 0.003260345896705985,
+    "0.05": 0.03697755187749863,
+    "0.1": 0.12592275440692902,
+    "0.25": 0.7024279832839966,
+    "0.5": 0.9725714921951294,
+    "0.75": 0.9960391521453857,
+    "0.9": 0.9991030693054199,
+    "0.95": 0.9995575547218323,
+    "0.99": 0.9998706579208374,
+    "1": 0.999966025352478
+  },
+  "shuffle_quantiles": {
+    "0": 1.593661909282673e-05,
+    "0.01": 1.7778551409719512e-05,
+    "0.05": 2.732141365413554e-05,
+    "0.1": 4.7206227463902906e-05,
+    "0.25": 0.0003077430883422494,
+    "0.5": 0.017045317217707634,
+    "0.75": 0.5545307993888855,
+    "0.9": 0.9526622891426086,
+    "0.95": 0.9849274158477783,
+    "0.99": 0.9974689483642578,
+    "1": 0.9996699094772339
+  },
+  "shuffle_auc": 0.864759125,
+  "flags": {
+    "mojibake": 2,
+    "low_cjk_ratio": 5,
+    "too_short": 0,
+    "url_or_contact": 50,
+    "extreme_repetition": 5
+  },
+  "gates": {
+    "P0_complete_finite": true,
+    "P1_auc": true,
+    "P2_median_separation": true
+  },
+  "seconds": 21.027822017669678,
+  "warning": "Relation-score smoke only. It does not establish factual correctness or a filtering threshold."
+}

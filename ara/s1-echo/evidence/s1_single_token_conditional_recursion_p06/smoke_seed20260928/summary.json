@@ -1,0 +1,260 @@
+{
+  "claim": "S1-SINGLE-TOKEN-CONDITIONAL-RECURSION-P06-C01",
+  "status": "supported",
+  "boundary": "Tokens fall individually; explicit n-gram count tensors are an existence ruler, not the final TreeHeap storage.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_single_token_conditional_recursion_p06/smoke_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "train_records": 300,
+    "dev_records": 60,
+    "test_records": 60,
+    "split_mod": 20,
+    "max_chars": 1000,
+    "vocab_size": 256,
+    "max_dev_events": 8000,
+    "max_test_events": 8000,
+    "accuracy_events": 3000,
+    "alpha": 0.1,
+    "tau_grid": "0.1,0.3,1,3,10,30,100",
+    "bootstrap": 300,
+    "seed": 20260928
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 300,
+        "source_line_sha256": "722d2b1fb093f6d7432b829cb72a0af8535a25a187623fb0c2b11c0158272fb7",
+        "tokens": 123313
+      },
+      "dev": {
+        "documents": 60,
+        "source_line_sha256": "d5f4ce252b8e3da4363a41faef0e7e3dedb1a38f2fe1eb86d4bcce462958df4f",
+        "tokens": 23044
+      },
+      "test": {
+        "documents": 60,
+        "source_line_sha256": "af0328e80e575f157d97aa1fa43eb3eddc7d6153150aed5db3886d05396435f9",
+        "tokens": 23089
+      }
+    },
+    "vocabulary_size": 256,
+    "top_train_tokens": [
+      [
+        "，",
+        9165
+      ],
+      [
+        "的",
+        5219
+      ],
+      [
+        "。",
+        3479
+      ],
+      [
+        "、",
+        2115
+      ],
+      [
+        "了",
+        1157
+      ],
+      [
+        "是",
+        1102
+      ],
+      [
+        "在",
+        1092
+      ],
+      [
+        "“",
+        1042
+      ],
+      [
+        "”",
+        1033
+      ],
+      [
+        "一",
+        719
+      ],
+      [
+        "和",
+        700
+      ],
+      [
+        "不",
+        571
+      ],
+      [
+        "有",
+        568
+      ],
+      [
+        "：",
+        501
+      ],
+      [
+        "也",
+        453
+      ],
+      [
+        "为",
+        384
+      ],
+      [
+        "就",
+        375
+      ],
+      [
+        "！",
+        365
+      ],
+      [
+        "与",
+        361
+      ],
+      [
+        "中",
+        342
+      ]
+    ],
+    "train_trigram_events": 9137,
+    "dev_events": 1421,
+    "test_events": 1664,
+    "test_document_ids_sha256": "7286652d43e99f0365c529aee752b535e120e6204c06c4d7bc0e051b2e8d452e"
+  },
+  "selected": {
+    "tau2": 30.0,
+    "tau3": 100.0
+  },
+  "tuning": {
+    "tau2": [
+      {
+        "tau": 0.1,
+        "nll": 5.087978579049586
+      },
+      {
+        "tau": 0.3,
+        "nll": 4.850573836215453
+      },
+      {
+        "tau": 1.0,
+        "nll": 4.595739341461246
+      },
+      {
+        "tau": 3.0,
+        "nll": 4.37757042662305
+      },
+      {
+        "tau": 10.0,
+        "nll": 4.182186747737576
+      },
+      {
+        "tau": 30.0,
+        "nll": 4.0912591434085845
+      },
+      {
+        "tau": 100.0,
+        "nll": 4.139797009898675
+      }
+    ],
+    "tau3": [
+      {
+        "tau": 0.1,
+        "nll": 5.558549365591503
+      },
+      {
+        "tau": 0.3,
+        "nll": 5.093835196359994
+      },
+      {
+        "tau": 1.0,
+        "nll": 4.650243824225409
+      },
+      {
+        "tau": 3.0,
+        "nll": 4.348648886923828
+      },
+      {
+        "tau": 10.0,
+        "nll": 4.155310264689682
+      },
+      {
+        "tau": 30.0,
+        "nll": 4.085314119450883
+      },
+      {
+        "tau": 100.0,
+        "nll": 4.073472095007137
+      }
+    ]
+  },
+  "test": {
+    "nll": {
+      "unigram": 5.015942295105396,
+      "bigram": 4.063551422364827,
+      "trigram": 4.032534706840078,
+      "shuffled_first": 4.066090974374041
+    },
+    "perplexity": {
+      "unigram": 150.79816621250617,
+      "bigram": 58.180568380520675,
+      "trigram": 56.403697047320385,
+      "shuffled_first": 58.32850873144676
+    },
+    "unigram_to_bigram_gain": 0.952390872740569,
+    "bigram_to_trigram_gain": 0.03101671552474894,
+    "aligned_trigram_vs_shuffled_gain": 0.0335562675339629,
+    "bootstrap_bigram_minus_trigram": {
+      "mean": 0.031016715524748547,
+      "p2_5": 0.01964650749562888,
+      "p50": 0.031524982248406525,
+      "p97_5": 0.04296772100057211,
+      "samples": 300
+    },
+    "accuracy": {
+      "events": 1664,
+      "bigram_top1": 0.18209134615384615,
+      "trigram_top1": 0.18870192307692307
+    },
+    "partitions": {
+      "seen_history": {
+        "events": 1187,
+        "bigram_nll": 4.074835480720662,
+        "trigram_nll": 4.03135459223441,
+        "gain": 0.043480888486252395
+      },
+      "unseen_history": {
+        "events": 477,
+        "bigram_nll": 4.03547138616278,
+        "trigram_nll": 4.03547138616278,
+        "gain": 0.0
+      },
+      "seen_exact_trigram": {
+        "events": 468,
+        "bigram_nll": 2.674790484392606,
+        "trigram_nll": 2.420013957346031,
+        "gain": 0.25477652704657516
+      },
+      "unseen_exact_trigram": {
+        "events": 1196,
+        "bigram_nll": 4.606979615484392,
+        "trigram_nll": 4.66352108707688,
+        "gain": -0.05654147159248794
+      }
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_bigram_gain_ge_0_01": true,
+    "P2_trigram_gain_ge_0_01": true,
+    "P3_aligned_beats_shuffled_ge_0_005": true,
+    "P4_bootstrap_positive": true,
+    "P5_top1_not_lower": true
+  },
+  "elapsed_seconds": 4.735442161560059
+}

@@ -34,3 +34,9 @@
 io 任务 698：真实英文语料 128/16/16 文本窗口，三个模式各执行一步联合集成，冻结表无梯度，GPU checkpoint 重载 logits 最大误差为零。三模式连续共享同一个模型并非独立对照，3 步 loss 不是质量结果。训练合同、数据哈希、独立初始化、GPU 连续恢复及缺失预处理依赖仍待完成，不能据此启动正式任务。非模型摘要见 `../s1-echo/evidence/s1_pretrained_embedding_smoke/seed20261105/summary.json`。
 
 io 任务 699：四组独立初始化共享非 embedding 参数，真实英文语料 512/64/64 文本，每组 10 步；三组预训练表冻结，随机对照可训练。非模型摘要见 `../s1-echo/evidence/s1_pretrained_matched_smoke/seed20261105/summary.json`；仅证明小规模接口可用，不能用于质量比较。任务 700 CPU/GPU 小线性模型续训测试通过，不能代替真实大模型端到端恢复；正式 runner、冻结预训练的真实续训核验、数据摘要和时间预算控制仍未完成。
+
+重要边界：目前 `s1_pretrained_tree_model.py` 只是二叉线性 FOLD + 输出头，不含 TreeHeap 递归 QK/READ；不可未经说明用它作为完整 TreeHeap 长征或声称实现了统一架构。按时间单独运行各组也不保证相同步数；正式合同需要先做吞吐测量并固定一致的训练事件预算，同时处理总 72 小时与超时用户确认之间的约束。
+
+架构候选核查：`../s3-generation/src/s3_tree_qk_path_encoding_smoke.py` 的 `TreeEncoder.embedding` 和 `TreeQKModel` 提供现成 embedding/FOLD/递归 QK 路线，`s3_tree_qk_stop_array.py` 是其适配器。需先核实 decoder 目标 token、padding 和原有训练合同，再设计 512 维冻结输入表到模型维度的投影接口；不能仅替换 embedding 而让预训练向量与线性层维度不匹配。是否采用该历史架构尚未验证。
+
+任务 704：将该历史模型以固定八 token 窗口接入冻结预训练表、64 维投影和三种矩阵视角，真实英文语料每组仅一步，有限 loss 与输入表冻结检查通过。摘要 `../s3-generation/evidence/s3_pretrained_qk_real_smoke/seed20261106/summary.json`。此只证明接口，未覆盖四组完整预算、数据哈希、端到端 checkpoint、padding 长句、多种子或训练质量，正式长征仍未开始。

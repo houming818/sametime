@@ -1,0 +1,193 @@
+{
+  "claim": "M0-KERNEL-GROWTH-SMOKE-C01",
+  "status": "mechanism_smoke",
+  "seed": 20260810,
+  "samples": 256,
+  "leaf_tokens": 8,
+  "windows": [
+    1,
+    3,
+    7,
+    15
+  ],
+  "steps": 2500,
+  "hidden": 64,
+  "learning_rate": 0.01,
+  "initial_max_logit_diff": 0.0,
+  "same_parameter_count_each_arm": 11536,
+  "arms": {
+    "1": {
+      "oracle_nll": 0.6255252847913653,
+      "learned_nll": 0.6255379319190979,
+      "token_accuracy": 0.63671875,
+      "sequence_exact": 0.0078125,
+      "mirror_nll": 0.6255379319190979,
+      "mirror_damage": 0.0,
+      "active_path_norm": 0.0,
+      "trace": [
+        {
+          "step": 0,
+          "nll": 0.6982265710830688
+        },
+        {
+          "step": 1,
+          "nll": 0.7580838799476624
+        },
+        {
+          "step": 10,
+          "nll": 0.6312375664710999
+        },
+        {
+          "step": 100,
+          "nll": 0.6259965300559998
+        },
+        {
+          "step": 500,
+          "nll": 0.6256279945373535
+        },
+        {
+          "step": 1000,
+          "nll": 0.625535786151886
+        },
+        {
+          "step": 2500,
+          "nll": 0.6255379319190979
+        }
+      ]
+    },
+    "3": {
+      "oracle_nll": 0.5410977602005005,
+      "learned_nll": 0.5410987734794617,
+      "token_accuracy": 0.6875,
+      "sequence_exact": 0.01953125,
+      "mirror_nll": 1.4161933660507202,
+      "mirror_damage": 0.8750945925712585,
+      "active_path_norm": 2.373786211013794,
+      "trace": [
+        {
+          "step": 0,
+          "nll": 0.6982265710830688
+        },
+        {
+          "step": 1,
+          "nll": 0.7584691047668457
+        },
+        {
+          "step": 10,
+          "nll": 0.6257462501525879
+        },
+        {
+          "step": 100,
+          "nll": 0.5506255030632019
+        },
+        {
+          "step": 500,
+          "nll": 0.5411257147789001
+        },
+        {
+          "step": 1000,
+          "nll": 0.541124701499939
+        },
+        {
+          "step": 2500,
+          "nll": 0.5410987734794617
+        }
+      ]
+    },
+    "7": {
+      "oracle_nll": 0.3465735912322998,
+      "learned_nll": 0.3465889096260071,
+      "token_accuracy": 0.75,
+      "sequence_exact": 0.1796875,
+      "mirror_nll": 3.048975706100464,
+      "mirror_damage": 2.7023868560791016,
+      "active_path_norm": 3.6461257934570312,
+      "trace": [
+        {
+          "step": 0,
+          "nll": 0.6982265710830688
+        },
+        {
+          "step": 1,
+          "nll": 0.7569985389709473
+        },
+        {
+          "step": 10,
+          "nll": 0.5756200551986694
+        },
+        {
+          "step": 100,
+          "nll": 0.3484920859336853
+        },
+        {
+          "step": 500,
+          "nll": 0.35621199011802673
+        },
+        {
+          "step": 1000,
+          "nll": 0.34671446681022644
+        },
+        {
+          "step": 2500,
+          "nll": 0.3465889096260071
+        }
+      ]
+    },
+    "15": {
+      "oracle_nll": 0.0,
+      "learned_nll": 1.8283020608578227e-07,
+      "token_accuracy": 1.0,
+      "sequence_exact": 1.0,
+      "mirror_nll": 8.496231079101562,
+      "mirror_damage": 8.496231079101562,
+      "active_path_norm": 4.404128551483154,
+      "trace": [
+        {
+          "step": 0,
+          "nll": 0.6982265710830688
+        },
+        {
+          "step": 1,
+          "nll": 0.7509894371032715
+        },
+        {
+          "step": 10,
+          "nll": 0.36597737669944763
+        },
+        {
+          "step": 100,
+          "nll": 8.99823135114275e-06
+        },
+        {
+          "step": 500,
+          "nll": 1.9532631085894536e-06
+        },
+        {
+          "step": 1000,
+          "nll": 7.92321202425228e-07
+        },
+        {
+          "step": 2500,
+          "nll": 1.8283020608578227e-07
+        }
+      ]
+    }
+  },
+  "gates": {
+    "G1_initial_conservative_extension": true,
+    "G2_oracle_nll_strictly_decreases": true,
+    "G3_learned_nll_strictly_decreases": true,
+    "G4_full_window_token_accuracy": true,
+    "G5_full_window_sequence_exact": true,
+    "G6_full_window_mirror_causal": true,
+    "G7_nontrivial_path_learning": true
+  },
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.12.0+cu130",
+    "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.35"
+  },
+  "elapsed_sec": 11.633524179458618,
+  "interpretation_boundary": "This smoke tests addressed receptive-field growth only; it makes no language, grammar, encoder-induction, or product claim.",
+  "passed": true
+}

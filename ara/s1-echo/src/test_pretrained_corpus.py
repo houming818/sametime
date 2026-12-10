@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from s1_pretrained_corpus import fingerprint_windows, prepare_windows
+from s1_pretrained_corpus import fingerprint_windows, prepare_windows, validate_windows
 
 
 class FakeTokenizer:
@@ -13,6 +13,16 @@ class FakeTokenizer:
 
 
 class CorpusTests(unittest.TestCase):
+    def test_window_validation(self):
+        splits = {name: [[1] * 9] for name in ("train", "valid", "test")}
+        validate_windows(splits, vocab_size=2)
+        splits["test"] = [[2] * 9]
+        with self.assertRaises(ValueError):
+            validate_windows(splits, vocab_size=2)
+        splits["test"] = [[1] * 8]
+        with self.assertRaises(ValueError):
+            validate_windows(splits, vocab_size=2)
+
     def test_hash_split_and_dedup(self):
         examples = {"train": [], "valid": [], "test": []}
         for i in range(10000):

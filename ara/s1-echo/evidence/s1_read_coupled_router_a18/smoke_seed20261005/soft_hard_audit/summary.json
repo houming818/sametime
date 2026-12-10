@@ -1,0 +1,42 @@
+{
+  "format": "a18_soft_hard_read_audit_v1",
+  "trainable_parameters": 0,
+  "data": {
+    "start_valid_line": 1250000,
+    "scan_valid_lines": 30000,
+    "first_raw_line": 1250000,
+    "last_raw_line": 1251363,
+    "region_sha256": "cd8005b31e40e2deaa58740da1c7c84baf91064ec4dbfb29ebb48320c2ab971d",
+    "examples": 10000,
+    "window": 4,
+    "mean_context_tokens": 4.749899864196777
+  },
+  "candidates": {
+    "A14": {
+      "checkpoint": "ara/s1-echo/evidence/s1_probability_residual_corpus_scale_a14/formal/runs/train_1000000_depth_5/embedding_checkpoint.pt",
+      "soft_nll": 4.955856589943557,
+      "hard": {
+        "nll": 4.775107056912064,
+        "top1": 0.1398,
+        "top5": 0.3288,
+        "mrr": 0.23439652035210926,
+        "examples": 10000
+      },
+      "soft_minus_hard_nll": 0.18074953303149321,
+      "max_soft_leaf_mass": 0.05845870984007786
+    },
+    "A18": {
+      "checkpoint": "ara/s1-echo/evidence/s1_read_coupled_router_a18/smoke_seed20261005/train/embedding_checkpoint.pt",
+      "soft_nll": 4.758577711810279,
+      "hard": {
+        "nll": 4.899334801724838,
+        "top1": 0.1213,
+        "top5": 0.3025,
+        "mrr": 0.21345130156440104,
+        "examples": 10000
+      },
+      "soft_minus_hard_nll": -0.14075708991455915,
+      "max_soft_leaf_mass": 0.13478569833703732
+    }
+  }
+}

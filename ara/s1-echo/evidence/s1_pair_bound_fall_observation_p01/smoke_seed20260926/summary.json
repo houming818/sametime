@@ -1,0 +1,106 @@
+{
+  "claim": "S1-PAIR-FALL-P01-C01",
+  "boundary": "Ordered adjacent pairs fall as directly observed joint context fields; no recursive binder, READ, decoder, or generation claim.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_pair_bound_fall_observation_p01/smoke_seed20260926",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "source": [],
+    "max_rows_per_source": 1000,
+    "pair_budget": 512,
+    "context_budget": 256,
+    "min_pair_count": 3,
+    "min_token_id": 4,
+    "window": 3,
+    "test_mod": 20,
+    "fit_ratio": 0.8,
+    "alpha": 0.05,
+    "depth": 4,
+    "iterations": 64,
+    "temperature": 0.02,
+    "seed": 20260926,
+    "device": "cuda"
+  },
+  "sources": {
+    "mono": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "parallel": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+    "qa": "/home/nio/datasets/nio/releases/NioQA-ZH-S090-v1/data.jsonl"
+  },
+  "shape": {
+    "pairs": 471,
+    "contexts": 256,
+    "leaves": 16
+  },
+  "receipts": {
+    "pass1": {
+      "rows": {
+        "mono": 1000,
+        "parallel": 1000,
+        "qa": 1000
+      },
+      "texts": {
+        "mono": 1000,
+        "parallel": 2000,
+        "qa": 2000
+      },
+      "tokens": {
+        "mono": 485363,
+        "parallel": 46484,
+        "qa": 252519
+      },
+      "candidate_pairs": 361653,
+      "selected_pairs": 512,
+      "selected_contexts": 256,
+      "selected_pair_train_occurrences": 42644,
+      "elapsed_seconds": 0.5689907073974609
+    },
+    "pass2": {
+      "pair_context_train": 87578,
+      "pair_context_test": 12285,
+      "pair_occurrences_train": 42644,
+      "pair_occurrences_test": 6105,
+      "member_tokens": 434,
+      "elapsed_seconds": 0.9160137176513672
+    }
+  },
+  "search": {
+    "initial_dev_nll": 4.9849224012972195,
+    "best_dev_nll": 4.9849224012972195,
+    "dev_gain": 0.0,
+    "accepted": 52
+  },
+  "sealed_test_nll": {
+    "initial": 5.059715504950969,
+    "searched": 5.059715504950969,
+    "random": 5.124453888369608,
+    "pair_hash": 5.126384208032017,
+    "frequency": 5.132104192636207,
+    "left_only": 5.107205541459471,
+    "right_only": 5.10254548179303
+  },
+  "structure": {
+    "leaf_utilization": 1.0,
+    "occupancy_entropy": 0.9999165249537363,
+    "assignment_sha256": "797e6a8c38fa70a15b0926c1022808816be975a4d3b63dba1d5d9ed35aa9d5f8"
+  },
+  "dependence": {
+    "left_token_nmi": 0.4616962738534664,
+    "right_token_nmi": 0.5019042358767686,
+    "frequency_bucket_nmi": 0.06322524340437909
+  },
+  "composition_audit": {
+    "unigram_mean_route_agreement": 0.14861995753715498
+  },
+  "reverse_pair_audit": {
+    "pairs": 25,
+    "different_leaf_rate": 0.92,
+    "mean_common_path_nodes": 1.84
+  },
+  "gates": {
+    "finite": true,
+    "pairs_ge_256": true,
+    "leaf_utilization_ge_0_50": true,
+    "dev_improves": false,
+    "sealed_beats_all_controls": true
+  },
+  "claim_supported": false
+}

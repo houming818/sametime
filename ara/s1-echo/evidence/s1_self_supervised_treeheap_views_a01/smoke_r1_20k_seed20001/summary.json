@@ -1,0 +1,396 @@
+{
+  "claim": "S1-SELF-VIEW-C01",
+  "experiment": "P-S1-SELF-VIEW-A01",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_self_supervised_treeheap_views_a01/smoke_r1_20k_seed20001",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "max_rows_per_source": 20000,
+    "target_budget": 512,
+    "leaves": 16,
+    "steps": 240,
+    "trace_every": 40,
+    "window": 3,
+    "learning_rate": 0.02,
+    "balance_weight": 0.1,
+    "stability_weight": 0.25,
+    "temperature": 0.7,
+    "alpha": 0.05,
+    "progress_every": 10000,
+    "seed": 20001,
+    "device": "cuda"
+  },
+  "input": {
+    "tokenizer_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "sources": {
+      "mono": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+      "parallel": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+      "qa": "/home/nio/datasets/nio/releases/NioQA-ZH-S090-v1/data.jsonl"
+    }
+  },
+  "expansion_audit": {
+    "vocab_size": 32000,
+    "piece_stage_counts": {
+      "atomic": 4066,
+      "repeat": 113,
+      "merge2": 8425,
+      "short": 9590,
+      "long": 9802
+    },
+    "segmentation_fallbacks": {
+      "atomic": 0,
+      "repeat": 0,
+      "merge2": 0,
+      "short": 0,
+      "long": 0
+    }
+  },
+  "pass1": {
+    "rows": {
+      "mono": 20000,
+      "parallel": 20000,
+      "qa": 20000
+    },
+    "texts": {
+      "mono": 20000,
+      "parallel": 40000,
+      "qa": 40000
+    },
+    "full_bpe_tokens": {
+      "mono": 9696299,
+      "parallel": 940832,
+      "qa": 5181891
+    },
+    "expected_rows": {
+      "mono": 20000,
+      "parallel": 20000,
+      "qa": 20000
+    },
+    "exact_rows": true,
+    "elapsed_seconds": 22.502716541290283
+  },
+  "selection": {
+    "requested_budget": 512,
+    "selected_with_parent_closure": 950,
+    "stage_counts": {
+      "atomic": 293,
+      "repeat": 21,
+      "merge2": 302,
+      "short": 232,
+      "long": 102
+    },
+    "binary_parent_links": 623
+  },
+  "view_receipt": {
+    "source_rows": {
+      "mono": 20000,
+      "parallel": 20000,
+      "qa": 20000
+    },
+    "view_records": {
+      "A": 20000,
+      "B": 20000,
+      "C": 20000
+    },
+    "view_texts": {
+      "A": 33333,
+      "B": 33334,
+      "C": 33333
+    },
+    "view_pairs": {
+      "A": 19050359,
+      "B": 18918386,
+      "C": 18623203
+    },
+    "stage_pairs": {
+      "A": {
+        "atomic": 16462958,
+        "repeat": 175669,
+        "merge2": 2098566,
+        "short": 292575,
+        "long": 20591
+      },
+      "B": {
+        "atomic": 16342532,
+        "repeat": 174225,
+        "merge2": 2090590,
+        "short": 290946,
+        "long": 20093
+      },
+      "C": {
+        "atomic": 16077846,
+        "repeat": 173239,
+        "merge2": 2061742,
+        "short": 289714,
+        "long": 20662
+      }
+    },
+    "elapsed_seconds": 52.031299114227295
+  },
+  "train_active_units": 950,
+  "common_active_units": 950,
+  "count_sha256": {
+    "A": "9daf6721c25cc1e710c7892be675f14d9282d7d350b1237d91a1c9afdaf3158c",
+    "B": "d8752e903a311bcfa38e6ab6c64bb573cbfdfa612c64b4bb05c727131224579d",
+    "C": "166a57aec6b531680f3e138a8b991982c4e08d5652ead0a26186924159c8d668"
+  },
+  "arms": {
+    "own_view": {
+      "name": "own_view",
+      "mode": "own",
+      "initial_hash": "05bd4d28921b5bae7d3c7a1062e1466c0fd6b38dc41a03cc30c9d6ff3742b08e",
+      "trace": [
+        {
+          "step": 0,
+          "objective": 6.8564982414245605,
+          "nll": 6.856461524963379,
+          "tree_distance": 0.002372310496866703,
+          "balance": 0.0003673747705761343,
+          "conservation": 1.1920928955078125e-07
+        },
+        {
+          "step": 40,
+          "objective": 5.944607734680176,
+          "nll": 5.939358711242676,
+          "tree_distance": 0.011151646263897419,
+          "balance": 0.05249230936169624,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 80,
+          "objective": 5.1487345695495605,
+          "nll": 5.131460189819336,
+          "tree_distance": 0.028117449954152107,
+          "balance": 0.17274518311023712,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 120,
+          "objective": 4.850203037261963,
+          "nll": 4.830991744995117,
+          "tree_distance": 0.03351052477955818,
+          "balance": 0.19211527705192566,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 160,
+          "objective": 4.727549076080322,
+          "nll": 4.710206508636475,
+          "tree_distance": 0.035542409867048264,
+          "balance": 0.1734263300895691,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 200,
+          "objective": 4.664676189422607,
+          "nll": 4.650881767272949,
+          "tree_distance": 0.036743614822626114,
+          "balance": 0.1379465013742447,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 240,
+          "objective": 4.629269599914551,
+          "nll": 4.617084980010986,
+          "tree_distance": 0.036727067083120346,
+          "balance": 0.12184731662273407,
+          "conservation": 1.7881393432617188e-07
+        }
+      ],
+      "final": {
+        "train_nll": 4.617084980010986,
+        "sealed_c_nll": 4.6129350662231445,
+        "sealed_c_self_route_nll": 4.612659454345703,
+        "shuffled_cross_nll": 6.166011810302734,
+        "ab_tree_distance": 0.036727067083120346,
+        "mean_to_c_tree_distance": 0.03557368367910385,
+        "ab_js": 0.003128229407593608,
+        "mean_to_c_js": 0.002964342013001442,
+        "conservation_max_abs": 1.7881393432617188e-07,
+        "leaf_used": 16,
+        "leaf_utilization": 1.0,
+        "largest_leaf_fraction": 0.11894737184047699,
+        "occupancy_entropy": 0.9636371731758118
+      },
+      "finite": true
+    },
+    "cross_predict": {
+      "name": "cross_predict",
+      "mode": "cross",
+      "initial_hash": "05bd4d28921b5bae7d3c7a1062e1466c0fd6b38dc41a03cc30c9d6ff3742b08e",
+      "trace": [
+        {
+          "step": 0,
+          "objective": 6.8564982414245605,
+          "nll": 6.856461524963379,
+          "tree_distance": 0.002372310496866703,
+          "balance": 0.0003673747705761343,
+          "conservation": 1.1920928955078125e-07
+        },
+        {
+          "step": 40,
+          "objective": 5.94461727142334,
+          "nll": 5.939367771148682,
+          "tree_distance": 0.01115015521645546,
+          "balance": 0.05249618738889694,
+          "conservation": 1.1920928955078125e-07
+        },
+        {
+          "step": 80,
+          "objective": 5.148712635040283,
+          "nll": 5.131439208984375,
+          "tree_distance": 0.028097005560994148,
+          "balance": 0.17273280024528503,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 120,
+          "objective": 4.8502116203308105,
+          "nll": 4.831128120422363,
+          "tree_distance": 0.0334436297416687,
+          "balance": 0.19083695113658905,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 160,
+          "objective": 4.726763725280762,
+          "nll": 4.709733486175537,
+          "tree_distance": 0.03542858734726906,
+          "balance": 0.1703035533428192,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 200,
+          "objective": 4.66452693939209,
+          "nll": 4.650786399841309,
+          "tree_distance": 0.03653872013092041,
+          "balance": 0.13740576803684235,
+          "conservation": 2.384185791015625e-07
+        },
+        {
+          "step": 240,
+          "objective": 4.629286766052246,
+          "nll": 4.61713981628418,
+          "tree_distance": 0.03642202168703079,
+          "balance": 0.12146863341331482,
+          "conservation": 2.384185791015625e-07
+        }
+      ],
+      "final": {
+        "train_nll": 4.61713981628418,
+        "sealed_c_nll": 4.612799167633057,
+        "sealed_c_self_route_nll": 4.6125264167785645,
+        "shuffled_cross_nll": 6.166472911834717,
+        "ab_tree_distance": 0.03642202168703079,
+        "mean_to_c_tree_distance": 0.03543411195278168,
+        "ab_js": 0.0030619092285633087,
+        "mean_to_c_js": 0.002935927826911211,
+        "conservation_max_abs": 2.384185791015625e-07,
+        "leaf_used": 16,
+        "leaf_utilization": 1.0,
+        "largest_leaf_fraction": 0.11894737184047699,
+        "occupancy_entropy": 0.9650235176086426
+      },
+      "finite": true
+    },
+    "cross_stable": {
+      "name": "cross_stable",
+      "mode": "stable",
+      "initial_hash": "05bd4d28921b5bae7d3c7a1062e1466c0fd6b38dc41a03cc30c9d6ff3742b08e",
+      "trace": [
+        {
+          "step": 0,
+          "objective": 6.857091426849365,
+          "nll": 6.856461524963379,
+          "tree_distance": 0.002372310496866703,
+          "balance": 0.0003673747705761343,
+          "conservation": 1.1920928955078125e-07
+        },
+        {
+          "step": 40,
+          "objective": 5.9548563957214355,
+          "nll": 5.951147079467773,
+          "tree_distance": 0.006223190110176802,
+          "balance": 0.021532971411943436,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 80,
+          "objective": 5.158381462097168,
+          "nll": 5.147093772888184,
+          "tree_distance": 0.01851974055171013,
+          "balance": 0.06657437980175018,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 120,
+          "objective": 4.848002910614014,
+          "nll": 4.836114883422852,
+          "tree_distance": 0.017670253291726112,
+          "balance": 0.0747053325176239,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 160,
+          "objective": 4.700821399688721,
+          "nll": 4.685811996459961,
+          "tree_distance": 0.01639437861740589,
+          "balance": 0.10910933464765549,
+          "conservation": 1.7881393432617188e-07
+        },
+        {
+          "step": 200,
+          "objective": 4.644449234008789,
+          "nll": 4.629715919494629,
+          "tree_distance": 0.012928775511682034,
+          "balance": 0.11501076817512512,
+          "conservation": 2.384185791015625e-07
+        },
+        {
+          "step": 240,
+          "objective": 4.618560314178467,
+          "nll": 4.60462760925293,
+          "tree_distance": 0.010580492205917835,
+          "balance": 0.11287764459848404,
+          "conservation": 1.7881393432617188e-07
+        }
+      ],
+      "final": {
+        "train_nll": 4.60462760925293,
+        "sealed_c_nll": 4.599778652191162,
+        "sealed_c_self_route_nll": 4.599567413330078,
+        "shuffled_cross_nll": 6.1876983642578125,
+        "ab_tree_distance": 0.010580492205917835,
+        "mean_to_c_tree_distance": 0.038880448788404465,
+        "ab_js": 0.0005701185436919332,
+        "mean_to_c_js": 0.003121602348983288,
+        "conservation_max_abs": 1.7881393432617188e-07,
+        "leaf_used": 16,
+        "leaf_utilization": 1.0,
+        "largest_leaf_fraction": 0.13789473474025726,
+        "occupancy_entropy": 0.9609631896018982
+      },
+      "finite": true
+    }
+  },
+  "mechanical_gates": {
+    "exact_source_rows": true,
+    "all_views_nonempty": true,
+    "all_stage_views_nonempty": true,
+    "common_units_ge_300": true,
+    "finite": true,
+    "conservation_lt_1e_6": true,
+    "each_objective_decreases": true,
+    "same_initialization": true
+  },
+  "claim_gates": {
+    "cross_c_nll_below_own": true,
+    "stable_c_nll_within_0_05_cross": true,
+    "stable_tree_distance_beats_cross_by_0_02": true,
+    "stable_unshuffled_beats_shuffled": true,
+    "stable_leaf_utilization_ge_0_75": true,
+    "stable_largest_leaf_le_0_20": true
+  },
+  "operational": true,
+  "claim_supported": true,
+  "elapsed_seconds": 82.53137469291687
+}

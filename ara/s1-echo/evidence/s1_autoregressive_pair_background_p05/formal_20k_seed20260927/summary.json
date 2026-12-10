@@ -1,0 +1,692 @@
+{
+  "claim": "S1-PAIR-AUTOREGRESSIVE-P05-C01",
+  "status": "not_supported",
+  "boundary": "One shared vocabulary softmax decoded autoregressively; no pair codebook and no simultaneous two-head output.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_autoregressive_pair_background_p05/formal_20k_seed20260927",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "build_records": 500,
+    "eval_records": 100,
+    "test_mod": 20,
+    "max_chars": 1000,
+    "target_budget": 512,
+    "context_budget": 128,
+    "context_window": 3,
+    "pair_distance": 3,
+    "max_build_pairs": 20000,
+    "max_eval_pairs": 10000,
+    "leaves": 32,
+    "seed_tokens": 64,
+    "split_iters": 4,
+    "alpha": 0.05,
+    "channel_alpha": 0.0001,
+    "residual_clip": 8.0,
+    "beta": 8.0,
+    "hidden": 256,
+    "token_dim": 96,
+    "steps": 800,
+    "batch_size": 512,
+    "learning_rate": 0.003,
+    "weight_decay": 0.0001,
+    "max_output": 8,
+    "seed": 20260927,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "vocabulary": {
+      "records": 500,
+      "tokens": 203535,
+      "unique_tokens": 29409,
+      "top_tokens": [
+        [
+          "，",
+          14918
+        ],
+        [
+          "的",
+          8695
+        ],
+        [
+          "。",
+          5809
+        ],
+        [
+          "、",
+          3284
+        ],
+        [
+          "了",
+          1955
+        ],
+        [
+          "在",
+          1886
+        ],
+        [
+          "是",
+          1803
+        ],
+        [
+          "“",
+          1568
+        ],
+        [
+          "”",
+          1543
+        ],
+        [
+          "一",
+          1197
+        ],
+        [
+          "和",
+          1172
+        ],
+        [
+          "有",
+          984
+        ],
+        [
+          "不",
+          953
+        ],
+        [
+          "：",
+          874
+        ],
+        [
+          "也",
+          750
+        ],
+        [
+          "就",
+          632
+        ],
+        [
+          "为",
+          611
+        ],
+        [
+          "我",
+          591
+        ],
+        [
+          "与",
+          566
+        ],
+        [
+          ".",
+          562
+        ]
+      ]
+    },
+    "build_pair_occurrences": 20000,
+    "build_pair_types": 10028,
+    "heldout_pair_occurrences": 10000,
+    "heldout_unseen_exact_pairs": 3927,
+    "parsed_records": 34,
+    "measurement_dimension": 288
+  },
+  "paired_background_effect": {
+    "seed_background": {
+      "all": {
+        "count": 10000,
+        "first_token_accuracy": 0.5511999726295471,
+        "second_token_accuracy": 0.5464000105857849,
+        "second_given_first_accuracy": 0.9609941840171814,
+        "prefix_pair_exact": 0.529699981212616,
+        "ordered_pair_anywhere": 0.5297,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 1.9993,
+        "median_length": 2.0,
+        "min_length": 1,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.02761933353347343,
+        "mean_max_token_share": 0.51415,
+        "max_output": 8
+      },
+      "seen_pairs": {
+        "count": 6073,
+        "first_token_accuracy": 0.6663922071456909,
+        "second_token_accuracy": 0.6705088019371033,
+        "second_given_first_accuracy": 0.9997528791427612,
+        "prefix_pair_exact": 0.6662275791168213,
+        "ordered_pair_anywhere": 0.666227564630331,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 1.9998353367363741,
+        "median_length": 2,
+        "min_length": 1,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.028491436100131752,
+        "mean_max_token_share": 0.514325703935452,
+        "max_output": 8
+      },
+      "unseen_pairs": {
+        "count": 3927,
+        "first_token_accuracy": 0.3730583190917969,
+        "second_token_accuracy": 0.35446906089782715,
+        "second_given_first_accuracy": 0.8539249300956726,
+        "prefix_pair_exact": 0.3185637891292572,
+        "ordered_pair_anywhere": 0.31856378915202443,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 1.998472116119175,
+        "median_length": 2,
+        "min_length": 1,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.02626880897730171,
+        "mean_max_token_share": 0.5138782785841609,
+        "max_output": 8
+      }
+    },
+    "final_background": {
+      "all": {
+        "count": 10000,
+        "first_token_accuracy": 0.5526000261306763,
+        "second_token_accuracy": 0.5453000068664551,
+        "second_given_first_accuracy": 0.9596453309059143,
+        "prefix_pair_exact": 0.5303000211715698,
+        "ordered_pair_anywhere": 0.5303,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 1.9994,
+        "median_length": 2.0,
+        "min_length": 1,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.027116269761857114,
+        "mean_max_token_share": 0.51385,
+        "max_output": 8
+      },
+      "seen_pairs": {
+        "count": 6073,
+        "first_token_accuracy": 0.6642516255378723,
+        "second_token_accuracy": 0.6678742170333862,
+        "second_given_first_accuracy": 0.9997521042823792,
+        "prefix_pair_exact": 0.6640869379043579,
+        "ordered_pair_anywhere": 0.6640869422031944,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.02832208134365223,
+        "mean_max_token_share": 0.5141610406718261,
+        "max_output": 8
+      },
+      "unseen_pairs": {
+        "count": 3927,
+        "first_token_accuracy": 0.37993380427360535,
+        "second_token_accuracy": 0.35574230551719666,
+        "second_given_first_accuracy": 0.8512064218521118,
+        "prefix_pair_exact": 0.32340207695961,
+        "ordered_pair_anywhere": 0.32340208810797044,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 1.998472116119175,
+        "median_length": 2,
+        "min_length": 1,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.0252486610558531,
+        "mean_max_token_share": 0.5133689839572193,
+        "max_output": 8
+      }
+    },
+    "prefix_pair_exact_delta": 0.0006000399589538574,
+    "second_given_first_delta": -0.0013488531112670898,
+    "ordered_pair_anywhere_delta": 0.0006000000000000449
+  },
+  "controls": {
+    "route_only": {
+      "all": {
+        "count": 10000,
+        "first_token_accuracy": 0.24089999496936798,
+        "second_token_accuracy": 0.19979999959468842,
+        "second_given_first_accuracy": 0.7293483018875122,
+        "prefix_pair_exact": 0.17569999396800995,
+        "ordered_pair_anywhere": 0.1757,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2.0,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.0225,
+        "mean_max_token_share": 0.51125,
+        "max_output": 8
+      },
+      "seen_pairs": {
+        "count": 6073,
+        "first_token_accuracy": 0.35369670391082764,
+        "second_token_accuracy": 0.3153301477432251,
+        "second_given_first_accuracy": 0.8151769042015076,
+        "prefix_pair_exact": 0.28832536935806274,
+        "ordered_pair_anywhere": 0.28832537460892477,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.031944673143421705,
+        "mean_max_token_share": 0.5159723365717108,
+        "max_output": 8
+      },
+      "unseen_pairs": {
+        "count": 3927,
+        "first_token_accuracy": 0.06646294891834259,
+        "second_token_accuracy": 0.0211357269436121,
+        "second_given_first_accuracy": 0.02298850566148758,
+        "prefix_pair_exact": 0.0015278839273378253,
+        "ordered_pair_anywhere": 0.0015278838808250573,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.00789406671759613,
+        "mean_max_token_share": 0.5039470333587981,
+        "max_output": 8
+      }
+    },
+    "shuffled_training_states": {
+      "all": {
+        "count": 10000,
+        "first_token_accuracy": 0.14149999618530273,
+        "second_token_accuracy": 0.11680000275373459,
+        "second_given_first_accuracy": 0.030388692393898964,
+        "prefix_pair_exact": 0.00430000014603138,
+        "ordered_pair_anywhere": 0.0043,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2.0,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.8356,
+        "mean_max_token_share": 0.9178,
+        "max_output": 8
+      },
+      "seen_pairs": {
+        "count": 6073,
+        "first_token_accuracy": 0.21966078877449036,
+        "second_token_accuracy": 0.181129589676857,
+        "second_given_first_accuracy": 0.03223388269543648,
+        "prefix_pair_exact": 0.007080520503222942,
+        "ordered_pair_anywhere": 0.007080520335913058,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.806685328503211,
+        "mean_max_token_share": 0.9033426642516055,
+        "max_output": 8
+      },
+      "unseen_pairs": {
+        "count": 3927,
+        "first_token_accuracy": 0.020626433193683624,
+        "second_token_accuracy": 0.017316017299890518,
+        "second_given_first_accuracy": 0.0,
+        "prefix_pair_exact": 0.0,
+        "ordered_pair_anywhere": 0.0,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 0.8803157626687038,
+        "mean_max_token_share": 0.940157881334352,
+        "max_output": 8
+      }
+    },
+    "posthoc_interventions": {
+      "zero_state": {
+        "all": {
+          "count": 10000,
+          "first_token_accuracy": 0.13979999721050262,
+          "second_token_accuracy": 0.0,
+          "second_given_first_accuracy": 0.0,
+          "prefix_pair_exact": 0.0,
+          "ordered_pair_anywhere": 0.0,
+          "eos_hit_rate": 1.0,
+          "cap_rate": 0.0,
+          "nonempty_rate": 1.0,
+          "mean_length": 1.0,
+          "median_length": 1.0,
+          "min_length": 1,
+          "max_length": 1,
+          "adjacent_repetition_rate": 0.0,
+          "mean_max_token_share": 1.0,
+          "max_output": 8
+        },
+        "seen_pairs": {
+          "count": 6073,
+          "first_token_accuracy": 0.21702617406845093,
+          "second_token_accuracy": 0.0,
+          "second_given_first_accuracy": 0.0,
+          "prefix_pair_exact": 0.0,
+          "ordered_pair_anywhere": 0.0,
+          "eos_hit_rate": 1.0,
+          "cap_rate": 0.0,
+          "nonempty_rate": 1.0,
+          "mean_length": 1.0,
+          "median_length": 1,
+          "min_length": 1,
+          "max_length": 1,
+          "adjacent_repetition_rate": 0.0,
+          "mean_max_token_share": 1.0,
+          "max_output": 8
+        },
+        "unseen_pairs": {
+          "count": 3927,
+          "first_token_accuracy": 0.020371785387396812,
+          "second_token_accuracy": 0.0,
+          "second_given_first_accuracy": 0.0,
+          "prefix_pair_exact": 0.0,
+          "ordered_pair_anywhere": 0.0,
+          "eos_hit_rate": 1.0,
+          "cap_rate": 0.0,
+          "nonempty_rate": 1.0,
+          "mean_length": 1.0,
+          "median_length": 1,
+          "min_length": 1,
+          "max_length": 1,
+          "adjacent_repetition_rate": 0.0,
+          "mean_max_token_share": 1.0,
+          "max_output": 8
+        }
+      },
+      "shuffled_state": {
+        "all": {
+          "count": 10000,
+          "first_token_accuracy": 0.03220000118017197,
+          "second_token_accuracy": 0.0340999998152256,
+          "second_given_first_accuracy": 0.03726708143949509,
+          "prefix_pair_exact": 0.0012000000569969416,
+          "ordered_pair_anywhere": 0.0012,
+          "eos_hit_rate": 1.0,
+          "cap_rate": 0.0,
+          "nonempty_rate": 1.0,
+          "mean_length": 1.9994,
+          "median_length": 2.0,
+          "min_length": 1,
+          "max_length": 2,
+          "adjacent_repetition_rate": 0.027116269761857114,
+          "mean_max_token_share": 0.51385,
+          "max_output": 8
+        },
+        "seen_pairs": {
+          "count": 6073,
+          "first_token_accuracy": 0.047423020005226135,
+          "second_token_accuracy": 0.050057630985975266,
+          "second_given_first_accuracy": 0.0381944440305233,
+          "prefix_pair_exact": 0.0018112958641722798,
+          "ordered_pair_anywhere": 0.0018112958998847356,
+          "eos_hit_rate": 1.0,
+          "cap_rate": 0.0,
+          "nonempty_rate": 1.0,
+          "mean_length": 1.9998353367363741,
+          "median_length": 2,
+          "min_length": 1,
+          "max_length": 2,
+          "adjacent_repetition_rate": 0.02766798418972332,
+          "mean_max_token_share": 0.5139140457763873,
+          "max_output": 8
+        },
+        "unseen_pairs": {
+          "count": 3927,
+          "first_token_accuracy": 0.008658008649945259,
+          "second_token_accuracy": 0.009421950206160545,
+          "second_given_first_accuracy": 0.029411764815449715,
+          "prefix_pair_exact": 0.00025464731152169406,
+          "ordered_pair_anywhere": 0.00025464731347084286,
+          "eos_hit_rate": 1.0,
+          "cap_rate": 0.0,
+          "nonempty_rate": 1.0,
+          "mean_length": 1.9987267634326458,
+          "median_length": 2,
+          "min_length": 1,
+          "max_length": 2,
+          "adjacent_repetition_rate": 0.026262111167771544,
+          "mean_max_token_share": 0.5137509549274255,
+          "max_output": 8
+        }
+      }
+    },
+    "most_frequent_position_tokens": {
+      "all": {
+        "count": 10000,
+        "first_token_accuracy": 0.13979999721050262,
+        "second_token_accuracy": 0.13130000233650208,
+        "second_given_first_accuracy": 0.03147353231906891,
+        "prefix_pair_exact": 0.004399999976158142,
+        "ordered_pair_anywhere": 0.0044,
+        "eos_hit_rate": 1.0,
+        "cap_rate": 0.0,
+        "nonempty_rate": 1.0,
+        "mean_length": 2.0,
+        "median_length": 2.0,
+        "min_length": 2,
+        "max_length": 2,
+        "adjacent_repetition_rate": 1.0,
+        "mean_max_token_share": 1.0,
+        "max_output": 8
+      }
+    }
+  },
+  "training_trace": {
+    "seed_background": [
+      {
+        "step": 0,
+        "teacher_nll": 6.279182434082031
+      },
+      {
+        "step": 80,
+        "teacher_nll": 3.208423614501953
+      },
+      {
+        "step": 160,
+        "teacher_nll": 2.0641324520111084
+      },
+      {
+        "step": 240,
+        "teacher_nll": 1.1043620109558105
+      },
+      {
+        "step": 320,
+        "teacher_nll": 0.7847654223442078
+      },
+      {
+        "step": 400,
+        "teacher_nll": 0.5098819732666016
+      },
+      {
+        "step": 480,
+        "teacher_nll": 0.4225747585296631
+      },
+      {
+        "step": 560,
+        "teacher_nll": 0.3599814474582672
+      },
+      {
+        "step": 640,
+        "teacher_nll": 0.304511159658432
+      },
+      {
+        "step": 720,
+        "teacher_nll": 0.293788343667984
+      },
+      {
+        "step": 800,
+        "teacher_nll": 0.25751635432243347
+      }
+    ],
+    "final_background": [
+      {
+        "step": 0,
+        "teacher_nll": 6.279476642608643
+      },
+      {
+        "step": 80,
+        "teacher_nll": 3.1656548976898193
+      },
+      {
+        "step": 160,
+        "teacher_nll": 1.97174072265625
+      },
+      {
+        "step": 240,
+        "teacher_nll": 1.0419927835464478
+      },
+      {
+        "step": 320,
+        "teacher_nll": 0.7303195595741272
+      },
+      {
+        "step": 400,
+        "teacher_nll": 0.48159196972846985
+      },
+      {
+        "step": 480,
+        "teacher_nll": 0.40790748596191406
+      },
+      {
+        "step": 560,
+        "teacher_nll": 0.34969615936279297
+      },
+      {
+        "step": 640,
+        "teacher_nll": 0.29715344309806824
+      },
+      {
+        "step": 720,
+        "teacher_nll": 0.2782485783100128
+      },
+      {
+        "step": 800,
+        "teacher_nll": 0.25119173526763916
+      }
+    ],
+    "route_only": [
+      {
+        "step": 0,
+        "teacher_nll": 6.2564263343811035
+      },
+      {
+        "step": 80,
+        "teacher_nll": 3.347621202468872
+      },
+      {
+        "step": 160,
+        "teacher_nll": 2.965275764465332
+      },
+      {
+        "step": 240,
+        "teacher_nll": 2.499354362487793
+      },
+      {
+        "step": 320,
+        "teacher_nll": 2.3636436462402344
+      },
+      {
+        "step": 400,
+        "teacher_nll": 2.0168161392211914
+      },
+      {
+        "step": 480,
+        "teacher_nll": 1.7492361068725586
+      },
+      {
+        "step": 560,
+        "teacher_nll": 1.5770500898361206
+      },
+      {
+        "step": 640,
+        "teacher_nll": 1.4305877685546875
+      },
+      {
+        "step": 720,
+        "teacher_nll": 1.4071884155273438
+      },
+      {
+        "step": 800,
+        "teacher_nll": 1.353166103363037
+      }
+    ],
+    "shuffled_training_states": [
+      {
+        "step": 0,
+        "teacher_nll": 6.279477596282959
+      },
+      {
+        "step": 80,
+        "teacher_nll": 3.364382028579712
+      },
+      {
+        "step": 160,
+        "teacher_nll": 3.286137342453003
+      },
+      {
+        "step": 240,
+        "teacher_nll": 3.1677587032318115
+      },
+      {
+        "step": 320,
+        "teacher_nll": 3.1889917850494385
+      },
+      {
+        "step": 400,
+        "teacher_nll": 3.090909004211426
+      },
+      {
+        "step": 480,
+        "teacher_nll": 3.01955509185791
+      },
+      {
+        "step": 560,
+        "teacher_nll": 2.973690986633301
+      },
+      {
+        "step": 640,
+        "teacher_nll": 2.9128856658935547
+      },
+      {
+        "step": 720,
+        "teacher_nll": 2.8680925369262695
+      },
+      {
+        "step": 800,
+        "teacher_nll": 2.7656192779541016
+      }
+    ]
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_prefix_pair_improves": true,
+    "P2_conditional_second_improves": false,
+    "P3_beats_controls": true,
+    "P4_stopping_healthy": true,
+    "P5_input_causal": true
+  },
+  "elapsed_seconds": 203.30587792396545
+}

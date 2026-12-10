@@ -1,0 +1,276 @@
+{
+  "claim": "S1-SINGLE-TOKEN-CONDITIONAL-RECURSION-P06-C01",
+  "status": "supported",
+  "boundary": "Tokens fall individually; explicit n-gram count tensors are an existence ruler, not the final TreeHeap storage.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_single_token_conditional_recursion_p06/formal_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "train_records": 3000,
+    "dev_records": 300,
+    "test_records": 300,
+    "split_mod": 20,
+    "max_chars": 1000,
+    "vocab_size": 512,
+    "max_dev_events": 50000,
+    "max_test_events": 50000,
+    "accuracy_events": 20000,
+    "alpha": 0.1,
+    "tau_grid": "0.1,0.3,1,3,10,30,100,300,1000",
+    "bootstrap": 2000,
+    "seed": 20260928
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 3000,
+        "source_line_sha256": "30bc74778824fc59401e970d7908314fd7c0d9d01333da4f8f0b355fee65fce6",
+        "tokens": 1229135
+      },
+      "dev": {
+        "documents": 300,
+        "source_line_sha256": "d21f8295ac9c64ba4e7dd6742f5fdb0a736ba5c4cf0fcf42af328e0bc4b85fd6",
+        "tokens": 117254
+      },
+      "test": {
+        "documents": 300,
+        "source_line_sha256": "e4a07b7e7fd6de2ee27566c5fb8edd07dfd76c31dfaeabe521c1be1fc555c410",
+        "tokens": 124993
+      }
+    },
+    "vocabulary_size": 512,
+    "top_train_tokens": [
+      [
+        "，",
+        90114
+      ],
+      [
+        "的",
+        54329
+      ],
+      [
+        "。",
+        35115
+      ],
+      [
+        "、",
+        18563
+      ],
+      [
+        "在",
+        11788
+      ],
+      [
+        "了",
+        11554
+      ],
+      [
+        "是",
+        10851
+      ],
+      [
+        "“",
+        8799
+      ],
+      [
+        "”",
+        8645
+      ],
+      [
+        "和",
+        7098
+      ],
+      [
+        "一",
+        6994
+      ],
+      [
+        "：",
+        5860
+      ],
+      [
+        "不",
+        5847
+      ],
+      [
+        "有",
+        5652
+      ],
+      [
+        "也",
+        4739
+      ],
+      [
+        "为",
+        3701
+      ],
+      [
+        "我",
+        3595
+      ],
+      [
+        "就",
+        3564
+      ],
+      [
+        "中",
+        3536
+      ],
+      [
+        ".",
+        3452
+      ]
+    ],
+    "train_trigram_events": 163025,
+    "dev_events": 14750,
+    "test_events": 15980,
+    "test_document_ids_sha256": "06da6601dd0e087c3c5ecac54d812dc46f95285346063917a64b703309276cc7"
+  },
+  "selected": {
+    "tau2": 100.0,
+    "tau3": 100.0
+  },
+  "tuning": {
+    "tau2": [
+      {
+        "tau": 0.1,
+        "nll": 4.66857903121268
+      },
+      {
+        "tau": 0.3,
+        "nll": 4.576373336860207
+      },
+      {
+        "tau": 1.0,
+        "nll": 4.475870428727784
+      },
+      {
+        "tau": 3.0,
+        "nll": 4.385709656213322
+      },
+      {
+        "tau": 10.0,
+        "nll": 4.292345083689975
+      },
+      {
+        "tau": 30.0,
+        "nll": 4.22195580861029
+      },
+      {
+        "tau": 100.0,
+        "nll": 4.188873526417505
+      },
+      {
+        "tau": 300.0,
+        "nll": 4.23967002724492
+      },
+      {
+        "tau": 1000.0,
+        "nll": 4.413639332675077
+      }
+    ],
+    "tau3": [
+      {
+        "tau": 0.1,
+        "nll": 5.5097865332349985
+      },
+      {
+        "tau": 0.3,
+        "nll": 5.109269482516854
+      },
+      {
+        "tau": 1.0,
+        "nll": 4.709537955796332
+      },
+      {
+        "tau": 3.0,
+        "nll": 4.411247855914097
+      },
+      {
+        "tau": 10.0,
+        "nll": 4.187659379700961
+      },
+      {
+        "tau": 30.0,
+        "nll": 4.086570656809524
+      },
+      {
+        "tau": 100.0,
+        "nll": 4.068587864586375
+      },
+      {
+        "tau": 300.0,
+        "nll": 4.098719746114325
+      },
+      {
+        "tau": 1000.0,
+        "nll": 4.1405019996334955
+      }
+    ]
+  },
+  "test": {
+    "nll": {
+      "unigram": 5.465185351778978,
+      "bigram": 4.248087166204901,
+      "trigram": 4.127326708013841,
+      "shuffled_first": 4.283672871052197
+    },
+    "perplexity": {
+      "unigram": 236.31965331784744,
+      "bigram": 69.97144051850155,
+      "trigram": 62.01192517076785,
+      "shuffled_first": 72.5062576864327
+    },
+    "unigram_to_bigram_gain": 1.217098185574077,
+    "bigram_to_trigram_gain": 0.12076045819105996,
+    "aligned_trigram_vs_shuffled_gain": 0.15634616303835536,
+    "bootstrap_bigram_minus_trigram": {
+      "mean": 0.12076045819105938,
+      "p2_5": 0.112277331966785,
+      "p50": 0.12081310400311479,
+      "p97_5": 0.12936013163536575,
+      "samples": 2000
+    },
+    "accuracy": {
+      "events": 15980,
+      "bigram_top1": 0.1774092615769712,
+      "trigram_top1": 0.20143929912390487
+    },
+    "partitions": {
+      "seen_history": {
+        "events": 14288,
+        "bigram_nll": 4.247505458324316,
+        "trigram_nll": 4.112444419557999,
+        "gain": 0.1350610387663164
+      },
+      "unseen_history": {
+        "events": 1692,
+        "bigram_nll": 4.252999366085404,
+        "trigram_nll": 4.252999366085404,
+        "gain": 0.0
+      },
+      "seen_exact_trigram": {
+        "events": 8014,
+        "bigram_nll": 3.283174839634329,
+        "trigram_nll": 2.8433203964293203,
+        "gain": 0.43985444320500894
+      },
+      "unseen_exact_trigram": {
+        "events": 7966,
+        "bigram_nll": 5.218813677017928,
+        "trigram_nll": 5.41906993937693,
+        "gain": -0.20025626235900235
+      }
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_bigram_gain_ge_0_01": true,
+    "P2_trigram_gain_ge_0_01": true,
+    "P3_aligned_beats_shuffled_ge_0_005": true,
+    "P4_bootstrap_positive": true,
+    "P5_top1_not_lower": true
+  },
+  "elapsed_seconds": 30.810827016830444
+}

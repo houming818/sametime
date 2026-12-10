@@ -1,0 +1,136 @@
+{
+  "claim": "S3-BOUNDED-ANNEALING-FOLD-C13",
+  "scope": "matched smoke training only",
+  "arm": "ref_embedding_mean",
+  "config": {
+    "arm": "ref_embedding_mean",
+    "config_checkpoint": "ara/s3-generation/evidence/s3_pretrain_task_posterior_pipeline/pilot_seed10101/pretrain/checkpoint_best.pt",
+    "evidence_dir": "ara/s3-generation/evidence/s3_bounded_annealing_fold_c13/train_smoke_seed13201/ref_embedding_mean",
+    "wmt_data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "device": "cuda",
+    "seed": 13201,
+    "steps": 300,
+    "train_rows": 4096,
+    "eval_rows": 256,
+    "batch_size": 16,
+    "lr": 0.002,
+    "log_every": 50
+  },
+  "common_initial_base_hash": "0b69d4905bce60363c17834f1fa21b80554162dccfed27658bf391041a48586a",
+  "stream_sha256": "b07c7bdb9a32080c3e7083d9c6f1d714dd8f199e572c9f63c9dc1f262bfc1ea8",
+  "rows": {
+    "train": 4096,
+    "valid": 256,
+    "test": 256
+  },
+  "parameters": 34448396,
+  "initial_valid_nll": 10.383823834043561,
+  "best_valid_nll": 8.01640107125947,
+  "test_nll": 7.94098631504437,
+  "source_shuffle_delta": 0.6223463138035772,
+  "pair_break_depth_0_delta": 0.08951850946589168,
+  "runtime_identity_delta": 0.026655989134853897,
+  "generation": {
+    "token_bleu4": 0.58759513899002,
+    "adjacent_repetition_rate": 0.05405405405405406
+  },
+  "closure": {
+    "mse": 8.858158754036435e-15,
+    "max_abs": 5.632638931274414e-06,
+    "root_rms": 0.047649793326854706
+  },
+  "final_gradient_groups": {
+    "encoder_embedding": 0.12934503148308835,
+    "communication": 0.5351781880024435,
+    "decoder": 1.8472633881191993
+  },
+  "trace": [
+    {
+      "step": 1,
+      "train_nll": 10.38088607788086,
+      "valid_nll": 10.37785117409446,
+      "grad_norm": 1.580095648765564,
+      "gradient_groups": {
+        "encoder_embedding": 0.015821320669405045,
+        "communication": 0.03354266510606924,
+        "decoder": 1.5796605861685333
+      },
+      "seconds": 2.348470687866211
+    },
+    {
+      "step": 50,
+      "train_nll": 8.572256088256836,
+      "valid_nll": 8.496594746907553,
+      "grad_norm": 0.5669936537742615,
+      "gradient_groups": {
+        "encoder_embedding": 0.01108996202799495,
+        "communication": 0.06290584427845455,
+        "decoder": 0.5633841172203559
+      },
+      "seconds": 17.584120988845825
+    },
+    {
+      "step": 100,
+      "train_nll": 9.28288459777832,
+      "valid_nll": 8.356777769146543,
+      "grad_norm": 1.5389925241470337,
+      "gradient_groups": {
+        "encoder_embedding": 0.04217130556593115,
+        "communication": 0.3687467263203212,
+        "decoder": 1.493567995824128
+      },
+      "seconds": 50.504109144210815
+    },
+    {
+      "step": 150,
+      "train_nll": 7.619043350219727,
+      "valid_nll": 8.054065542510061,
+      "grad_norm": 0.7089557647705078,
+      "gradient_groups": {
+        "encoder_embedding": 0.03414537717264267,
+        "communication": 0.1825137206231083,
+        "decoder": 0.6842083495975354
+      },
+      "seconds": 76.19646453857422
+    },
+    {
+      "step": 200,
+      "train_nll": 6.934982776641846,
+      "valid_nll": 8.367853453665068,
+      "grad_norm": 1.2854269742965698,
+      "gradient_groups": {
+        "encoder_embedding": 0.0710762911623105,
+        "communication": 0.5885553944101086,
+        "decoder": 1.1405583639624253
+      },
+      "seconds": 106.17267513275146
+    },
+    {
+      "step": 250,
+      "train_nll": 8.15457820892334,
+      "valid_nll": 8.01640107125947,
+      "grad_norm": 0.6451748013496399,
+      "gradient_groups": {
+        "encoder_embedding": 0.020345556173437484,
+        "communication": 0.08193154821729273,
+        "decoder": 0.6396278413872002
+      },
+      "seconds": 136.0914511680603
+    },
+    {
+      "step": 300,
+      "train_nll": 4.150699615478516,
+      "valid_nll": 8.396393053459398,
+      "grad_norm": 1.9275704622268677,
+      "gradient_groups": {
+        "encoder_embedding": 0.12934503148308835,
+        "communication": 0.5351781880024435,
+        "decoder": 1.8472633881191993
+      },
+      "seconds": 161.22787976264954
+    }
+  ],
+  "seconds": 170.5509967803955,
+  "finite": true
+}

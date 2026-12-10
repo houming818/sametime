@@ -781,6 +781,33 @@ The operators still came from a fixed bank, so learning new rotation formulas
 and language-scale selection remain open. See
 `m0-treeheap-math/logic/rotation_selection_multiseed.md`.
 
+## 2026-08 Partial-State Protocol Gate
+
+`S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09` was the preregistered S3 experiment
+following the rejected primary C08 result and the descriptive A01
+probability audit. C08 established that relative descendant addresses were
+causally used by a frozen adapter, but K7 did not beat an equal-capacity K1
+readout. A01 found only a small distribution widening, not a stable semantic or
+suffix-growing probability container.
+
+C09 therefore changes the independent variable from receptive-field size to
+protocol formation. It compares causal pre-FOLD BLANK, an information-matched
+shuffled prefix and a post-FOLD leakage control. After Stage A, BLANK is
+removed, encoder/Butterfly/FOLD are frozen, and both the same Decoder and a
+fresh Decoder must read a complete state through a root-to-depth-3 frontier
+without raw leaves. The primary evidence is full-state compatibility, fresh
+Decoder sample efficiency and causal address interventions, not Stage-A loss.
+
+The pilot completed with `P0/P1=true` and `P2/P3/P4=false`. PB full-state
+substitution was compatible and its frozen upper state was sample-specific,
+but its fresh-Decoder step-4000 NLL (`4.5252`) was worse than SP (`4.4119`) and
+PF (`3.4888`). The registered transfer advantage is therefore not supported
+and no three-seed confirmation is authorized. The mirror subtest was also
+found non-identifying: synchronously flipping nodes and masks is an automorphism
+of the permutation-equivariant recursive READ, so its near-zero damage cannot
+prove address absence. See `s3-generation/logic/partial_state_protocol_transfer.md`
+and its Chinese version.
+
 ## Maintenance Rule
 
 When a new SPR blog changes a claim, update this file in the same commit or add

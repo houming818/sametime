@@ -1,0 +1,549 @@
+{
+  "claim": "S1-ACTIVATION-SCALED-READ-TRAINING-P11-C01",
+  "status": "not_supported",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_activation_scaled_read_training_p11/smoke_r1_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "start_line": 400000,
+    "split_shift": 9,
+    "split_mod": 20,
+    "train_records": 300,
+    "dev_records": 150,
+    "test_records": 150,
+    "max_chars": 1000,
+    "vocab_size": 128,
+    "max_train_events": 10000,
+    "max_dev_events": 7000,
+    "max_test_events": 7000,
+    "leaves": 16,
+    "route_depth": 4,
+    "seed_tokens": 32,
+    "split_iters": 4,
+    "channel_alpha": 0.0001,
+    "profile_alpha": 0.1,
+    "beta": 8.0,
+    "ngram_alpha": 0.1,
+    "tau2": 100.0,
+    "tau_grid": "100,300,1000,3000,10000",
+    "steps": 120,
+    "train_batch_size": 128,
+    "batch_size": 512,
+    "eval_every": 30,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "clip_grad": 1.0,
+    "seed": 20260928,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 300,
+        "first_source_line": 400000,
+        "last_source_line": 400333,
+        "source_line_sha256": "1264c2c8c8531fe4e0a32942fe2987066a04e2d39595ce951e116d961f83b48a",
+        "tokens": 121555
+      },
+      "dev": {
+        "documents": 150,
+        "first_source_line": 400012,
+        "last_source_line": 402992,
+        "source_line_sha256": "eead1d1cda436a3e570623df3314ef2a8d11fdcfb1dbc41ff18680a45cc0137a",
+        "tokens": 59542
+      },
+      "test": {
+        "documents": 150,
+        "first_source_line": 400011,
+        "last_source_line": 402991,
+        "source_line_sha256": "60cbe0e322683b596b2f90743dda4e5f3d7d0af769f3425273a4cf9133d89098",
+        "tokens": 59391
+      }
+    },
+    "vocabulary_size": 128,
+    "train_events": 4700,
+    "dev_events": 2038,
+    "test_events": 1958,
+    "test_unseen_exact": 1186
+  },
+  "selected_tau": 300.0,
+  "tau_tuning": [
+    {
+      "tau": 100.0,
+      "unseen_nll": 4.078747749328613,
+      "overall_nll": 3.6039910316467285
+    },
+    {
+      "tau": 300.0,
+      "unseen_nll": 4.053846836090088,
+      "overall_nll": 3.539689302444458
+    },
+    {
+      "tau": 1000.0,
+      "unseen_nll": 4.054948806762695,
+      "overall_nll": 3.5186595916748047
+    },
+    {
+      "tau": 3000.0,
+      "unseen_nll": 4.058225631713867,
+      "overall_nll": 3.513866424560547
+    },
+    {
+      "tau": 10000.0,
+      "unseen_nll": 4.05993127822876,
+      "overall_nll": 3.5124568939208984
+    }
+  ],
+  "baseline": {
+    "dev": {
+      "overall": {
+        "events": 2038,
+        "nll": 3.539689064025879,
+        "top1": 0.2114818449460255
+      },
+      "unseen_exact": {
+        "events": 1204,
+        "nll": 4.053846836090088,
+        "top1": 0.1079734219269103
+      },
+      "seen_exact": {
+        "events": 834,
+        "nll": 2.7974276542663574,
+        "top1": 0.3609112709832134
+      }
+    },
+    "test": {
+      "overall": {
+        "events": 1958,
+        "nll": 3.5626442432403564,
+        "top1": 0.195097037793667
+      },
+      "unseen_exact": {
+        "events": 1186,
+        "nll": 4.090925693511963,
+        "top1": 0.1045531197301855
+      },
+      "seen_exact": {
+        "events": 772,
+        "nll": 2.751061201095581,
+        "top1": 0.33419689119170987
+      }
+    }
+  },
+  "results": {
+    "full_read": {
+      "finite": true,
+      "trainable_parameters": 16512,
+      "best_step": 0,
+      "best_dev_unseen_nll": 4.053846836090088,
+      "test": {
+        "overall": {
+          "events": 1958,
+          "nll": 3.5626442432403564,
+          "top1": 0.195097037793667
+        },
+        "unseen_exact": {
+          "events": 1186,
+          "nll": 4.090925693511963,
+          "top1": 0.1045531197301855
+        },
+        "seen_exact": {
+          "events": 772,
+          "nll": 2.751061201095581,
+          "top1": 0.33419689119170987
+        }
+      },
+      "trace": [
+        {
+          "step": 0,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.539689064025879,
+              "top1": 0.2114818449460255
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.053846836090088,
+              "top1": 0.1079734219269103
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7974276542663574,
+              "top1": 0.3609112709832134
+            }
+          }
+        },
+        {
+          "step": 30,
+          "train_nll": 3.524756908416748,
+          "gradient_norm": 7.440864086151123,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.686946153640747,
+              "top1": 0.1844946025515211
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.2246294021606445,
+              "top1": 0.11710963455149502
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.910722017288208,
+              "top1": 0.28177458033573144
+            }
+          }
+        },
+        {
+          "step": 60,
+          "train_nll": 3.344782829284668,
+          "gradient_norm": 5.865135669708252,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.6648740768432617,
+              "top1": 0.2055937193326791
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.231232166290283,
+              "top1": 0.12209302325581395
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.8472540378570557,
+              "top1": 0.3261390887290168
+            }
+          }
+        },
+        {
+          "step": 90,
+          "train_nll": 3.4168381690979004,
+          "gradient_norm": 6.597148418426514,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5923173427581787,
+              "top1": 0.21638861629048087
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.152688026428223,
+              "top1": 0.11212624584717608
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7833402156829834,
+              "top1": 0.3669064748201439
+            }
+          }
+        },
+        {
+          "step": 120,
+          "train_nll": 3.094696521759033,
+          "gradient_norm": 6.985508441925049,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.6185364723205566,
+              "top1": 0.19234543670264967
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.187800884246826,
+              "top1": 0.11710963455149502
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.796720027923584,
+              "top1": 0.3009592326139089
+            }
+          }
+        }
+      ],
+      "unseen_gain_vs_baseline": 0.0,
+      "overall_delta_vs_baseline": 0.0
+    },
+    "bounded_read": {
+      "finite": true,
+      "trainable_parameters": 16512,
+      "best_step": 120,
+      "best_dev_unseen_nll": 4.043157577514648,
+      "test": {
+        "overall": {
+          "events": 1958,
+          "nll": 3.5498015880584717,
+          "top1": 0.20224719101123595
+        },
+        "unseen_exact": {
+          "events": 1186,
+          "nll": 4.08268404006958,
+          "top1": 0.10708263069139966
+        },
+        "seen_exact": {
+          "events": 772,
+          "nll": 2.7311506271362305,
+          "top1": 0.3484455958549223
+        }
+      },
+      "trace": [
+        {
+          "step": 0,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.539689064025879,
+              "top1": 0.2114818449460255
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.053846836090088,
+              "top1": 0.1079734219269103
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7974276542663574,
+              "top1": 0.3609112709832134
+            }
+          }
+        },
+        {
+          "step": 30,
+          "train_nll": 3.301797389984131,
+          "gradient_norm": 0.04799749702215195,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5309817790985107,
+              "top1": 0.2168792934249264
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.0450544357299805,
+              "top1": 0.11212624584717608
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7888424396514893,
+              "top1": 0.36810551558752996
+            }
+          }
+        },
+        {
+          "step": 60,
+          "train_nll": 3.2653918266296387,
+          "gradient_norm": 0.05339978262782097,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5294995307922363,
+              "top1": 0.21197252208047104
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.044042587280273,
+              "top1": 0.11212624584717608
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.786681652069092,
+              "top1": 0.35611510791366907
+            }
+          }
+        },
+        {
+          "step": 90,
+          "train_nll": 3.4077816009521484,
+          "gradient_norm": 0.013682909309864044,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5298235416412354,
+              "top1": 0.21050049067713444
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.0437726974487305,
+              "top1": 0.11129568106312292
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.787863254547119,
+              "top1": 0.3537170263788969
+            }
+          }
+        },
+        {
+          "step": 120,
+          "train_nll": 3.0540781021118164,
+          "gradient_norm": 0.06472865492105484,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5297067165374756,
+              "top1": 0.21197252208047104
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.043157577514648,
+              "top1": 0.11046511627906977
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7884652614593506,
+              "top1": 0.35851318944844124
+            }
+          }
+        }
+      ],
+      "unseen_gain_vs_baseline": 0.008241653442382812,
+      "overall_delta_vs_baseline": -0.012842655181884766
+    },
+    "activation_scaled_read": {
+      "finite": true,
+      "trainable_parameters": 16512,
+      "best_step": 90,
+      "best_dev_unseen_nll": 4.050910472869873,
+      "test": {
+        "overall": {
+          "events": 1958,
+          "nll": 3.556324005126953,
+          "top1": 0.2007150153217569
+        },
+        "unseen_exact": {
+          "events": 1186,
+          "nll": 4.09056282043457,
+          "top1": 0.10792580101180438
+        },
+        "seen_exact": {
+          "events": 772,
+          "nll": 2.7355892658233643,
+          "top1": 0.3432642487046632
+        }
+      },
+      "trace": [
+        {
+          "step": 0,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.539689064025879,
+              "top1": 0.2114818449460255
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.053846836090088,
+              "top1": 0.1079734219269103
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7974276542663574,
+              "top1": 0.3609112709832134
+            }
+          }
+        },
+        {
+          "step": 30,
+          "train_nll": 3.3004889488220215,
+          "gradient_norm": 0.020858420059084892,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.534668207168579,
+              "top1": 0.2168792934249264
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.051742076873779,
+              "top1": 0.11212624584717608
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7881968021392822,
+              "top1": 0.36810551558752996
+            }
+          }
+        },
+        {
+          "step": 60,
+          "train_nll": 3.2705066204071045,
+          "gradient_norm": 0.014860250055789948,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5337133407592773,
+              "top1": 0.21050049067713444
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.050915718078613,
+              "top1": 0.11129568106312292
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.787055730819702,
+              "top1": 0.3537170263788969
+            }
+          }
+        },
+        {
+          "step": 90,
+          "train_nll": 3.4211442470550537,
+          "gradient_norm": 0.02699132077395916,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5340170860290527,
+              "top1": 0.21050049067713444
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.050910472869873,
+              "top1": 0.11129568106312292
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7878060340881348,
+              "top1": 0.3537170263788969
+            }
+          }
+        },
+        {
+          "step": 120,
+          "train_nll": 3.0579257011413574,
+          "gradient_norm": 0.05436314642429352,
+          "dev": {
+            "overall": {
+              "events": 2038,
+              "nll": 3.5345606803894043,
+              "top1": 0.21050049067713444
+            },
+            "unseen_exact": {
+              "events": 1204,
+              "nll": 4.051154136657715,
+              "top1": 0.11129568106312292
+            },
+            "seen_exact": {
+              "events": 834,
+              "nll": 2.7887825965881348,
+              "top1": 0.3537170263788969
+            }
+          }
+        }
+      ],
+      "unseen_gain_vs_baseline": 0.0003628730773925781,
+      "overall_delta_vs_baseline": -0.00632023811340332
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_scaled_selects_after_step0": true,
+    "P2_scaled_unseen_gain_ge_0_01": false,
+    "P3_scaled_beats_bounded_ge_0_005": false,
+    "P4_scaled_overall_within_0_05": true
+  },
+  "elapsed_seconds": 8.715062618255615
+}

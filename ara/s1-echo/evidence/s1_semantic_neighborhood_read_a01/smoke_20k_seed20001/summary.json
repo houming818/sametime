@@ -1,0 +1,517 @@
+{
+  "claim": "S1-SEM-NEIGHBOR-C01",
+  "experiment": "P-S1-SEM-NEIGHBOR-A01",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_semantic_neighborhood_read_a01/smoke_20k_seed20001",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "max_rows_per_source": 20000,
+    "target_budget": 512,
+    "leaves": 16,
+    "background_steps": 240,
+    "window": 3,
+    "background_lr": 0.02,
+    "balance_weight": 0.1,
+    "stability_weight": 0.25,
+    "temperature": 0.7,
+    "alpha": 0.05,
+    "progress_every": 10000,
+    "seed": 20001,
+    "device": "cuda"
+  },
+  "input": {
+    "sources": {
+      "mono": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+      "parallel": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+      "qa": "/home/nio/datasets/nio/releases/NioQA-ZH-S090-v1/data.jsonl"
+    }
+  },
+  "expansion_audit": {
+    "vocab_size": 32000,
+    "piece_stage_counts": {
+      "atomic": 4066,
+      "repeat": 113,
+      "merge2": 8425,
+      "short": 9590,
+      "long": 9802
+    },
+    "segmentation_fallbacks": {
+      "atomic": 0,
+      "repeat": 0,
+      "merge2": 0,
+      "short": 0,
+      "long": 0
+    }
+  },
+  "pass1": {
+    "rows": {
+      "mono": 20000,
+      "parallel": 20000,
+      "qa": 20000
+    },
+    "texts": {
+      "mono": 20000,
+      "parallel": 40000,
+      "qa": 40000
+    },
+    "full_bpe_tokens": {
+      "mono": 9696299,
+      "parallel": 940832,
+      "qa": 5181891
+    },
+    "expected_rows": {
+      "mono": 20000,
+      "parallel": 20000,
+      "qa": 20000
+    },
+    "exact_rows": true,
+    "elapsed_seconds": 22.415271997451782
+  },
+  "selection": {
+    "requested_budget": 512,
+    "selected_with_parent_closure": 950,
+    "stage_counts": {
+      "atomic": 293,
+      "repeat": 21,
+      "merge2": 302,
+      "short": 232,
+      "long": 102
+    },
+    "binary_parent_links": 623
+  },
+  "view_receipt": {
+    "source_rows": {
+      "mono": 20000,
+      "parallel": 20000,
+      "qa": 20000
+    },
+    "view_records": {
+      "A": 20000,
+      "B": 20000,
+      "C": 20000
+    },
+    "view_texts": {
+      "A": 33333,
+      "B": 33334,
+      "C": 33333
+    },
+    "view_pairs": {
+      "A": 19050359,
+      "B": 18918386,
+      "C": 18623203
+    },
+    "stage_pairs": {
+      "A": {
+        "atomic": 16462958,
+        "repeat": 175669,
+        "merge2": 2098566,
+        "short": 292575,
+        "long": 20591
+      },
+      "B": {
+        "atomic": 16342532,
+        "repeat": 174225,
+        "merge2": 2090590,
+        "short": 290946,
+        "long": 20093
+      },
+      "C": {
+        "atomic": 16077846,
+        "repeat": 173239,
+        "merge2": 2061742,
+        "short": 289714,
+        "long": 20662
+      }
+    },
+    "elapsed_seconds": 52.73076033592224
+  },
+  "train_units": 950,
+  "eval_units": 950,
+  "background_trace": [
+    {
+      "step": 0,
+      "objective": 6.857091426849365,
+      "nll": 6.856461524963379,
+      "tree_distance": 0.002372310496866703,
+      "balance": 0.0003673747705761343
+    },
+    {
+      "step": 240,
+      "objective": 4.618560314178467,
+      "nll": 4.60462760925293,
+      "tree_distance": 0.010580492205917835,
+      "balance": 0.11287764459848404
+    }
+  ],
+  "route_stats": {
+    "leaf_used": 16,
+    "leaf_utilization": 1.0,
+    "largest_leaf_fraction": 0.13789473474025726,
+    "occupancy_entropy": 0.9609631896018982
+  },
+  "self_context_nll": 4.3442277908325195,
+  "methods": {
+    "treeheap16": {
+      "top1_nll": 4.715166091918945,
+      "best5_nll": 4.624262809753418,
+      "best10_nll": 4.599917411804199,
+      "top1_hub_fraction": 0.0042105261236429214,
+      "top1_unique_fraction": 0.6894736289978027,
+      "ab_neighbor_jaccard_at10": 0.7289505403437337
+    },
+    "raw_context": {
+      "top1_nll": 4.559613227844238,
+      "best5_nll": 4.55100679397583,
+      "best10_nll": 4.5503926277160645,
+      "top1_hub_fraction": 0.034736841917037964,
+      "top1_unique_fraction": 0.46315786242485046
+    },
+    "pca16": {
+      "top1_nll": 4.647513389587402,
+      "best5_nll": 4.585573673248291,
+      "best10_nll": 4.571578025817871,
+      "top1_hub_fraction": 0.005263157654553652,
+      "top1_unique_fraction": 0.6284210085868835
+    },
+    "random_projection16": {
+      "top1_nll": 4.649524211883545,
+      "best5_nll": 4.583147048950195,
+      "best10_nll": 4.568349361419678,
+      "top1_hub_fraction": 0.0073684207163751125,
+      "top1_unique_fraction": 0.5610526204109192
+    },
+    "frequency_neighbor": {
+      "top1_nll": 6.596421241760254,
+      "best5_nll": 5.291957855224609,
+      "best10_nll": 4.9936723709106445,
+      "top1_hub_fraction": 0.0010526315309107304,
+      "top1_unique_fraction": 0.9999999403953552
+    },
+    "global_frequency": {
+      "top1_nll": 6.124696731567383,
+      "best5_nll": 5.293548583984375,
+      "best10_nll": 5.286404132843018,
+      "top1_hub_fraction": 0.9989473223686218,
+      "top1_unique_fraction": 0.0021052630618214607
+    }
+  },
+  "samples": [
+    {
+      "query": "he",
+      "neighbors": [
+        {
+          "piece": "ou",
+          "c_nll": 4.961014747619629
+        },
+        {
+          "piece": "ur",
+          "c_nll": 4.972856521606445
+        },
+        {
+          "piece": "ts",
+          "c_nll": 5.011351585388184
+        },
+        {
+          "piece": "ri",
+          "c_nll": 4.955508708953857
+        },
+        {
+          "piece": "rs",
+          "c_nll": 4.956875801086426
+        }
+      ]
+    },
+    {
+      "query": "er",
+      "neighbors": [
+        {
+          "piece": "ra",
+          "c_nll": 5.302607536315918
+        },
+        {
+          "piece": "le",
+          "c_nll": 5.2417168617248535
+        },
+        {
+          "piece": "al",
+          "c_nll": 5.205582618713379
+        },
+        {
+          "piece": "on",
+          "c_nll": 5.306889533996582
+        },
+        {
+          "piece": "ro",
+          "c_nll": 5.3613762855529785
+        }
+      ]
+    },
+    {
+      "query": "nd",
+      "neighbors": [
+        {
+          "piece": "es",
+          "c_nll": 4.956674575805664
+        },
+        {
+          "piece": "ic",
+          "c_nll": 5.101476669311523
+        },
+        {
+          "piece": "at",
+          "c_nll": 4.992582321166992
+        },
+        {
+          "piece": "or",
+          "c_nll": 5.003243446350098
+        },
+        {
+          "piece": "al",
+          "c_nll": 5.030069351196289
+        }
+      ]
+    },
+    {
+      "query": "可以",
+      "neighbors": [
+        {
+          "piece": "还是",
+          "c_nll": 4.9760942459106445
+        },
+        {
+          "piece": "就是",
+          "c_nll": 4.967804431915283
+        },
+        {
+          "piece": "所以",
+          "c_nll": 4.9149909019470215
+        },
+        {
+          "piece": "可能",
+          "c_nll": 4.906847953796387
+        },
+        {
+          "piece": "但是",
+          "c_nll": 4.964437007904053
+        }
+      ]
+    },
+    {
+      "query": "on",
+      "neighbors": [
+        {
+          "piece": "el",
+          "c_nll": 5.27685546875
+        },
+        {
+          "piece": "er",
+          "c_nll": 5.103669166564941
+        },
+        {
+          "piece": "ra",
+          "c_nll": 5.0818772315979
+        },
+        {
+          "piece": "ro",
+          "c_nll": 5.362922191619873
+        },
+        {
+          "piece": "ne",
+          "c_nll": 5.202351093292236
+        }
+      ]
+    },
+    {
+      "query": "一个",
+      "neighbors": [
+        {
+          "piece": "不能",
+          "c_nll": 4.995224475860596
+        },
+        {
+          "piece": "需要",
+          "c_nll": 4.989571571350098
+        },
+        {
+          "piece": "问题",
+          "c_nll": 4.876367568969727
+        },
+        {
+          "piece": "没有",
+          "c_nll": 4.909178733825684
+        },
+        {
+          "piece": "就是",
+          "c_nll": 4.969351291656494
+        }
+      ]
+    },
+    {
+      "query": "ng",
+      "neighbors": [
+        {
+          "piece": "en",
+          "c_nll": 5.138684272766113
+        },
+        {
+          "piece": "ry",
+          "c_nll": 5.1736555099487305
+        },
+        {
+          "piece": "st",
+          "c_nll": 5.0696868896484375
+        },
+        {
+          "piece": "re",
+          "c_nll": 5.148781776428223
+        },
+        {
+          "piece": "ns",
+          "c_nll": 5.297163486480713
+        }
+      ]
+    },
+    {
+      "query": "re",
+      "neighbors": [
+        {
+          "piece": "or",
+          "c_nll": 5.095738410949707
+        },
+        {
+          "piece": "es",
+          "c_nll": 5.0275163650512695
+        },
+        {
+          "piece": "at",
+          "c_nll": 5.081130027770996
+        },
+        {
+          "piece": "nd",
+          "c_nll": 5.009252071380615
+        },
+        {
+          "piece": "ns",
+          "c_nll": 5.156914234161377
+        }
+      ]
+    },
+    {
+      "query": "什么",
+      "neighbors": [
+        {
+          "piece": "朋友",
+          "c_nll": 5.01483678817749
+        },
+        {
+          "piece": "时候",
+          "c_nll": 5.183554649353027
+        },
+        {
+          "piece": "大家",
+          "c_nll": 4.937952041625977
+        },
+        {
+          "piece": "知道",
+          "c_nll": 4.910610675811768
+        },
+        {
+          "piece": "怎么",
+          "c_nll": 4.957659721374512
+        }
+      ]
+    },
+    {
+      "query": "ti",
+      "neighbors": [
+        {
+          "piece": "ve",
+          "c_nll": 5.0659332275390625
+        },
+        {
+          "piece": "▁in",
+          "c_nll": 4.961048126220703
+        },
+        {
+          "piece": "is",
+          "c_nll": 4.97376823425293
+        },
+        {
+          "piece": "ed",
+          "c_nll": 5.0507683753967285
+        },
+        {
+          "piece": "me",
+          "c_nll": 5.069303035736084
+        }
+      ]
+    },
+    {
+      "query": "es",
+      "neighbors": [
+        {
+          "piece": "or",
+          "c_nll": 5.153670310974121
+        },
+        {
+          "piece": "nd",
+          "c_nll": 5.140649795532227
+        },
+        {
+          "piece": "re",
+          "c_nll": 5.095865249633789
+        },
+        {
+          "piece": "at",
+          "c_nll": 5.131664276123047
+        },
+        {
+          "piece": "is",
+          "c_nll": 5.099556922912598
+        }
+      ]
+    },
+    {
+      "query": "ed",
+      "neighbors": [
+        {
+          "piece": "ot",
+          "c_nll": 5.272587299346924
+        },
+        {
+          "piece": "ri",
+          "c_nll": 5.317422866821289
+        },
+        {
+          "piece": "ou",
+          "c_nll": 5.354978561401367
+        },
+        {
+          "piece": "rs",
+          "c_nll": 5.229114532470703
+        },
+        {
+          "piece": "as",
+          "c_nll": 5.1684465408325195
+        }
+      ]
+    }
+  ],
+  "mechanical_gates": {
+    "exact_input_rows": true,
+    "eval_units_ge_300": true,
+    "finite": true,
+    "conservation_lt_1e_6": true
+  },
+  "claim_gates": {
+    "tree_beats_frequency_by_0_05": true,
+    "tree_beats_global_by_0_05": true,
+    "tree_beats_random16_by_0_02": false,
+    "tree_within_0_10_raw": false,
+    "tree_best10_gain_ge_0_05": true,
+    "tree_hub_fraction_lt_0_10": true,
+    "tree_unique_fraction_ge_0_25": true
+  },
+  "operational": true,
+  "claim_supported": false,
+  "elapsed_seconds": 78.92886996269226
+}

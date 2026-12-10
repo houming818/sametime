@@ -1,0 +1,214 @@
+{
+  "claim": "S1-TH-BACKGROUND-C01",
+  "experiment": "P-S1-TH-BACKGROUND01",
+  "config": {
+    "data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "simlex": "ara/s1-echo/data/simlex999/SimLex-999.txt",
+    "max_scan_lines": 200000,
+    "target_vocab": 8192,
+    "context_vocab": 4096,
+    "window": 4,
+    "max_sentence_tokens": 96,
+    "test_mod": 10,
+    "depth": 10,
+    "bootstrap_seeds": 3,
+    "seed_start": 19201,
+    "temperatures": [
+      2.0,
+      1.0,
+      0.5,
+      0.25,
+      0.125
+    ],
+    "em_steps": 8,
+    "power_steps": 6,
+    "alpha": 0.05,
+    "sgns_dim": 64,
+    "sgns_steps": 1500,
+    "sgns_batch": 1024,
+    "sgns_negatives": 8,
+    "sgns_lr": 0.02,
+    "device": "cuda"
+  },
+  "corpus": {
+    "valid_lines": 200000,
+    "token_total": 4283059,
+    "scan_sha256": "cee68aef5b76cc40a9ee0fd7f34c2dff9e1ac0dd19be49cd5ba43118dcb4fd4d",
+    "spm_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "simlex_sha256": "ca00ff8515a36cde32d13c2b83def23f5a167b67db93ebfcfb7dae039ba22c0b",
+    "count_stats": {
+      "train_lines": 180000,
+      "test_lines": 20000,
+      "train_pairs": 20660256,
+      "test_pairs": 2317889
+    }
+  },
+  "builds": [
+    {
+      "seed": 19201,
+      "tree_nll": 6.450136184692383,
+      "random_nll": 6.601655960083008,
+      "global_nll": 6.775814533233643,
+      "utilization": 0.9873046875,
+      "occupancy_entropy": 0.9891725612874899,
+      "random_utilization": 0.9990234375,
+      "random_occupancy_entropy": 0.9909453432482578,
+      "max_conservation": 8.940696716308594e-08
+    },
+    {
+      "seed": 19202,
+      "tree_nll": 6.449318885803223,
+      "random_nll": 6.602205753326416,
+      "global_nll": 6.775860786437988,
+      "utilization": 0.986328125,
+      "occupancy_entropy": 0.9890643228796632,
+      "random_utilization": 1.0,
+      "random_occupancy_entropy": 0.9905370058385916,
+      "max_conservation": 5.960464477539063e-08
+    },
+    {
+      "seed": 19203,
+      "tree_nll": 6.445403575897217,
+      "random_nll": 6.607716083526611,
+      "global_nll": 6.775815010070801,
+      "utilization": 0.9912109375,
+      "occupancy_entropy": 0.9879611703389538,
+      "random_utilization": 1.0,
+      "random_occupancy_entropy": 0.9904808578533034,
+      "max_conservation": 8.940696716308594e-08
+    }
+  ],
+  "nll": {
+    "tree": {
+      "mean": 6.448286215464274,
+      "std": 0.0020654624217882047,
+      "min": 6.445403575897217,
+      "max": 6.450136184692383,
+      "n": 3
+    },
+    "random": {
+      "mean": 6.603859265645345,
+      "std": 0.002736402904004427,
+      "min": 6.601655960083008,
+      "max": 6.607716083526611,
+      "n": 3
+    },
+    "global": {
+      "mean": 6.775830109914144,
+      "std": 2.1692451525833282e-05,
+      "min": 6.775814533233643,
+      "max": 6.775860786437988,
+      "n": 3
+    }
+  },
+  "stability": {
+    "tree": 0.04008121915264418,
+    "random": 0.0013745704467353955
+  },
+  "simlex": {
+    "pairs": 345,
+    "rho": {
+      "tree": 0.14766898002320306,
+      "random": 0.02101283511215059,
+      "hellinger": 0.04833445823280777,
+      "sgns": -0.06788020323263101,
+      "frequency": 0.12356823375693161
+    },
+    "by_pos": {
+      "N": {
+        "pairs": 197,
+        "rho": {
+          "tree": 0.11834916561926281,
+          "random": -0.0012227299865474367,
+          "hellinger": 0.1236449831588292,
+          "sgns": -0.11436711608048875,
+          "frequency": 0.17295008508433019
+        }
+      },
+      "V": {
+        "pairs": 109,
+        "rho": {
+          "tree": 0.09246580907522085,
+          "random": 0.05330035073305987,
+          "hellinger": -0.12530495660296279,
+          "sgns": -0.11877605031446435,
+          "frequency": 0.06407039549401547
+        }
+      },
+      "A": {
+        "pairs": 39,
+        "rho": {
+          "tree": 0.40153853991400895,
+          "random": 0.1029295018008165,
+          "hellinger": 0.1788552054519924,
+          "sgns": -0.04342325022009323,
+          "frequency": 0.179766182729337
+        }
+      }
+    }
+  },
+  "sgns": {
+    "trace": [
+      {
+        "step": 1,
+        "loss": 1.3862578868865967
+      },
+      {
+        "step": 250,
+        "loss": 1.2513504028320312
+      },
+      {
+        "step": 500,
+        "loss": 1.3261890411376953
+      },
+      {
+        "step": 750,
+        "loss": 1.2964177131652832
+      },
+      {
+        "step": 1000,
+        "loss": 1.2744519710540771
+      },
+      {
+        "step": 1250,
+        "loss": 1.2597854137420654
+      },
+      {
+        "step": 1500,
+        "loss": 1.2724058628082275
+      }
+    ]
+  },
+  "sgns_retention": NaN,
+  "utilization": {
+    "mean": 0.98828125,
+    "std": 0.0021096161127629755,
+    "min": 0.986328125,
+    "max": 0.9912109375,
+    "n": 3
+  },
+  "occupancy_entropy": {
+    "mean": 0.9887326848353689,
+    "std": 0.0005473297920305128,
+    "min": 0.9879611703389538,
+    "max": 0.9891725612874899,
+    "n": 3
+  },
+  "max_conservation": 8.940696716308594e-08,
+  "gates": {
+    "simlex_covered_pairs_ge_300": true,
+    "tree_simlex_rho_ge_0_12": true,
+    "tree_minus_random_rho_ge_0_05": true,
+    "tree_minus_frequency_rho_ge_0_03": false,
+    "tree_sgns_retention_ge_0_35": false,
+    "tree_nll_better_than_global": true,
+    "tree_nll_better_than_random": true,
+    "tree_stability_better_than_random": true,
+    "mean_utilization_ge_0_75": true,
+    "mean_occupancy_entropy_ge_0_75": true,
+    "conservation_le_1e_5": true
+  },
+  "background_level": "BG1",
+  "elapsed_seconds": 196.77068567276
+}

@@ -1,0 +1,518 @@
+{
+  "claim_scope": "one-seed real-corpus mechanism smoke only",
+  "host": "io",
+  "seconds": 48.06003379821777,
+  "config": {
+    "data": "/mnt/nas/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/mnt/nas/datasets/wmt_massive/sp_bpe_massive.model",
+    "evidence_dir": "ara/s3-generation/evidence/s3_corpus_fold_relation_smoke/smoke_seed20261016",
+    "seed": 20261016,
+    "source_col": 1,
+    "target_col": 0,
+    "train_samples": 6000,
+    "valid_samples": 1000,
+    "test_samples": 1000,
+    "generation_samples": 128,
+    "max_scan": 120000,
+    "min_len": 8,
+    "max_len": 32,
+    "heap_width": 64,
+    "dim": 96,
+    "hidden": 96,
+    "batch_size": 64,
+    "epochs": 3,
+    "lr": 0.002,
+    "device": "cuda"
+  },
+  "data": {
+    "direction": "en_to_zh",
+    "selected_rows_sha256": "84db26a30808e904cb76b8ce93235d32b4a3fdd623aff015eedafe631214e218",
+    "spm_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "scanned": 120000,
+    "eligible": 69389,
+    "selected": 8000,
+    "sampling": "deterministic_reservoir_then_shuffle"
+  },
+  "contracts": {
+    "shared_initial_state_equal": true,
+    "shared_initial_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+    "fold_parameter_spread_fraction": 0.002583979328165375,
+    "root_only_decoder": true,
+    "same_selected_rows_and_batch_seed": true
+  },
+  "results": {
+    "lifting": {
+      "arm": "lifting",
+      "parameters": 12450465,
+      "fold_parameters": 37152,
+      "finite_gradients": true,
+      "initial_shared_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+      "initial_model_sha256": "87f0228d9e8a25bb529960b16a9ff19c3f2498ea86caf1f73cd1adaebcfda96a",
+      "final_model_sha256": "0205afad961f8de0262c2f1b1c7bf180b4702d3b6249fd3b4135b7a12a89d581",
+      "seconds": 16.560391187667847,
+      "trace": [
+        {
+          "arm": "lifting",
+          "epoch": 1,
+          "train_nll": 8.509437672635341,
+          "valid_nll": 8.023039239326131,
+          "elapsed_sec": 5.453125476837158
+        },
+        {
+          "arm": "lifting",
+          "epoch": 2,
+          "train_nll": 7.639501941964982,
+          "valid_nll": 7.715353790049971,
+          "elapsed_sec": 10.284203052520752
+        },
+        {
+          "arm": "lifting",
+          "epoch": 3,
+          "train_nll": 7.020476397047651,
+          "valid_nll": 7.491350589956276,
+          "elapsed_sec": 15.057161569595337
+        }
+      ],
+      "test": {
+        "nll": 7.501066472645184,
+        "ppl": 1809.9716707991154,
+        "tokens": 16944
+      },
+      "generation": {
+        "nll": 7.430324036151157,
+        "ppl": 1686.3539244783033,
+        "tokens": 2289,
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 1.3440053029007333,
+        "examples": [
+          {
+            "en": "The requested URL /images/switchon.png was not found on this server.",
+            "reference_zh": "请求的 URL : / Content/images/ico_viewmap.png",
+            "hypothesis_zh": "请求的 URL : / skin/images/images/images/images/images/images/images/images/images/images/images/images/images"
+          },
+          {
+            "en": "Occasional BBQ nights and Kleftiko nights are hosted at the Island Blue Restaurant.",
+            "reference_zh": "Island Blue餐厅偶尔会举办烧烤之夜和Kleftiko之夜活动。",
+            "hypothesis_zh": " ⁇ :  ⁇ ,  ⁇ (数据表)"
+          },
+          {
+            "en": "You look wonderful. Emmett, let me adjust your collar, it’s sticking up.",
+            "reference_zh": "「算了,还是我出去吧,你告诉我你在哪儿 。 」",
+            "hypothesis_zh": " ⁇ ,我 ⁇ ,请,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ "
+          },
+          {
+            "en": "Cool stuff for fans of cars (17 photos)",
+            "reference_zh": "很酷的东西为汽车爱好者(17张)",
+            "hypothesis_zh": " ⁇ ,  ⁇ 的 ⁇ ,但,但,但,但,但,但,但,但,但,但,但,但"
+          },
+          {
+            "en": "Unified Access allows wired and wireless technologies to work together, as a single, robust network.",
+            "reference_zh": "统一接入允许有线和无线技术一起工作,构成一个统一的健壮网络。",
+            "hypothesis_zh": " ⁇ ,我们 ⁇ ,我们 ⁇ ,  ⁇ ,  ⁇ ,  ⁇ 。"
+          },
+          {
+            "en": "Next:Sheet metal processing is how to calculate the cost of processing",
+            "reference_zh": " ⁇ 金加工厂介绍 ⁇ 金加工时的常用材料",
+            "hypothesis_zh": ":  ⁇ :  ⁇ :  ⁇ :  ⁇ :"
+          },
+          {
+            "en": "Above all, Islam is expanding through high birth rates, so that the Islamic nations double in population every 30 years.",
+            "reference_zh": "伊斯兰教最厉害的扩张手段就是居高不下的生育率,所以伊斯兰教国家的人口每30年就翻一番。",
+            "hypothesis_zh": " ⁇ ,我们 ⁇ ,我们,我们,我们。"
+          },
+          {
+            "en": "NEWGRASS T6 20 is a top of the range product for building high quality installations.",
+            "reference_zh": "NEWGRASS T6 20是一种实现高品质铺设的产品。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ , "
+          },
+          {
+            "en": "One way car rentals in Angola Most major car rental agents in Angola offer one way rentals.",
+            "reference_zh": "安哥拉中的一种租赁方式 安哥拉的大部分主要租车代理商都提供单程租赁服务。",
+            "hypothesis_zh": " ⁇ ,我们我们,请,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ 。"
+          },
+          {
+            "en": "JSC Ingenium gets rapid technical support",
+            "reference_zh": "JSC Ingenium 获取快速技术支持",
+            "hypothesis_zh": " ⁇ :  ⁇ :  ⁇ :"
+          },
+          {
+            "en": "This work has been released into the public domain by its author, Ww2censor at English Wikipedia .",
+            "reference_zh": "本作品已被作者I, Thisisivor 释出到公有领域 。",
+            "hypothesis_zh": " ⁇ ,我们你,请 点击这里 . ."
+          },
+          {
+            "en": "3) Powerful Tools Professional charts, Alerts and Technical Analysis Tools",
+            "reference_zh": "3)强大的工具 专业图表、提醒和技术分析工具",
+            "hypothesis_zh": " ⁇ ,请,请 点击这里  ⁇ ,  ⁇ ,请"
+          }
+        ]
+      },
+      "source_shuffle": {
+        "nll": 7.829934585758602,
+        "ppl": 2514.7648666025566,
+        "tokens": 16944
+      },
+      "source_shuffle_damage": 0.3288681131134181,
+      "pair_break": [
+        {
+          "nll": 7.573512350195866,
+          "ppl": 1945.963196525561,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.559136380780069,
+          "ppl": 1918.1882136298752,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.5437046299575075,
+          "ppl": 1888.8144383940876,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.543837506777842,
+          "ppl": 1889.065434726291,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.529635478912152,
+          "ppl": 1862.426486077195,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.50116914887829,
+          "ppl": 1810.1575214133588,
+          "tokens": 16944
+        }
+      ],
+      "pair_break_damage": [
+        0.07244587755068199,
+        0.05806990813488522,
+        0.042638157312323344,
+        0.042771034132657704,
+        0.028569006266967456,
+        0.00010267623310600271
+      ],
+      "relation_ablation": null,
+      "relation_ablation_damage": null
+    },
+    "mlp": {
+      "arm": "mlp",
+      "parameters": 12450401,
+      "fold_parameters": 37088,
+      "finite_gradients": true,
+      "initial_shared_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+      "initial_model_sha256": "47c82091ec394196d7fb3f56e8f903e03592ef8e9336285b89a4cfca2be6fd82",
+      "final_model_sha256": "ec9eab0269f9da6480b7e7eea8601743ba8086630062959aef25d690ebd8b648",
+      "seconds": 14.999967098236084,
+      "trace": [
+        {
+          "arm": "mlp",
+          "epoch": 1,
+          "train_nll": 8.424042924921563,
+          "valid_nll": 7.954959083122061,
+          "elapsed_sec": 4.838216066360474
+        },
+        {
+          "arm": "mlp",
+          "epoch": 2,
+          "train_nll": 7.579763032020407,
+          "valid_nll": 7.710791302680408,
+          "elapsed_sec": 9.709383249282837
+        },
+        {
+          "arm": "mlp",
+          "epoch": 3,
+          "train_nll": 7.0975925465847585,
+          "valid_nll": 7.55538579098692,
+          "elapsed_sec": 13.519623041152954
+        }
+      ],
+      "test": {
+        "nll": 7.565428563623185,
+        "ppl": 1930.2958564019207,
+        "tokens": 16944
+      },
+      "generation": {
+        "nll": 7.49060575886031,
+        "ppl": 1791.1367602493017,
+        "tokens": 2289,
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 0.1630839197984538,
+        "examples": [
+          {
+            "en": "The requested URL /images/switchon.png was not found on this server.",
+            "reference_zh": "请求的 URL : / Content/images/ico_viewmap.png",
+            "hypothesis_zh": " ⁇ ,我,我,我,请,请"
+          },
+          {
+            "en": "Occasional BBQ nights and Kleftiko nights are hosted at the Island Blue Restaurant.",
+            "reference_zh": "Island Blue餐厅偶尔会举办烧烤之夜和Kleftiko之夜活动。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "You look wonderful. Emmett, let me adjust your collar, it’s sticking up.",
+            "reference_zh": "「算了,还是我出去吧,你告诉我你在哪儿 。 」",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "Cool stuff for fans of cars (17 photos)",
+            "reference_zh": "很酷的东西为汽车爱好者(17张)",
+            "hypothesis_zh": " ⁇ :  ⁇ ,请 点击这里"
+          },
+          {
+            "en": "Unified Access allows wired and wireless technologies to work together, as a single, robust network.",
+            "reference_zh": "统一接入允许有线和无线技术一起工作,构成一个统一的健壮网络。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "Next:Sheet metal processing is how to calculate the cost of processing",
+            "reference_zh": " ⁇ 金加工厂介绍 ⁇ 金加工时的常用材料",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,请,"
+          },
+          {
+            "en": "Above all, Islam is expanding through high birth rates, so that the Islamic nations double in population every 30 years.",
+            "reference_zh": "伊斯兰教最厉害的扩张手段就是居高不下的生育率,所以伊斯兰教国家的人口每30年就翻一番。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "NEWGRASS T6 20 is a top of the range product for building high quality installations.",
+            "reference_zh": "NEWGRASS T6 20是一种实现高品质铺设的产品。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,我,"
+          },
+          {
+            "en": "One way car rentals in Angola Most major car rental agents in Angola offer one way rentals.",
+            "reference_zh": "安哥拉中的一种租赁方式 安哥拉的大部分主要租车代理商都提供单程租赁服务。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,我,我,请,"
+          },
+          {
+            "en": "JSC Ingenium gets rapid technical support",
+            "reference_zh": "JSC Ingenium 获取快速技术支持",
+            "hypothesis_zh": " ⁇ ,请 点击这里 . . . ."
+          },
+          {
+            "en": "This work has been released into the public domain by its author, Ww2censor at English Wikipedia .",
+            "reference_zh": "本作品已被作者I, Thisisivor 释出到公有领域 。",
+            "hypothesis_zh": " ⁇ ,我,我,我,我,我,我,我,我,我,我,我,请,"
+          },
+          {
+            "en": "3) Powerful Tools Professional charts, Alerts and Technical Analysis Tools",
+            "reference_zh": "3)强大的工具 专业图表、提醒和技术分析工具",
+            "hypothesis_zh": " ⁇ :  ⁇ ,  ⁇ ,请"
+          }
+        ]
+      },
+      "source_shuffle": {
+        "nll": 7.726381210024567,
+        "ppl": 2267.382156632288,
+        "tokens": 16944
+      },
+      "source_shuffle_damage": 0.1609526464013813,
+      "pair_break": [
+        {
+          "nll": 7.620084076359995,
+          "ppl": 2038.733531910014,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.6274776872989705,
+          "ppl": 2053.8629962180444,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.6206039126128715,
+          "ppl": 2039.7936150207995,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.610642271969429,
+          "ppl": 2019.5747975378868,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.6383886004079615,
+          "ppl": 2076.3952169244376,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.565306695032165,
+          "ppl": 1930.060628299398,
+          "tokens": 16944
+        }
+      ],
+      "pair_break_damage": [
+        0.0546555127368098,
+        0.06204912367578519,
+        0.055175348989686235,
+        0.045213708346243386,
+        0.07296003678477625,
+        -0.00012186859102047976
+      ],
+      "relation_ablation": null,
+      "relation_ablation_damage": null
+    },
+    "bilinear": {
+      "arm": "bilinear",
+      "parameters": 12450369,
+      "fold_parameters": 37056,
+      "finite_gradients": true,
+      "initial_shared_sha256": "33ed6bcc6f1baf633a212f789e594f5f146160de9c255d90f85e76fa9159c770",
+      "initial_model_sha256": "633a678b4ba114316dea2d76086b16f468c7dae9d61c2ac982f286504dd76f8d",
+      "final_model_sha256": "4394b2e692561516483894693f096c5cb43b8fb42981c002fa0f512e4a0fabaf",
+      "seconds": 15.269045352935791,
+      "trace": [
+        {
+          "arm": "bilinear",
+          "epoch": 1,
+          "train_nll": 8.46282385765238,
+          "valid_nll": 7.959587535824515,
+          "elapsed_sec": 5.163511037826538
+        },
+        {
+          "arm": "bilinear",
+          "epoch": 2,
+          "train_nll": 7.55993918155102,
+          "valid_nll": 7.687085807750956,
+          "elapsed_sec": 9.459317445755005
+        },
+        {
+          "arm": "bilinear",
+          "epoch": 3,
+          "train_nll": 7.033024442956803,
+          "valid_nll": 7.551031217849794,
+          "elapsed_sec": 13.575148820877075
+        }
+      ],
+      "test": {
+        "nll": 7.553215365459381,
+        "ppl": 1906.864149890088,
+        "tokens": 16944
+      },
+      "generation": {
+        "nll": 7.489499073353539,
+        "ppl": 1789.1556316014685,
+        "tokens": 2289,
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 0.997190734175837,
+        "examples": [
+          {
+            "en": "The requested URL /images/switchon.png was not found on this server.",
+            "reference_zh": "请求的 URL : / Content/images/ico_viewmap.png",
+            "hypothesis_zh": "请求的 URL : / skin//////////////////.aspx"
+          },
+          {
+            "en": "Occasional BBQ nights and Kleftiko nights are hosted at the Island Blue Restaurant.",
+            "reference_zh": "Island Blue餐厅偶尔会举办烧烤之夜和Kleftiko之夜活动。",
+            "hypothesis_zh": " ⁇ ,我们你,请"
+          },
+          {
+            "en": "You look wonderful. Emmett, let me adjust your collar, it’s sticking up.",
+            "reference_zh": "「算了,还是我出去吧,你告诉我你在哪儿 。 」",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ , "
+          },
+          {
+            "en": "Cool stuff for fans of cars (17 photos)",
+            "reference_zh": "很酷的东西为汽车爱好者(17张)",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ "
+          },
+          {
+            "en": "Unified Access allows wired and wireless technologies to work together, as a single, robust network.",
+            "reference_zh": "统一接入允许有线和无线技术一起工作,构成一个统一的健壮网络。",
+            "hypothesis_zh": " ⁇ ,我们,我,我,我,我,这,这,这,这,这,这,这,这,这,"
+          },
+          {
+            "en": "Next:Sheet metal processing is how to calculate the cost of processing",
+            "reference_zh": " ⁇ 金加工厂介绍 ⁇ 金加工时的常用材料",
+            "hypothesis_zh": " ⁇ ,请,请,请,请"
+          },
+          {
+            "en": "Above all, Islam is expanding through high birth rates, so that the Islamic nations double in population every 30 years.",
+            "reference_zh": "伊斯兰教最厉害的扩张手段就是居高不下的生育率,所以伊斯兰教国家的人口每30年就翻一番。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ , "
+          },
+          {
+            "en": "NEWGRASS T6 20 is a top of the range product for building high quality installations.",
+            "reference_zh": "NEWGRASS T6 20是一种实现高品质铺设的产品。",
+            "hypothesis_zh": " ⁇ ,我们我,我,我,她,她。"
+          },
+          {
+            "en": "One way car rentals in Angola Most major car rental agents in Angola offer one way rentals.",
+            "reference_zh": "安哥拉中的一种租赁方式 安哥拉的大部分主要租车代理商都提供单程租赁服务。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,请,请"
+          },
+          {
+            "en": "JSC Ingenium gets rapid technical support",
+            "reference_zh": "JSC Ingenium 获取快速技术支持",
+            "hypothesis_zh": " ⁇ :  ⁇ :  ⁇ :  ⁇ "
+          },
+          {
+            "en": "This work has been released into the public domain by its author, Ww2censor at English Wikipedia .",
+            "reference_zh": "本作品已被作者I, Thisisivor 释出到公有领域 。",
+            "hypothesis_zh": " ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ ,  ⁇ , "
+          },
+          {
+            "en": "3) Powerful Tools Professional charts, Alerts and Technical Analysis Tools",
+            "reference_zh": "3)强大的工具 专业图表、提醒和技术分析工具",
+            "hypothesis_zh": "登:  ⁇ ,请 点击这里 . . . . . . . . ."
+          }
+        ]
+      },
+      "source_shuffle": {
+        "nll": 7.913533125202874,
+        "ppl": 2734.0331032508943,
+        "tokens": 16944
+      },
+      "source_shuffle_damage": 0.3603177597434932,
+      "pair_break": [
+        {
+          "nll": 7.736664654062648,
+          "ppl": 2290.818953110584,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.725424704403108,
+          "ppl": 2265.214429740224,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.658056387032283,
+          "ppl": 2117.6375583394915,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.654094144913023,
+          "ppl": 2109.263566459703,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.662827330563179,
+          "ppl": 2127.764826652204,
+          "tokens": 16944
+        },
+        {
+          "nll": 7.553170986733873,
+          "ppl": 1906.7795275671285,
+          "tokens": 16944
+        }
+      ],
+      "pair_break_damage": [
+        0.18344928860326704,
+        0.17220933894372692,
+        0.1048410215729021,
+        0.10087877945364188,
+        0.10961196510379789,
+        -4.437872550777655e-05
+      ],
+      "relation_ablation": {
+        "nll": 7.743906109371311,
+        "ppl": 2307.468025180894,
+        "tokens": 16944
+      },
+      "relation_ablation_damage": 0.1906907439119303
+    }
+  },
+  "boundary": "A short one-seed corpus smoke can identify training signal or implementation failure. It cannot establish architecture superiority or a natural-language claim."
+}

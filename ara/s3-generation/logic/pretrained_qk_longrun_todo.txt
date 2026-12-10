@@ -1,0 +1,15 @@
+TreeHeap pretrained embedding long run (updated 2026-11-06)
+
+[x] Candidate pretrained embedding/tokenizer: local Marian revision, frozen table preflight.
+[x] Real corpus 4-arm matched 50-update QK smoke, task 706.
+[x] GPU checkpoint primitive and small-model resume tests, tasks 700/701.
+[~] Bind model/tokenizer/corpus and executable source hashes to training and resume; tasks 709/710 passed initial and repeated runs, negative hash test pending.
+[~] GPU tasks 707/708: all four QK arms resumed the next update exactly; task 710 restored completed arms, interruption mid-arm still pending.
+[x] Throughput benchmark task 713; formal budget 4,000,000 steps/arm, 1,000,000 training texts; estimated total about 60h, not guaranteed.
+[~] Deadline flag and nontermination tested in task 712; heartbeat updated, actual 72-hour notification delivery not tested.
+[~] Matched short smoke tasks 709-711 and 714-716 passed; negative hash and mid-arm interruption remain pending.
+[x] Formal task 717 started 2026-11-06 22:40:58 Asia/Shanghai; data preparation finished and first 10,000-step checkpoint observed. Heartbeat embedding monitors it.
+[ ] Verify negative hash rejection and interrupted mid-arm orchestration separately without disturbing task 717.
+[ ] Archive evidence and report conclusions; distinguish next-token prediction from translation.
+
+Do not start formal training based solely on the 50-step smoke. Do not treat quality fluctuations as a failure.

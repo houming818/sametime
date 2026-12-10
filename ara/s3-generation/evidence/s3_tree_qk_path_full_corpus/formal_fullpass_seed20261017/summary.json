@@ -1,0 +1,325 @@
+{
+  "claim": "S3-TREE-QK-PATH-C02",
+  "claim_scope": "one-seed complete NioClean corpus pass",
+  "host": "io",
+  "seconds_since_start_or_resume": 89641.76099514961,
+  "contract": {
+    "claim": "S3-TREE-QK-PATH-C02",
+    "host": "io",
+    "data": {
+      "path": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+      "rows": 7304358,
+      "bytes": 1535169936,
+      "sha256": "299134867398720cc6d407eadd6de4fb237812319d113fbe12071758e79d92c8"
+    },
+    "evaluation": {
+      "selected_rows_sha256": "5271a5fb90633eedff5b8746147c38c768c0f2bd9a0480ca94c3f4ac36c3a3e9",
+      "selection": {
+        "scanned": 120000,
+        "eligible": 27943,
+        "selected": 8000,
+        "sampling": "deterministic_reservoir_then_shuffle"
+      },
+      "valid_rows": 1000,
+      "test_rows": 1000,
+      "excluded_candidates": 8000
+    },
+    "tokenizer_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "arms": [
+      "uniform",
+      "qk_no_path",
+      "qk_learned_path"
+    ],
+    "shared_initial_state_equal": true,
+    "shared_initial_sha256": "34d43fc32350cd36ebd05eb20f71a2d019b3a2541c64f85c75cf1bcec2acc64a",
+    "step_zero_nll": {
+      "uniform": 10.377138137817383,
+      "qk_no_path": 10.376093864440918,
+      "qk_learned_path": 10.376093864440918
+    },
+    "no_path_vs_learned_step_zero_delta": 0.0,
+    "config": {
+      "data": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+      "eval_data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+      "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+      "evidence_dir": "ara/s3-generation/evidence/s3_tree_qk_path_full_corpus/formal_fullpass_seed20261017",
+      "seed": 20261017,
+      "expected_rows": 7304358,
+      "expected_bytes": 1535169936,
+      "expected_sha256": "299134867398720cc6d407eadd6de4fb237812319d113fbe12071758e79d92c8",
+      "expected_eval_sha256": "5271a5fb90633eedff5b8746147c38c768c0f2bd9a0480ca94c3f4ac36c3a3e9",
+      "heap_width": 32,
+      "target_cap": 64,
+      "dim": 96,
+      "hidden": 96,
+      "batch_size": 64,
+      "eval_batch_size": 64,
+      "raw_chunk": 2048,
+      "tokenizer_threads": 8,
+      "lr": 0.0003,
+      "min_lr": 3e-05,
+      "warmup_steps": 1000,
+      "wake_every": 5000,
+      "audit_batches": 8,
+      "generation_samples": 128,
+      "resume": false,
+      "device": "cuda"
+    },
+    "estimated_steps": 114131
+  },
+  "progress": {
+    "step": 114049,
+    "cursor": 7304358,
+    "byte_offset": 1535169936,
+    "processed_examples": 7299135,
+    "processed_tokens": 162688020,
+    "counts": {
+      "examples": 7299135,
+      "source_truncated": 1984222,
+      "target_truncated": 142248,
+      "excluded": 5223,
+      "invalid": 0,
+      "rows": 7304358
+    }
+  },
+  "results": {
+    "uniform": {
+      "parameters": 12514977,
+      "finite_gradients": true,
+      "final_model_sha256": "908d5577e91dc98abb9976bf79bf37f2a3ab729a1cd6c5ba79a46032dfb56bb6",
+      "test": {
+        "nll": 5.212949232808844,
+        "ppl": 183.63484225431745,
+        "tokens": 22228,
+        "route_depth_mass": [
+          0.6931471228599548,
+          1.2035986185073853,
+          1.7724326848983765,
+          2.373284339904785,
+          2.9980392456054688
+        ]
+      },
+      "generation": {
+        "nll": 5.238273166442849,
+        "ppl": 188.34458168254554,
+        "tokens": 2839,
+        "route_depth_mass": [
+          0.6931471824645996,
+          1.2048847675323486,
+          1.7788972854614258,
+          2.366447925567627,
+          2.990550994873047
+        ],
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 2.909890839165347
+      },
+      "repetition": {
+        "repeated_token_fraction": 0.5026642984014209,
+        "adjacent_repeat_fraction": 0.05885122410546139,
+        "nonempty_sequences": 128
+      },
+      "interventions": {
+        "uniform": {
+          "nll": 5.212949232808844,
+          "damage": 0.0
+        },
+        "query_shuffle": {
+          "nll": 5.212949232808844,
+          "damage": 0.0
+        },
+        "key_shuffle": {
+          "nll": 5.212949232808844,
+          "damage": 0.0
+        },
+        "path_zero": {
+          "nll": 5.212949232808844,
+          "damage": 0.0
+        },
+        "path_shuffle": {
+          "nll": 5.212949232808844,
+          "damage": 0.0
+        },
+        "left_right_swap": {
+          "nll": 5.212949232808844,
+          "damage": 0.0
+        },
+        "source_shuffle": {
+          "nll": 7.612850324442989,
+          "damage": 2.3999010916341446
+        }
+      },
+      "route_audit": {
+        "native_leaf_entropy": 3.021020717328917,
+        "native_effective_leaves": 21.52548842812749,
+        "native_max_leaf_mass": 0.14614482880651156,
+        "route_jsd": {
+          "query_shuffle": 0.0,
+          "key_shuffle": 0.0,
+          "path_zero": 0.0,
+          "path_shuffle": 0.0
+        },
+        "tokens": 11303
+      }
+    },
+    "qk_no_path": {
+      "parameters": 12514977,
+      "finite_gradients": true,
+      "final_model_sha256": "1d807980f5f2670374895539e6d4ef7e8444923dc33cbb2cb2567c557e2e8af7",
+      "test": {
+        "nll": 4.766374358389475,
+        "ppl": 117.49248315506662,
+        "tokens": 22228,
+        "route_depth_mass": [
+          0.5427091121673584,
+          1.029543161392212,
+          1.5904972553253174,
+          2.1758623123168945,
+          2.743750810623169
+        ]
+      },
+      "generation": {
+        "nll": 4.89134340464292,
+        "ppl": 133.13230452675126,
+        "tokens": 2839,
+        "route_depth_mass": [
+          0.5488202571868896,
+          1.0430216789245605,
+          1.6140475273132324,
+          2.1950366497039795,
+          2.76257061958313
+        ],
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 3.3715824716293836
+      },
+      "repetition": {
+        "repeated_token_fraction": 0.3621951219512195,
+        "adjacent_repeat_fraction": 0.04631217838765009,
+        "nonempty_sequences": 128
+      },
+      "interventions": {
+        "uniform": {
+          "nll": 5.703273540481037,
+          "damage": 0.9368991820915618
+        },
+        "query_shuffle": {
+          "nll": 5.095861177168155,
+          "damage": 0.3294868187786797
+        },
+        "key_shuffle": {
+          "nll": 5.492352339954112,
+          "damage": 0.725977981564637
+        },
+        "path_zero": {
+          "nll": 4.766374358389475,
+          "damage": 0.0
+        },
+        "path_shuffle": {
+          "nll": 4.766374358389475,
+          "damage": 0.0
+        },
+        "left_right_swap": {
+          "nll": 8.040703979953493,
+          "damage": 3.274329621564018
+        },
+        "source_shuffle": {
+          "nll": 7.9462543986610354,
+          "damage": 3.17988004027156
+        }
+      },
+      "route_audit": {
+        "native_leaf_entropy": 2.8106513524133527,
+        "native_effective_leaves": 16.994138378638414,
+        "native_max_leaf_mass": 0.16001785981658284,
+        "route_jsd": {
+          "query_shuffle": 0.036005170495280396,
+          "key_shuffle": 0.08834015448768613,
+          "path_zero": 0.0,
+          "path_shuffle": 0.0
+        },
+        "tokens": 11303
+      }
+    },
+    "qk_learned_path": {
+      "parameters": 12521025,
+      "finite_gradients": true,
+      "final_model_sha256": "dde8ad1c7cbd34d3062285773146028bc7c3304156264d2c4ef3b72a28c0b5df",
+      "test": {
+        "nll": 4.65010417603923,
+        "ppl": 104.59588139420623,
+        "tokens": 22228,
+        "route_depth_mass": [
+          0.49744346737861633,
+          0.9300712943077087,
+          1.4564294815063477,
+          2.028862476348877,
+          2.5977816581726074
+        ]
+      },
+      "generation": {
+        "nll": 4.865792140443378,
+        "ppl": 129.77369690073917,
+        "tokens": 2839,
+        "route_depth_mass": [
+          0.5038622617721558,
+          0.9467443227767944,
+          1.4893380403518677,
+          2.0597190856933594,
+          2.6288862228393555
+        ],
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 8.573161647857491
+      },
+      "repetition": {
+        "repeated_token_fraction": 0.2773212818405916,
+        "adjacent_repeat_fraction": 0.06157849089332177,
+        "nonempty_sequences": 128
+      },
+      "interventions": {
+        "uniform": {
+          "nll": 5.785439513753768,
+          "damage": 1.1353353377145377
+        },
+        "query_shuffle": {
+          "nll": 5.205077729594993,
+          "damage": 0.5549735535557625
+        },
+        "key_shuffle": {
+          "nll": 5.239668638302478,
+          "damage": 0.5895644622632483
+        },
+        "path_zero": {
+          "nll": 5.278800641715966,
+          "damage": 0.628696465676736
+        },
+        "path_shuffle": {
+          "nll": 6.027445918260471,
+          "damage": 1.3773417422212413
+        },
+        "left_right_swap": {
+          "nll": 8.738547687074018,
+          "damage": 4.088443511034788
+        },
+        "source_shuffle": {
+          "nll": 8.175009221723446,
+          "damage": 3.524905045684216
+        }
+      },
+      "route_audit": {
+        "native_leaf_entropy": 2.68533673219361,
+        "native_effective_leaves": 15.149808817349376,
+        "native_max_leaf_mass": 0.17728584922014964,
+        "route_jsd": {
+          "query_shuffle": 0.06253029618191105,
+          "key_shuffle": 0.0654608982912705,
+          "path_zero": 0.09650104437994027,
+          "path_shuffle": 0.1996942442686676
+        },
+        "tokens": 11303
+      }
+    }
+  },
+  "boundary": "One full pass and one seed can compare these arms under this fixed contract; it cannot establish general architecture or energy superiority."
+}

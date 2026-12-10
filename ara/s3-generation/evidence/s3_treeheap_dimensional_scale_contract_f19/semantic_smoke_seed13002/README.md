@@ -1,0 +1,9 @@
+# S3-TREEHEAP-DIMENSIONAL-SCALE-CONTRACT-F19 semantic readout
+
+- Scope: `frozen F18 manifest leave-one-family-out shared cross-depth semantic readout`
+- Rows/families: `1680/21`
+- Gates: `{'O0_identical_protocol_slots': True, 'O1_finite': True, 'O2_frozen_checkpoint': True, 'P3_shared_target_root_improves': True}`
+- Shared root macro: `{'native_l2': {'fold': {'auroc': 0.574156746031746, 'bce': 0.776425583186504, 'brier': 0.27578242219163945, 'depth_calibrated_bce': 0.7790860009923674, 'shuffled_train_auroc': 0.5133928571428571, 'parent_shuffle_auroc': 0.48139880952380953}, 'read_facing': {'auroc': 0.5709325396825397, 'bce': 0.760436298956083, 'brier': 0.26626190498182306, 'depth_calibrated_bce': 0.7642169224517714, 'shuffled_train_auroc': 0.5399305555555556, 'parent_shuffle_auroc': 0.4799107142857143}}, 'support_mean': {'fold': {'auroc': 0.6232638888888888, 'bce': 0.7899058043464607, 'brier': 0.2749836148484713, 'depth_calibrated_bce': 0.7943703080842053, 'shuffled_train_auroc': 0.5193452380952381, 'parent_shuffle_auroc': 0.48759920634920634}, 'read_facing': {'auroc': 0.5679563492063492, 'bce': 0.7520884419798596, 'brier': 0.2704761728131738, 'depth_calibrated_bce': 0.7516631630759388, 'shuffled_train_auroc': 0.5143849206349206, 'parent_shuffle_auroc': 0.48313492063492064}}, 'reference_radius': {'fold': {'auroc': 0.6135912698412699, 'bce': 0.8048509574341153, 'brier': 0.28086748104635323, 'depth_calibrated_bce': 0.8130844968262375, 'shuffled_train_auroc': 0.5305059523809523, 'parent_shuffle_auroc': 0.49330357142857145}, 'read_facing': {'auroc': 0.5672123015873016, 'bce': 0.7639533011027393, 'brier': 0.27424738218373806, 'depth_calibrated_bce': 0.7652442108585775, 'shuffled_train_auroc': 0.5213293650793651, 'parent_shuffle_auroc': 0.4908234126984127}}}`
+- Runtime seconds: `117.32`
+
+Frozen linear readout only. This does not establish translation quality, parent losslessness, or authorize replacing the production FOLD.

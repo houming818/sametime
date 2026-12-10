@@ -1,0 +1,482 @@
+{
+  "claim": "S3-TREEHEAP-PRETRAIN-POSTERIOR-C10",
+  "mode": "smoke",
+  "claim_status": "open / smoke validates code only",
+  "contract": {
+    "class": "ButterflyRecursive",
+    "parameters": 34448396,
+    "trainable_parameters": 34448396,
+    "vocab": 32003,
+    "pad": 32000,
+    "dim": 256,
+    "hidden": 256,
+    "heap_width": 256,
+    "coupling_scale": 0.25,
+    "dynamic_width": true,
+    "communication": "xor_butterfly",
+    "fold": "learned_lifting",
+    "read": "recursive_probability_container"
+  },
+  "hashes": {
+    "initial_state": "553d2548903221fd0f0c20b41831220d1a525d044ca396297f0a1256ee06fd20",
+    "pretrained_state": "fdee29ecd8b2a5d8b28b220e6f3aa57cfbd2252e8d87884eba615a42b2ce8907",
+    "pretrain_stream": "a04d812a80474f87ec059bc9ab09f68e4d90f6d34be8277b1970e016e6db9cd8",
+    "task_stream_shared_by_PT_and_SC": "e7ccb769d83ff46d22c407cbc92eadff4f2c4dd9dff9961e2788b7134a8ba8a3"
+  },
+  "row_counts": {
+    "pretrain_train": 960,
+    "pretrain_valid": 48,
+    "pretrain_train_scan": {
+      "documents": 497,
+      "raw_pieces": 643804,
+      "width_128": 272,
+      "target_pieces": 30720,
+      "width_64": 332,
+      "width_32": 356
+    },
+    "pretrain_valid_scan": {
+      "documents": 20,
+      "raw_pieces": 35378,
+      "width_32": 17,
+      "target_pieces": 1536,
+      "width_64": 17,
+      "width_128": 14
+    },
+    "task_train": 64,
+    "task_valid": 8,
+    "task_test": 8,
+    "posterior": {
+      "documents": 5,
+      "tokens": 28708,
+      "selected": 4,
+      "per_length": {
+        "2": 2,
+        "4": 2
+      }
+    }
+  },
+  "pretrain": {
+    "stage": "pretrain",
+    "parent_state_sha256": "553d2548903221fd0f0c20b41831220d1a525d044ca396297f0a1256ee06fd20",
+    "state_sha256": "fdee29ecd8b2a5d8b28b220e6f3aa57cfbd2252e8d87884eba615a42b2ce8907",
+    "checkpoint_sha256": "5df5e3c37518f6372a21e13c1acd64ed1932c0223d5a4476a1fd7850037d6a53",
+    "steps": 200,
+    "train_tokens": 204800,
+    "train_nll": 5.253914567232132,
+    "initial_valid": {
+      "nll": 10.866052627563477,
+      "ppl": 52368.085402983095,
+      "tokens": 1536
+    },
+    "best_valid": {
+      "nll": 9.444231986999512,
+      "ppl": 12635.075395509088,
+      "tokens": 1536
+    },
+    "finite_gradients": true,
+    "seconds": 45.62205934524536
+  },
+  "task": {
+    "PT": {
+      "stage": "task-PT",
+      "parent_state_sha256": "fdee29ecd8b2a5d8b28b220e6f3aa57cfbd2252e8d87884eba615a42b2ce8907",
+      "state_sha256": "dec4db1dca1f2a44defb0e1dc8567661cbf19f648603f82328bc7de19c94fcf5",
+      "checkpoint_sha256": "385f87dce5a33a63c48fc4c8d59280555f29bb3aa9c31cce9a989aeedbf425c5",
+      "steps": 1,
+      "train_tokens": 5,
+      "train_nll": 11.588836669921875,
+      "initial_valid": {
+        "nll": 12.531452941894532,
+        "ppl": 276911.41757984145,
+        "tokens": 160
+      },
+      "best_valid": {
+        "nll": 11.574382019042968,
+        "ppl": 106338.42958084248,
+        "tokens": 160
+      },
+      "finite_gradients": true,
+      "seconds": 0.5600979328155518,
+      "test": {
+        "nll": 12.373798343306738,
+        "ppl": 236522.434600869,
+        "tokens": 282
+      },
+      "generation": {
+        "token_bleu4": 0.4488383594480528,
+        "nonempty": 1.0,
+        "examples": [
+          {
+            "direction": "zh2en",
+            "source": "谢文网未行使或执行本使用协议任何权利或规定,不构成对前述权利或权利之放弃; 4 ) .",
+            "reference": "ENTIRE AGREEMENT The failure of us to exercise or enforce any right or provision of these Terms of Service shall not constitute a waiver of such right or provision.",
+            "generation": ",这个问题有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,所以有,有有,有有,",
+            "route": [
+              0.5857905745506287,
+              0.25833985209465027,
+              0.11698683351278305,
+              0.02488771639764309,
+              0.009045652113854885,
+              0.004949331283569336
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "The parcel in relation to the construction project at Alto de Coloane has a land description number 6150. The registered parcel owner was \"Chui Lan\" starting from 1903. In July 1991, residents in Coloane Vong Tam Seng and Vong Tak Heng, represented by lawyer Paulo dos Remédios, brought a suit of confirming their eligibility as the heirs to the court, claiming that Vong Tam Kuong, who also named \"Choi Lan\", was their grandfather and requested to inherit the title of the parcel with a description no.",
+            "reference": " ⁇ 石塘山建筑项目地段的物业标示编号为6150,自1903年起登记的业权人一直是Chui Lan。 1991年7月,路环居民黄 ⁇ 胜和黄德兴委托律师李伯乐向法院提起确认继承人资格的诉讼,声称他们是祖父Vong Tam Kuong(又名Choi Lan)的唯一继承人,要求继承标示编号6150的土地。",
+            "generation": ",有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有,有",
+            "route": [
+              0.40278351306915283,
+              0.2591107487678528,
+              0.18317417800426483,
+              0.0788804367184639,
+              0.0431809276342392,
+              0.017959630116820335,
+              0.0073404330760240555,
+              0.007570154499262571
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "NEIL ARMSTRONG ELEMENTARY SCHO",
+            "reference": "WOODROW WILSON ELEMENTARY SCHO",
+            "generation": ",所以有关注,所以有关注,所以有关注,所以有关注,所以有关注,所以有关注,所以有关注,",
+            "route": [
+              0.5532538294792175,
+              0.2807321548461914,
+              0.12447509169578552,
+              0.026614276692271233,
+              0.014924641698598862
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "By using the KMI website, you consent to the data practices described in this statement.",
+            "reference": "您在使用 Gerber Technology 网站时 ,即表明您同意本声明中所述的数据管理和收集方法。",
+            "generation": ",有生物,也对也,所以也吃,所以也吃,所以也,所以也,所以也,所以也,所以也,所以也,所以也",
+            "route": [
+              0.6082465052604675,
+              0.23982477188110352,
+              0.11122793704271317,
+              0.025992289185523987,
+              0.009427698329091072,
+              0.005280797835439444
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "Rayrigg Road, Windermere, United Kingdom (Show map )",
+            "reference": "Rayrigg Road, 温德米尔, 英国 (显示地图 )",
+            "generation": ",有还 in in in in,还还 in,还还 in,还还,还还,还还,还还,还还",
+            "route": [
+              0.5812222361564636,
+              0.28014886379241943,
+              0.11152541637420654,
+              0.018171414732933044,
+              0.00607262970879674,
+              0.002859441563487053
+            ]
+          },
+          {
+            "direction": "zh2en",
+            "source": "此功能用于确认已检索的港口周围以外的海图的追加。 点击图廓,显示弹出菜单。 菜单里显示其海图的图号和图名。",
+            "reference": "This function is convenient to confirm the charts other than those for the port and its approaches targeted to search and retrieve. Click the frame of a chart on the Map to show a pop-up menu. The chart number and title of the chart will be shown on the menu.",
+            "generation": ",爱是是,是是“与与,在是是,是是“与,在是是,是是“与,在是是,在是是,在是是,在是是,在是是,在是是,在是是,在是是,在是是,在是,在是,在是,",
+            "route": [
+              0.5670881271362305,
+              0.2778228223323822,
+              0.11738757789134979,
+              0.02346658520400524,
+              0.008814266882836819,
+              0.00313217518851161,
+              0.002288469113409519
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "Tungsten ring is rich of texture and has high cost-performance, which make them become a good choice for many couples to express their feelings, to consolidate the love.",
+            "reference": "女士钨钢戒指不朽不坏、富有质感以及性价比极高的特性使其成为许多情侣用以表达心意、巩固爱情的绝佳之选。",
+            "generation": "前,对对成为,对对成为,对对成为,对对成为,对对成为,对对成为,对对成为,对对对。这种对,对对成为,对对对。这种对,对对对。这种",
+            "route": [
+              0.543395459651947,
+              0.28751906752586365,
+              0.12413042783737183,
+              0.028438221663236618,
+              0.01039808988571167,
+              0.003463681088760495,
+              0.0026550551410764456
+            ]
+          },
+          {
+            "direction": "zh2en",
+            "source": "We need to have black黑色 and white白色 and Asian亚洲 and Hispanic西班牙",
+            "reference": "We need to have black and white and Asian and Hispanic",
+            "generation": "of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+            "route": [
+              0.5142367482185364,
+              0.3339599072933197,
+              0.11596537381410599,
+              0.024985162541270256,
+              0.007252154406160116,
+              0.003600692143663764
+            ]
+          }
+        ]
+      }
+    },
+    "SC": {
+      "stage": "task-SC",
+      "parent_state_sha256": "553d2548903221fd0f0c20b41831220d1a525d044ca396297f0a1256ee06fd20",
+      "state_sha256": "b45fa6da2f2890e7a1d9e4d5e9f118c5aab19e9a3a6df9cd808d56c8703c22dc",
+      "checkpoint_sha256": "5f79f869dbb1767a62eea58eed5c054fd547462defbfa61e19e8008852dd8d90",
+      "steps": 1,
+      "train_tokens": 5,
+      "train_nll": 10.643147277832032,
+      "initial_valid": {
+        "nll": 10.64342041015625,
+        "ppl": 41915.89586240172,
+        "tokens": 160
+      },
+      "best_valid": {
+        "nll": 10.4728759765625,
+        "ppl": 35343.71904821822,
+        "tokens": 160
+      },
+      "finite_gradients": true,
+      "seconds": 0.5562407970428467,
+      "test": {
+        "nll": 10.52523479055851,
+        "ppl": 37243.577415216976,
+        "tokens": 282
+      },
+      "generation": {
+        "token_bleu4": 0.29881923475874544,
+        "nonempty": 1.0,
+        "examples": [
+          {
+            "direction": "zh2en",
+            "source": "谢文网未行使或执行本使用协议任何权利或规定,不构成对前述权利或权利之放弃; 4 ) .",
+            "reference": "ENTIRE AGREEMENT The failure of us to exercise or enforce any right or provision of these Terms of Service shall not constitute a waiver of such right or provision.",
+            "generation": "发电 Test发电发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰发电轰",
+            "route": [
+              0.11144118010997772,
+              0.3637428879737854,
+              0.22072996199131012,
+              0.14975102245807648,
+              0.07904873788356781,
+              0.07528617233037949
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "The parcel in relation to the construction project at Alto de Coloane has a land description number 6150. The registered parcel owner was \"Chui Lan\" starting from 1903. In July 1991, residents in Coloane Vong Tam Seng and Vong Tak Heng, represented by lawyer Paulo dos Remédios, brought a suit of confirming their eligibility as the heirs to the court, claiming that Vong Tam Kuong, who also named \"Choi Lan\", was their grandfather and requested to inherit the title of the parcel with a description no.",
+            "reference": " ⁇ 石塘山建筑项目地段的物业标示编号为6150,自1903年起登记的业权人一直是Chui Lan。 1991年7月,路环居民黄 ⁇ 胜和黄德兴委托律师李伯乐向法院提起确认继承人资格的诉讼,声称他们是祖父Vong Tam Kuong(又名Choi Lan)的唯一继承人,要求继承标示编号6150的土地。",
+            "generation": "Number Testssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+            "route": [
+              0.1734544038772583,
+              0.26026129722595215,
+              0.18248413503170013,
+              0.17829686403274536,
+              0.10334219038486481,
+              0.046867579221725464,
+              0.02606789767742157,
+              0.029225658625364304
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "NEIL ARMSTRONG ELEMENTARY SCHO",
+            "reference": "WOODROW WILSON ELEMENTARY SCHO",
+            "generation": "跳舞跳舞跳舞raceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceraceracerace",
+            "route": [
+              0.38235709071159363,
+              0.2535005211830139,
+              0.1594751924276352,
+              0.10405351221561432,
+              0.10061367601156235
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "By using the KMI website, you consent to the data practices described in this statement.",
+            "reference": "您在使用 Gerber Technology 网站时 ,即表明您同意本声明中所述的数据管理和收集方法。",
+            "generation": "wywywywy Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss Kiss",
+            "route": [
+              0.3390357792377472,
+              0.25663116574287415,
+              0.1596175581216812,
+              0.11778084188699722,
+              0.06483034789562225,
+              0.06210428476333618
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "Rayrigg Road, Windermere, United Kingdom (Show map )",
+            "reference": "Rayrigg Road, 温德米尔, 英国 (显示地图 )",
+            "generation": "Number Test崎 Test Kiss地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利地利",
+            "route": [
+              0.28824350237846375,
+              0.266317754983902,
+              0.1688390076160431,
+              0.12388283014297485,
+              0.07254891842603683,
+              0.08016808331012726
+            ]
+          },
+          {
+            "direction": "zh2en",
+            "source": "此功能用于确认已检索的港口周围以外的海图的追加。 点击图廓,显示弹出菜单。 菜单里显示其海图的图号和图名。",
+            "reference": "This function is convenient to confirm the charts other than those for the port and its approaches targeted to search and retrieve. Click the frame of a chart on the Map to show a pop-up menu. The chart number and title of the chart will be shown on the menu.",
+            "generation": "我们始终 SUSE 我们始终 SUSE 我们始终 SUSE 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终 我们始终",
+            "route": [
+              0.1133822649717331,
+              0.32090234756469727,
+              0.2291231006383896,
+              0.1533326953649521,
+              0.08923198282718658,
+              0.04166145995259285,
+              0.05236619710922241
+            ]
+          },
+          {
+            "direction": "en2zh",
+            "source": "Tungsten ring is rich of texture and has high cost-performance, which make them become a good choice for many couples to express their feelings, to consolidate the love.",
+            "reference": "女士钨钢戒指不朽不坏、富有质感以及性价比极高的特性使其成为许多情侣用以表达心意、巩固爱情的绝佳之选。",
+            "generation": "渗透",
+            "route": [
+              0.30146944522857666,
+              0.2593024969100952,
+              0.1631884127855301,
+              0.12805363535881042,
+              0.07140150666236877,
+              0.034570083022117615,
+              0.04201442748308182
+            ]
+          },
+          {
+            "direction": "zh2en",
+            "source": "We need to have black黑色 and white白色 and Asian亚洲 and Hispanic西班牙",
+            "reference": "We need to have black and white and Asian and Hispanic",
+            "generation": "of Test Test of Test of Test of Test of Test of Test of Test of Test of Test of Test of Test of Test of Test of Test of",
+            "route": [
+              0.0710703432559967,
+              0.2694304585456848,
+              0.21566618978977203,
+              0.19215309619903564,
+              0.12267867475748062,
+              0.12900128960609436
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "proof": {
+    "contexts": 4,
+    "unigram_top1_id": 28568,
+    "unigram_top1": ",",
+    "native_unique_greedy_rate": 0.75,
+    "native_greedy_differs_from_unigram_rate": 0.5,
+    "nonempty_generation_rate": 1.0,
+    "severe_adjacent_repetition_rate": 0.5,
+    "maximum_greedy_share": 0.5,
+    "modes": {
+      "native": {
+        "model_js": 0.5869095894107751,
+        "unigram_js": 0.5720611785211789,
+        "model_candidate_mass": 0.13078999236227123,
+        "unigram_candidate_mass": 0.09555698759927544,
+        "greedy_in_empirical": 0.25,
+        "entropy": 5.3014349937438965,
+        "route": [
+          0.3887605667114258,
+          0.27832311391830444,
+          0.19065281748771667,
+          0.06897399574518204,
+          0.04031172767281532,
+          0.015883026644587517,
+          0.007761254906654358,
+          0.009333517402410507
+        ],
+        "greedy_changed_from_native": 0.0
+      },
+      "wrong_source": {
+        "model_js": 0.5898351431238984,
+        "unigram_js": 0.5720611785211789,
+        "model_candidate_mass": 0.12218622600985361,
+        "unigram_candidate_mass": 0.09555698759927544,
+        "greedy_in_empirical": 0.25,
+        "entropy": 5.3014349937438965,
+        "route": [
+          0.3887605667114258,
+          0.27832311391830444,
+          0.19065281748771667,
+          0.06897399574518204,
+          0.04031172767281532,
+          0.015883026644587517,
+          0.007761254906654358,
+          0.009333517402410507
+        ],
+        "greedy_changed_from_native": 0.75
+      },
+      "identity": {
+        "model_js": 0.5872768525937208,
+        "unigram_js": 0.5720611785211789,
+        "model_candidate_mass": 0.1222804856680349,
+        "unigram_candidate_mass": 0.09555698759927544,
+        "greedy_in_empirical": 0.25,
+        "entropy": 5.381608605384827,
+        "route": [
+          0.4471661150455475,
+          0.2817928194999695,
+          0.16914355754852295,
+          0.0524623841047287,
+          0.028077635914087296,
+          0.010411142371594906,
+          0.0048878369852900505,
+          0.006058512255549431
+        ],
+        "greedy_changed_from_native": 0.25
+      },
+      "pair_break_depth_0": {
+        "model_js": 0.585115263356692,
+        "unigram_js": 0.5720611785211789,
+        "model_candidate_mass": 0.13116577479815653,
+        "unigram_candidate_mass": 0.09555698759927544,
+        "greedy_in_empirical": 0.25,
+        "entropy": 5.237303733825684,
+        "route": [
+          0.4005814492702484,
+          0.2750113606452942,
+          0.1854882836341858,
+          0.06795836985111237,
+          0.03912819176912308,
+          0.015191325917840004,
+          0.007478682324290276,
+          0.009162355214357376
+        ],
+        "greedy_changed_from_native": 0.25
+      }
+    }
+  },
+  "integrity": {
+    "architecture_parameter_count_frozen": true,
+    "pretrain_parent_is_initial": true,
+    "pt_parent_is_pretrained": true,
+    "sc_parent_is_initial": true,
+    "matched_task_stream_hash": true,
+    "finite_gradients": true,
+    "pretrain_checkpoint_reload": true,
+    "pt_checkpoint_reload": true,
+    "sc_checkpoint_reload": true
+  },
+  "p0_smoke_pass": true,
+  "seconds": 54.39161252975464,
+  "not_proved": [
+    "Bayesian or semantic reasoning",
+    "product-quality generation",
+    "architecture superiority",
+    "any C10 prediction when mode=smoke"
+  ]
+}

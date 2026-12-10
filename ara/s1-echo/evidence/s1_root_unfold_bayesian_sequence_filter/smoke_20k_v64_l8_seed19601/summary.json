@@ -1,0 +1,262 @@
+{
+  "claim": "S1-ROOT-UNFOLD-BAYES-C01",
+  "experiment": "P-S1-ROOT-UNFOLD-BAYES01",
+  "config": {
+    "data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "evidence_dir": "ara/s1-echo/evidence/s1_root_unfold_bayesian_sequence_filter/smoke_20k_v64_l8_seed19601",
+    "max_scan_lines": 20000,
+    "max_sentence_tokens": 32,
+    "test_mod": 10,
+    "target_vocab": 64,
+    "window": 4,
+    "leaves": 8,
+    "embedding_steps": 80,
+    "learning_rate": 0.01,
+    "alpha": 0.1,
+    "seed": 19601,
+    "device": "cuda"
+  },
+  "corpus": {
+    "scanned_valid_lines": 20000,
+    "train_sequences": 9802,
+    "test_sequences": 1101,
+    "train_tokens": 65374,
+    "test_tokens": 7306
+  },
+  "pieces": [
+    "\u2581the",
+    "\u2581and",
+    "\u2581of",
+    "\u2581to",
+    "\u2581in",
+    "\u2581is",
+    "\u2581you",
+    "\u2581for",
+    "\u2581The",
+    "\u2581with",
+    "\u2581on",
+    "\u2581that",
+    "\u2581or",
+    "\u2581be",
+    "\u2581from",
+    "\u2581are",
+    "\u2581your",
+    "\u2581was",
+    "\u2581it",
+    "\u2581not",
+    "\u2581this",
+    "\u2581as",
+    "\u2581by",
+    "\u2581at",
+    "\u2581can",
+    "\u2581will",
+    "\u2581have",
+    "\u2581all",
+    "\u2581an",
+    "\u2581he",
+    "\u2581we",
+    "\u2581In",
+    "\u2581URL",
+    "\u2581any",
+    "\u2581has",
+    "\u2581our",
+    "\u2581more",
+    "\u2581do",
+    "\u2581This",
+    "\u2581her",
+    "\u2581use",
+    "\u2581Hotel",
+    "\u2581but",
+    "\u2581about",
+    "\u2581Requested",
+    "\u2581time",
+    "\u2581one",
+    "\u2581his",
+    "\u2581other",
+    "\u2581It",
+    "\u2581information",
+    "\u2581also",
+    "\u2581me",
+    "\u2581which",
+    "\u2581We",
+    "\u2581You",
+    "\u2581out",
+    "\u2581they",
+    "\u2581may",
+    "\u2581my",
+    "\u2581map",
+    "\u2581had",
+    "\u2581their",
+    "\u2581If"
+  ],
+  "embedding_audit": {
+    "source": "root_unfold_from_context_counts",
+    "token_count": 64,
+    "context_count": 64,
+    "embedding_dim": 8,
+    "depth": 3,
+    "root_mass_min": 1.0,
+    "root_mass_max": 1.0,
+    "conservation_max_abs": 5.960464477539063e-08,
+    "initial_context_nll": 3.4637882709503174,
+    "final_context_nll": 3.457303762435913,
+    "context_nll_decrease": 0.006484508514404297,
+    "finite_gradients": true,
+    "gate_parameter_delta_l2": 2.552953004837036,
+    "leaf_utilization": 1.0,
+    "leaf_count_min": 4,
+    "leaf_count_max": 11,
+    "leaf_entropy": 0.9659282092571116,
+    "route_vector_variance": 0.001480253878980875,
+    "mean_top1_route_mass": 0.18522872030735016,
+    "trainable_token_parameter_count": 0,
+    "trace": [
+      {
+        "step": 0,
+        "context_nll": 3.4637882709503174,
+        "balance_loss": 0.0006673505995422602,
+        "objective": 3.463855028152466,
+        "leaf_min": 5,
+        "leaf_max": 10,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 10,
+        "context_nll": 3.47394061088562,
+        "balance_loss": 0.0033578285947442055,
+        "objective": 3.474276304244995,
+        "leaf_min": 0,
+        "leaf_max": 27,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 20,
+        "context_nll": 3.4642446041107178,
+        "balance_loss": 0.002031283685937524,
+        "objective": 3.4644477367401123,
+        "leaf_min": 3,
+        "leaf_max": 15,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 30,
+        "context_nll": 3.462470769882202,
+        "balance_loss": 0.0015880023129284382,
+        "objective": 3.462629556655884,
+        "leaf_min": 2,
+        "leaf_max": 12,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 40,
+        "context_nll": 3.4621500968933105,
+        "balance_loss": 0.0009398058173246682,
+        "objective": 3.4622440338134766,
+        "leaf_min": 3,
+        "leaf_max": 15,
+        "conservation_max_abs": 5.960464477539063e-08
+      },
+      {
+        "step": 50,
+        "context_nll": 3.4600977897644043,
+        "balance_loss": 0.000334532669512555,
+        "objective": 3.4601311683654785,
+        "leaf_min": 3,
+        "leaf_max": 13,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 60,
+        "context_nll": 3.4607503414154053,
+        "balance_loss": 0.00028270494658499956,
+        "objective": 3.4607787132263184,
+        "leaf_min": 1,
+        "leaf_max": 13,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 70,
+        "context_nll": 3.4600307941436768,
+        "balance_loss": 0.0006622226792387664,
+        "objective": 3.460097074508667,
+        "leaf_min": 1,
+        "leaf_max": 12,
+        "conservation_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "step": 80,
+        "context_nll": 3.457303762435913,
+        "balance_loss": 0.0005645795026794076,
+        "objective": 3.45736026763916,
+        "leaf_min": 4,
+        "leaf_max": 11,
+        "conservation_max_abs": 5.960464477539063e-08
+      }
+    ]
+  },
+  "table_audit": {
+    "max_normalization_error": 2.220446049250313e-16
+  },
+  "arms": {
+    "unigram": {
+      "next_token_nll": 3.44877426430302,
+      "top1_accuracy": 0.15664786462530217,
+      "normalized_state_entropy": 0.9990464328093216,
+      "mean_state_peak": 0.13311871670055928,
+      "transitions": 6205
+    },
+    "last_token": {
+      "next_token_nll": 3.4487240649054143,
+      "top1_accuracy": 0.15664786462530217,
+      "normalized_state_entropy": 0.9897472789243587,
+      "mean_state_peak": 0.1614804493595449,
+      "transitions": 6205
+    },
+    "additive": {
+      "next_token_nll": 3.448722435981504,
+      "top1_accuracy": 0.15664786462530217,
+      "normalized_state_entropy": 0.9935157655939446,
+      "mean_state_peak": 0.1532537349690107,
+      "transitions": 6205
+    },
+    "static_bayes": {
+      "next_token_nll": 3.4486190627833193,
+      "top1_accuracy": 0.15664786462530217,
+      "normalized_state_entropy": 0.936878792426827,
+      "mean_state_peak": 0.22569253839627001,
+      "transitions": 6205
+    },
+    "filter": {
+      "next_token_nll": 3.448723920185546,
+      "top1_accuracy": 0.15664786462530217,
+      "normalized_state_entropy": 0.9989725064770923,
+      "mean_state_peak": 0.13323620252886684,
+      "transitions": 6205
+    },
+    "shuffled_filter": {
+      "next_token_nll": 3.4487578915309096,
+      "top1_accuracy": 0.15664786462530217,
+      "normalized_state_entropy": 0.9990492720605476,
+      "mean_state_peak": 0.13655802618050888,
+      "transitions": 6205
+    }
+  },
+  "order_audit": {
+    "additive_reverse_js": 6.80516326853135e-18,
+    "static_bayes_reverse_js": 1.1639167978581592e-17,
+    "filter_reverse_js": 2.629807208406349e-07
+  },
+  "gates": {
+    "finite_metrics": true,
+    "normalized_within_1e_6": true,
+    "static_bayes_order_invariant": true,
+    "filter_order_sensitive": false,
+    "filter_beats_unigram_by_0_01": false,
+    "filter_beats_additive": false,
+    "filter_beats_static_bayes": false,
+    "shuffle_hurts_by_0_005": false
+  },
+  "smoke_pass": false,
+  "elapsed_seconds": 6.094969034194946
+}

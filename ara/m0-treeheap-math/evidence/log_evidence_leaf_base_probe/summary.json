@@ -1,0 +1,48 @@
+{
+  "claim": "M0-BASE-C01",
+  "seed": 13201,
+  "config": {
+    "candidates": 32,
+    "samples": 4096,
+    "steps": 1200,
+    "learning_rate": 0.25,
+    "dtype": "float64",
+    "device": "cpu"
+  },
+  "definition": {
+    "state": "center(log(p) - log(prior))",
+    "compose": "eta_left + eta_right",
+    "decode": "softmax(log(prior) + eta)",
+    "probability_compose": "normalize(p_left * p_right / prior)"
+  },
+  "metrics": {
+    "decode_max_abs_error": 2.220446049250313e-16,
+    "closure_center_sum_max_abs": 1.4432899320127035e-14,
+    "identity_max_abs_error": 0.0,
+    "inverse_max_abs_error": 0.0,
+    "associativity_max_abs_error": 3.552713678800501e-15,
+    "probability_product_max_abs_error": 5.551115123125783e-16,
+    "permutation_encode_max_abs_error": 1.7763568394002505e-15,
+    "permutation_decode_max_abs_error": 1.6653345369377348e-16,
+    "zero_probability_rejected": true,
+    "learned_initial_nll": 3.8053383862223598,
+    "learned_final_nll": 0.003281768886342418,
+    "learned_final_top1_accuracy": 1.0,
+    "learned_min_target_probability": 0.9966960822366077,
+    "learned_center_sum_max_abs": 2.6645352591003757e-15
+  },
+  "gates": {
+    "E0_finite": true,
+    "E1_decode_exact": true,
+    "E2_additive_closure": true,
+    "E3_identity": true,
+    "E4_inverse": true,
+    "E5_associativity": true,
+    "E6_probability_product": true,
+    "E7_permutation_equivariance": true,
+    "E8_zero_boundary_rejected": true,
+    "E9_leaf_table_learns_echo": true
+  },
+  "pilot_pass": true,
+  "boundary": "Synthetic induction-base evidence only; no language semantics, conditional-independence, current-embedding, recursive-FOLD, compression, or generation claim."
+}

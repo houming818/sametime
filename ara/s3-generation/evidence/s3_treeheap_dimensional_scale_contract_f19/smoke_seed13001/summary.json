@@ -1,0 +1,72 @@
+{
+  "claim": "S3-TREEHEAP-DIMENSIONAL-SCALE-CONTRACT-F19",
+  "scope": "algebra plus frozen source-count parent-read smoke",
+  "host": "io",
+  "checkpoint": "ara/s3-generation/evidence/s3_epoch_repeat_scaling_e01/formal_seed11301/treeheap-106m/checkpoint_latest.pt",
+  "checkpoint_state_sha256": "e587931ef0e475467e045aed85d4fbfd6b716610f45cdfec1e297f8023ca31c7",
+  "source_state_sha256": "5547eeced555989cacc2e663441729fbb1b971969852eae86165ff3d193d3a1e",
+  "operators": [
+    "native_l2",
+    "support_mean",
+    "reference_radius"
+  ],
+  "algebra": {
+    "formulas": {
+      "native_l2": "(left + right) / sqrt(2)",
+      "support_mean": "(m_left * left + m_right * right) / (m_left + m_right)",
+      "reference_radius": "origin + radius * (a + b) / (sqrt(2) * scale)"
+    },
+    "native_constant_gain": 1.414213562373095,
+    "mean_constant_max_error": 0.0,
+    "reference_closure_max_error": 8.881784197001252e-16,
+    "reference_coordinate_energy": 0.9999999999993041,
+    "gates": {
+      "A0_unit_contract_declared": true,
+      "A1_mean_constant_preserving": true,
+      "A2_native_not_constant_preserving": true,
+      "A3_reference_closure": true,
+      "A4_reference_coordinate_bounded": true,
+      "A5_parent_only_not_claimed_invertible": true
+    }
+  },
+  "calibration": {
+    "origin": "zero",
+    "radius_by_width": {
+      "256": 14.326354026794434,
+      "384": 0.530333936214447
+    },
+    "slot_sha256": {
+      "base": "79af491ab8538a104ad5d6cad44456eb7cfc3d224ed5ea8a48220f605bcca264",
+      "extra": "536072399f591d25f541e0569db8ec00a40841124d8df8155fca2aa84714e002"
+    },
+    "split": "F15 train cases only"
+  },
+  "case_count": 256,
+  "train_count": 192,
+  "test_count": 64,
+  "root_fold_shared_r2": {
+    "native_l2": 0.9854485299991341,
+    "support_mean": 0.9995117946921782,
+    "reference_radius": 0.9978746929189981
+  },
+  "root_fold_local_r2": {
+    "native_l2": 0.9995951299626418,
+    "support_mean": 0.9995951309256492,
+    "reference_radius": 0.9991682946437578
+  },
+  "root_fold_coordinate_rms": {
+    "native_l2": 1.2562642097473145,
+    "support_mean": 0.60514763991038,
+    "reference_radius": 0.5165523489316305
+  },
+  "gates": {
+    "O0_algebra_contract": true,
+    "O1_identical_protocol_slots": false,
+    "O2_finite": true,
+    "O3_frozen_checkpoint": true,
+    "P1_compatible_operator_improves_shared_root_r2": false,
+    "P2_shared_local_gap_reduced": true
+  },
+  "seconds": 6.822703838348389,
+  "next_boundary": "This smoke does not include target-concept or matched seq2seq training. Those stages require a separate fixed-data run after interpreting this result."
+}

@@ -2755,3 +2755,335 @@ to `1/64` and `0`, even though the input root coordinate used `31/32` leaves
 with entropy `0.93336`. Pair information is supported; old composition and
 hierarchical route repair are not. Evidence:
 `evidence/s1_root_unfold_embedding_dependency_recheck/`.
+
+### P-S1-ROOT-UNFOLD-BAYES01: Bayesian sequence-state composition
+
+**Claim:** `S1-ROOT-UNFOLD-BAYES-C01`
+
+**Design:** `root_unfold_bayesian_sequence_filter.md`
+
+Compare additive accumulation, order-invariant Bayes products, and a
+transitioned Bayesian filter on fixed real-WMT root-unfold token coordinates.
+The first registered point is a 20K-line, 64-token, 8-leaf smoke with seed
+`19601`. No scale successor is authorized until the smoke evidence is read.
+
+**Result:** io tasks `506--507` completed. Static Bayes was order invariant
+(`JS=1.16e-17`) as predicted. The transitioned filter also remained nearly
+order invariant (`JS=2.63e-7`) and its NLL `3.448724` did not beat unigram,
+additive, or static Bayes. The transition Dobrushin coefficient was only
+`0.007850`, versus `0.430068` for token route probabilities, locating the loss
+of order in the soft outer-product transition. Claim rejected for this
+estimator; no scale run.
+
+### P-S1-HPE-H01: Hierarchical Phrase Embedding
+
+**Claim:** `S1-HPE-C01`
+
+**Design:** `hierarchical_phrase_embedding_h01.md`
+
+Test shared left/right TreeHeap phrase composition under whole-sentence prefix
+pressure. A 12-root/4-modifier smoke precedes a registered 24-root/8-modifier,
+five-seed formal run. Exact root-modifier pairs are held out deterministically;
+additive, commutative Bayes, GRU, and shuffled-coordinate controls share the
+same split and optimization budget.
+
+**Pre-execution correction:** superseded without a GPU run. The intended
+mechanism is progressive BPE installation through one inherited TreeHeap, not
+a separate phrase composer after a fixed embedding.
+
+### P-S1-BPE-FALL-B01: Progressive BPE TreeHeap fall
+
+**Claim:** `S1-BPE-FALL-C01`
+
+**Design:** `progressive_bpe_treeheap_fall_b01.md`
+
+Train one shared unfold background in curriculum order: base units,
+reduplication, compounds, short phrases, and long phrases. Compare replay,
+new-stage-only, and all-at-once training while measuring old-route drift,
+child affinity, path branching, reconstruction NLL, conservation, and decoded
+examples. Smoke precedes a 24-root/8-modifier, five-seed formal run.
+
+**Result:** tasks `508--513` completed. At 632 units, five-seed mean final NLL
+was replay/new-only/all-at-once `3.139444/3.369956/3.137172`. Replay reduced
+accumulated old-route drift in `5/5` seeds; merged-to-child JS and LCP beat
+random controls in `5/5` seeds. The strict claim remains mixed because final
+leaf use was only `20/22/25/23/21` of 32, below the 75% gate in four seeds.
+Evidence: `evidence/s1_progressive_bpe_treeheap_fall_b01/`.
+
+### P-S1-NIO-BPE-FALL-B02: Full NIO progressive BPE fall
+
+**Claim:** `S1-NIO-BPE-FALL-C01`
+
+**Design:** `nio_progressive_bpe_treeheap_fall_b02.md`
+
+Transfer B01 from controlled labels to released NIO context statistics. Scan
+the non-overlapping NioText, NioClean-ZHEN, and broad NioQA releases in full,
+install atomic/repeated/short/long BPE pieces through one inherited TreeHeap,
+and compare progressive replay, new-only, and all-at-once training. A 20K-row
+per-source smoke validates the data and segmentation pipeline before the full
+15,045,122-row run.
+
+**Smoke:** io task `514` passed all mechanical gates. Test NLL replay/new-only/
+all-at-once was `4.557741/5.517087/4.609256`; all 16 leaves were used and
+replay reduced old-route drift. Parent affinity failed both JS and LCP
+controls, so this remains an open full-corpus question rather than a positive
+claim. Full execution was authorized by the registered contract.
+
+**Full result:** io task `515` scanned all 15,045,122 records twice and passed
+every mechanical gate. At 2,758 active units and 64 leaves, held-out NLL was
+replay/new-only/all-at-once `5.143084/6.232678/5.175296`; replay drift was
+`0.420100` versus new-only `1.493376`, and replay used 61/64 leaves. The
+overall claim remains mixed/unsupported because largest-leaf share was
+`10.33%` (gate `<=10%`) and child JS was worse than random
+(`0.4760/0.4087`), although child LCP beat random (`2.0306/1.4507`). Evidence:
+`evidence/s1_nio_progressive_bpe_treeheap_fall_b02/formal_full_seed19901/`.
+
+### P-S1-SELF-VIEW-A01: Self-supervised independent corpus views
+
+**Claim:** `S1-SELF-VIEW-C01`
+
+**Design:** `self_supervised_treeheap_views_a01.md`
+
+Split NIO records deterministically into A/B/C views without lexical labels.
+Compare own-view reconstruction, A-to-B/B-to-A cross prediction, and cross
+prediction plus Tree-Wasserstein stability. C remains sealed from gradients;
+the corrected implementation also prevents C from selecting optimizer rows.
+
+**Smoke result:** io task `518`, 20K records per source, seed `20001`. All 950
+selected units were active in all views and every mechanical gate passed.
+Sealed-C NLL own/cross/stable was `4.612935/4.612799/4.599779`; A-B TreeW
+cross/stable was `0.036422/0.010580`; stable unshuffled/shuffled NLL was
+`4.604628/6.187698`; all 16 leaves were used with largest share `13.79%`.
+All registered smoke gates passed. Mean route distance to sealed C did not
+improve (`0.038880` stable versus `0.035434` cross), so this supports a
+single-seed unlabeled optimization mechanism, not view-invariant semantic
+geometry. Evidence: `evidence/s1_self_supervised_treeheap_views_a01/`.
+
+### P-S1-HASH-ECHO-APP-A01: Same-language hash echo
+
+**Claim:** `S1-HASH-ECHO-APP-C01`
+
+**Design:** `same_language_hash_echo_a01.md`
+
+Freeze the supported self-supervised TreeHeap background, train a shared
+linear READ from A/B routes to token identity, and test exact same-language
+echo on sealed C routes. Compare with nearest A/B route centroids, shuffled C,
+and the information ceiling of a hard leaf ID.
+
+**Smoke result:** io task `520`, seed `20001`, 950 units. Mechanical gates
+passed, but the full claim failed. Linear READ C top-1/top-5/top-10 was
+`0.3021/0.6368/0.7747`; centroid codebook was
+`0.5905/0.8484/0.9158`; shuffled top-1 was `0.0021`; hard-leaf identity
+ceiling was `0.01684`. The full probability route carries substantial token
+identity, but one linear decoder does not invert it reliably. Evidence:
+`evidence/s1_same_language_hash_echo_a01/`.
+
+### P-S1-SEM-NEIGHBOR-A01: Unlabeled semantic-neighborhood READ
+
+**Claim:** `S1-SEM-NEIGHBOR-C01`
+
+**Design:** `semantic_neighborhood_read_a01.md`
+
+Freeze lexical supervision and exact echo. Build candidate coordinates from
+A/B only, forbid the query token itself, and evaluate retrieved alternatives
+by substitution NLL on sealed view C. Compare TreeHeap-16 with raw context,
+PCA-16, fixed random projection-16, frequency-neighbor, and global-frequency
+controls.
+
+**Smoke result:** io task `522`, seed `20001`, 20K records per source and 950
+A/B/C-active units. All mechanical gates passed. TreeHeap top-1/best-10 NLL
+was `4.715166/4.599917`, versus raw `4.559613/4.550393`, PCA-16
+`4.647513/4.571578`, random-16 `4.649524/4.568349`, frequency-neighbor
+`6.596421/4.993672`, and global-frequency `6.124697/5.286404`. TreeHeap A/B
+top-10 neighbor Jaccard was `0.728951`, hub share `0.0042`, and unique share
+`0.6895`. Functional neighborhoods are measurable, but the TreeHeap-specific
+claim is unsupported because TreeHeap lost to random-16 and exceeded the raw
+context allowance. Evidence: `evidence/s1_semantic_neighborhood_read_a01/`.
+
+### P-S1-SEM-NEIGHBOR-SCALE-A02: Semantic-neighborhood data scale
+
+**Design:** `semantic_neighborhood_scale_a02.md`
+
+Hold the 16-leaf model, target budget, optimization budget, seed, A/B/C split,
+and sealed-C evaluation fixed while increasing each NIO source from 20K to
+100K and 500K records.
+
+**Result:** io tasks `523--524` completed. TreeHeap-minus-random top-1 NLL
+narrowed `+0.065642 -> +0.059217 -> +0.052193`, and A/B top-10 neighbor
+Jaccard improved `0.728951 -> 0.829706 -> 0.854533`. TreeHeap-minus-raw did
+not close: `+0.155553 -> +0.168199 -> +0.160817`; TreeHeap top-1 NLL was
+`4.715166/4.703524/4.711487`. More data stabilizes the route but is not a
+sufficient repair for its compressed prediction quality. Target identity was
+not strictly frozen because the fixed selection rule yielded 950/935/945
+parent-closed units; this is a scale trend, not a per-token paired estimate.
+Evidence: `evidence/s1_semantic_neighborhood_scale_a02/`.
+
+### P-S1-SEM-CONTEXT-RANK-A03: Context-field rank audit
+
+**Design:** `semantic_context_rank_a03.md`
+
+Before another capacity training sweep, reconstruct the fixed 500K A/B/C
+context field and calculate the exact linear spectra of probability and
+square-root probability coordinates. No TreeHeap parameters are trained.
+
+**Result:** io task `526`, 945 fixed active units. Numerical affine rank was
+`944` in both spaces. Probability/sqrt effective rank was `73.622/25.840`.
+Moving from 15 to 16 dimensions increased explained energy only
+`0.792/0.340` percentage points. At 16/32/64/128/256 dimensions, probability
+explained energy was `55.42/64.68/74.92/86.53/96.23%`; square-root explained
+energy was `75.31/79.46/84.44/90.00/95.68%`. A/B principal directions
+reproduced sealed-C curves closely. Removing normalization alone is not a
+sufficient capacity repair; 32/64/128 are distinct theoretically justified
+operating points. Evidence: `evidence/s1_semantic_context_rank_a03/`.
+# P-S1-RECURSIVE-NONLINEAR-READ-A04
+
+Compare a linear 16-coordinate READ, a parameter-matched flat MLP and an
+ordered recursive sum/difference/product READ on the same frozen TreeHeap
+route. Decoder fitting uses A/B only and excludes a deterministic 20% of token
+rows; sealed C and unseen rows are evaluation-only. See
+`recursive_nonlinear_read_a04.md`. Task `528` completed operationally; both
+claim gates were unsupported because nonlinear gains remained on training rows
+and reversed on unseen-token C evaluation.
+
+## P-S1-RECURSIVE-NONLINEAR-READ-A04-R1
+
+Material-audited 500K/source successor with saved context matrices, background
+checkpoint/reload, frozen-route receipt, common step-0 output, matched arm
+parameter counts, fixed learning curves, recursive ablations and reload audit.
+Task `530` completed all mechanical gates. Nonlinear and recursive final
+unseen-C claims were unsupported; product and route-order ablations confirmed
+that the recursive computation was active but specialized to training rows.
+See `recursive_nonlinear_read_a04_r1.md`.
+## P-S1-RESOLUTION-CAPACITY-A05 (completed)
+
+Run the locked 945-token, 500K-per-source pipeline at `16/32/64/128` leaves.
+Each background receives 240 updates and each frozen direct READ receives
+1,000 updates; quality cannot stop an arm. Record stored bytes, affine and
+effective rank, deterministic reconstruction of every internal level from
+leaves, fixed-step train A/B and sealed unseen-C curves, conservation,
+checkpoint reload and frozen-background hashes. This distinguishes actual
+state capacity from merely materializing redundant recursive computations.
+Design: `treeheap_resolution_capacity_a05.md`; script:
+`../src/s1_treeheap_resolution_capacity_a05.py`. Task `534` completed all
+mechanical gates. Final unseen-C NLL decreased
+`4.872615 -> 4.868270 -> 4.838967 -> 4.832660`; exact route ranks increased
+`15 -> 31 -> 63 -> 127`, while deterministic level reconstruction stayed
+below `2.4e-7`. Both resolution claims and the level-redundancy audit passed.
+Evidence: `../evidence/s1_treeheap_resolution_capacity_a05/formal_500k_seed20001/`.
+
+## P-S1-EMBED-ENCDEC-CONTRACT-A06 (architecture boundary)
+
+Record token installation, ordered sequence encoding, and task decoding as
+three separate jobs with separate parameters and losses. Rename the historical
+TreeHeap `decoder_logits` by role as the background reconstruction head. A05
+is evidence about installer-coordinate capacity only. The next experimental
+gate must compare frozen TreeHeap-installed coordinates against matched random
+and conventional learned embeddings under one fixed sequence encoder/decoder;
+it is not yet preregistered for execution. Design:
+`embedding_encoder_decoder_contract_a06.md`.
+
+## P-S1-SPECTRAL-CONTEXT-EMBED-A07 (completed)
+
+Build a normalized graph from the locked A05 A/B token-context field and use
+low-frequency graph Fourier coefficients as deterministic token embeddings.
+At dimensions `16/32/64`, compare fixed-budget direct READ against PCA and
+seeded random orthonormal projections using the same split, standardization,
+step-0 marginal and sealed-C evaluation. Token-ID FFT is explicitly excluded.
+Design: `spectral_context_embedding_a07.md`; script:
+`../src/s1_spectral_context_embedding_a07.py`. Tasks `535--536` completed.
+GFT-low strongly beat random projection at every dimension, but failed the PCA
+gate at the fixed final step. Evidence:
+`../evidence/s1_spectral_context_embedding_a07/formal_d16_32_64_seed20001/`.
+
+## P-S1-FREQUENCY-SEEDED-FALL-A08 (completed exploratory sweep)
+
+Test an online embedding field in which tokens are installed by descending
+frequency, high-frequency context counts seed root history, later tokens choose
+children from posterior similarity to existing node distributions, and only
+reached sufficient statistics are updated. First compare descending, fixed
+random and ascending insertion on a known Zipf-mixture toy; then lock numeric
+gates and test A-build/B-stability/C-sealed evaluation on the 945-token corpus.
+Design: `frequency_seeded_falling_embedding_a08.md`.
+
+Io tasks `537--539` completed. The 500K/source night build ran 60 arms over
+945 active tokens in `2018.35` seconds with finite outputs throughout.
+Descending-frequency order reduced early-seed route drift in every one of 12
+matched leaves/candidate comparisons, but its mean paired sealed-C NLL was
+`+0.2346` worse than random and its mean utilization was `0.0564` lower. Best
+single-arm NLL was `5.042139` for `l16_hard-u8_random_s21001`. Result:
+frequency-first is a useful stability control, but is not supported as the
+default predictive installer. This was a surface scan, not a confirmatory
+winner selection; selected successors require a fresh sealed split. Evidence:
+`../evidence/s1_frequency_seeded_falling_embedding_a08/`.
+
+## P-S1-DEPTH-SCHEDULED-FALL-A09 (designed)
+
+Hold hard reached-node updates fixed while making JS temperature and capacity
+pressure continuous functions of TreeHeap depth. Compare uniform, two
+coarse-spread/fine-specialize schedules and a reversed-depth negative control.
+Measure sealed-C NLL, route stability, utilization and per-depth mass
+imbalance. The immediate question is whether A08's history stability can be
+retained without allowing high-frequency seeds to freeze a poor topology.
+Design: `depth_scheduled_falling_embedding_a09.md`.
+
+Tasks `540--541` completed. The 500K/source formal surface ran 48 finite arms.
+The reversed-depth control replicated as the best aggregate installer:
+NLL/utilization `5.161707/0.746094` versus uniform
+`5.266609/0.609375`, at the cost of seed drift `0.065390` versus `0.035811`.
+The best individual arm was `l32_reverse-c16f2_random_s21003`, NLL
+`4.992763`. At 64 leaves under descending order, utilization still fell to
+`0.328125`; deeper balance pressure cannot populate a subtree lost at a coarse
+split. This is embedding-installer evidence only, not FOLD/READ evidence.
+Evidence: `../evidence/s1_depth_scheduled_falling_embedding_a09/`.
+
+## P-S1-DEPTH-FEATURE-AUDIT-A10 (completed)
+
+Reconstruct the selected A09 arm
+`l32_reverse-c16f2_random_s21003` under the frozen data, order and seed
+contract. Export each internal node's child masses, prototype JS, signed
+context differences, log-odds dimensions, representative tokens and hashes.
+Tasks `542--543` passed the smoke and exactly reproduced the formal A09
+metrics. The tree has numerical discriminants, but its strongest hierarchy is
+currently language/script and surface-form driven rather than demonstrated
+semantic taxonomy. Evidence:
+`../evidence/s1_depth_feature_audit_a10/formal_500k_best_arm/`; design and
+interpretation: `depth_feature_audit_a10.md`.
+## P-S1-TRAINABLE-ROUTER-A17: Trainable-router usability gate
+
+Start from the sealed A14 1M/D5 probability-residual checkpoint, replace hard
+routing during optimization with a differentiable soft binary router, and run
+a fixed 200-step budget. Freeze the final step, export an ordinary TreeHeap
+checkpoint, and compare it with its exact A14 initializer under the zero-train
+A16 Bayesian READ. Acceptance is a preregistered usability gate: finite and
+nonzero gradients, changed but noncollapsed hard routes, exact reload, causal
+path information, and no material regression from the original D5 leaf. This
+does not search for or claim an optimal F. Design:
+`trainable_router_usability_gate_a17.md`.
+
+Tasks `606--607` recorded one export-interface failure and its exact-contract
+repair. Mechanical trainability passed, but the A16 handoff gate failed: D5
+NLL/top-1 changed from `4.711246/0.1464` to `4.781607/0.1289`. Direct
+probability reconstruction is therefore not accepted as the router's
+application training objective. The next registered bridge must send READ loss
+through the differentiable field into the router.
+## P-S1-READ-COUPLED-ROUTER-A18: Serial READ-gradient gate
+
+Following A17's surrogate-objective failure, backpropagate Bayesian masked-token
+READ NLL through the soft probability field into the TreeHeap router. Use a
+fixed 200-step budget and an untouched 10,000-example WMT gate region. Compare
+the final hard checkpoint with the exact A14 initializer under A16. This is the
+first router/READ serial-gradient gate and contains no trainable Decoder or
+extremum search. Design: `read_coupled_router_gate_a18.md`.
+
+Task `608` passed every mechanical subgate and reduced training-region READ NLL
+by `0.233944`, but failed unseen hard handoff: D5 NLL/top-1 regressed from
+`4.775107/0.1398` to `4.899335/0.1213`. No further optimizer or Decoder work is
+authorized until a no-training soft/hard audit distinguishes generalization
+failure from discretization failure.
+
+Task `609` completed that no-training audit. A18 soft unseen NLL was `4.758578`
+versus A14 soft `4.955857` and A14 hard `4.775107`, while hardening the A18
+router worsened it to `4.899335`. The serial READ gradient generalizes in the
+continuous field; abrupt single-path thresholding is the localized failure.
+The next stage is a soft-router usability gate, with hard/sparse routing moved
+to a later optimization contract.

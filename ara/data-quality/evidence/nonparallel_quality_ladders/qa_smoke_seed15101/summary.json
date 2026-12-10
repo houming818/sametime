@@ -1,0 +1,56 @@
+{
+  "claim": "NIO-QA-CLEAN-C01",
+  "family": "qa",
+  "status": "scorer_smoke",
+  "rows": 2000,
+  "rows_scanned": 99999,
+  "source_counts": {
+    "baike2018qa": 33333,
+    "belle_zh": 33333,
+    "webtext2019zh": 33333
+  },
+  "sample_sha256": "21c46530967c23ff34e0b9dc887a829d633fd5aadf608c4d9259faa88921165d",
+  "seed": 15101,
+  "model": "/home/nio/models/bge-reranker-v2-m3",
+  "observed_quantiles": {
+    "0": 1.6061610949691385e-05,
+    "0.01": 0.00019871552649419755,
+    "0.05": 0.0060975621454417706,
+    "0.1": 0.03803509101271629,
+    "0.25": 0.371934711933136,
+    "0.5": 0.9265698790550232,
+    "0.75": 0.991186797618866,
+    "0.9": 0.9983515739440918,
+    "0.95": 0.9994450211524963,
+    "0.99": 0.9998717308044434,
+    "1": 0.9999794960021973
+  },
+  "shuffle_quantiles": {
+    "0": 1.593661909282673e-05,
+    "0.01": 1.6061610949691385e-05,
+    "0.05": 1.6187581422855146e-05,
+    "0.1": 1.6442494597868063e-05,
+    "0.25": 2.265035072923638e-05,
+    "0.5": 0.00013658353418577462,
+    "0.75": 0.002123966347426176,
+    "0.9": 0.035611413419246674,
+    "0.95": 0.3015677034854889,
+    "0.99": 0.9607312679290771,
+    "1": 0.998848557472229
+  },
+  "shuffle_auc": 0.95633925,
+  "flags": {
+    "mojibake": 0,
+    "low_cjk_ratio": 18,
+    "too_short": 62,
+    "url_or_contact": 10,
+    "extreme_repetition": 7
+  },
+  "gates": {
+    "P0_complete_finite": true,
+    "P1_auc": true,
+    "P2_median_separation": true
+  },
+  "seconds": 17.200774669647217,
+  "warning": "Relation-score smoke only. It does not establish factual correctness or a filtering threshold."
+}

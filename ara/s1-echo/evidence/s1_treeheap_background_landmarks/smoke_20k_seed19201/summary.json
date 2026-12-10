@@ -1,0 +1,183 @@
+{
+  "claim": "S1-TH-BACKGROUND-C01",
+  "experiment": "P-S1-TH-BACKGROUND01",
+  "config": {
+    "data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "simlex": "ara/s1-echo/data/simlex999/SimLex-999.txt",
+    "max_scan_lines": 20000,
+    "target_vocab": 1024,
+    "context_vocab": 512,
+    "window": 4,
+    "max_sentence_tokens": 96,
+    "test_mod": 10,
+    "depth": 6,
+    "bootstrap_seeds": 2,
+    "seed_start": 19201,
+    "temperatures": [
+      2.0,
+      1.0,
+      0.5,
+      0.25,
+      0.125
+    ],
+    "em_steps": 4,
+    "power_steps": 3,
+    "alpha": 0.05,
+    "sgns_dim": 32,
+    "sgns_steps": 100,
+    "sgns_batch": 512,
+    "sgns_negatives": 8,
+    "sgns_lr": 0.02,
+    "device": "cuda"
+  },
+  "corpus": {
+    "valid_lines": 20000,
+    "token_total": 431185,
+    "scan_sha256": "7955a79c3add45d58f4881b9cc4bb66ca9cb0c66e818ab5e4d94625b193f0822",
+    "spm_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "simlex_sha256": "ca00ff8515a36cde32d13c2b83def23f5a167b67db93ebfcfb7dae039ba22c0b",
+    "count_stats": {
+      "train_lines": 18000,
+      "test_lines": 2000,
+      "train_pairs": 949006,
+      "test_pairs": 107524
+    }
+  },
+  "builds": [
+    {
+      "seed": 19201,
+      "tree_nll": 4.98136568069458,
+      "random_nll": 5.112694263458252,
+      "global_nll": 5.17661190032959,
+      "utilization": 1.0,
+      "occupancy_entropy": 1.0,
+      "random_utilization": 1.0,
+      "random_occupancy_entropy": 0.9935289439209722,
+      "max_conservation": 5.960464477539063e-08
+    },
+    {
+      "seed": 19202,
+      "tree_nll": 4.979344844818115,
+      "random_nll": 5.105752468109131,
+      "global_nll": 5.176638603210449,
+      "utilization": 1.0,
+      "occupancy_entropy": 1.0,
+      "random_utilization": 1.0,
+      "random_occupancy_entropy": 0.9940829460227923,
+      "max_conservation": 4.470348358154297e-08
+    }
+  ],
+  "nll": {
+    "tree": {
+      "mean": 4.980355262756348,
+      "std": 0.0010104179382324219,
+      "min": 4.979344844818115,
+      "max": 4.98136568069458,
+      "n": 2
+    },
+    "random": {
+      "mean": 5.109223365783691,
+      "std": 0.003470897674560547,
+      "min": 5.105752468109131,
+      "max": 5.112694263458252,
+      "n": 2
+    },
+    "global": {
+      "mean": 5.1766252517700195,
+      "std": 1.33514404296875e-05,
+      "min": 5.17661190032959,
+      "max": 5.176638603210449,
+      "n": 2
+    }
+  },
+  "stability": {
+    "tree": 0.14407352344911475,
+    "random": 0.017534811758638472
+  },
+  "simlex": {
+    "pairs": 25,
+    "rho": {
+      "tree": -0.1681092548889134,
+      "random": 0.10274417105818504,
+      "hellinger": -0.03808424767506276,
+      "sgns": -0.18734372341167235,
+      "frequency": 0.07039815479329782
+    },
+    "by_pos": {
+      "N": {
+        "pairs": 11,
+        "rho": {
+          "tree": -0.10933969141876924,
+          "random": 0.3775643656464899,
+          "hellinger": 0.050114025233602574,
+          "sgns": -0.3553539971110001,
+          "frequency": 0.08200476856407694
+        }
+      },
+      "V": {
+        "pairs": 12,
+        "rho": {
+          "tree": -0.36363636363636365,
+          "random": -0.01472540071236609,
+          "hellinger": 0.27972027972027974,
+          "sgns": 0.07692307692307693,
+          "frequency": -0.26573426573426573
+        }
+      },
+      "A": {
+        "pairs": 2,
+        "rho": {
+          "tree": 1.0,
+          "random": 0.0,
+          "hellinger": -1.0,
+          "sgns": 1.0,
+          "frequency": 1.0
+        }
+      }
+    }
+  },
+  "sgns": {
+    "trace": [
+      {
+        "step": 1,
+        "loss": 1.3863445520401
+      },
+      {
+        "step": 100,
+        "loss": 1.3025234937667847
+      }
+    ]
+  },
+  "sgns_retention": NaN,
+  "utilization": {
+    "mean": 1.0,
+    "std": 0.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 2
+  },
+  "occupancy_entropy": {
+    "mean": 1.0,
+    "std": 0.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 2
+  },
+  "max_conservation": 5.960464477539063e-08,
+  "gates": {
+    "simlex_covered_pairs_ge_300": false,
+    "tree_simlex_rho_ge_0_12": false,
+    "tree_minus_random_rho_ge_0_05": false,
+    "tree_minus_frequency_rho_ge_0_03": false,
+    "tree_sgns_retention_ge_0_35": false,
+    "tree_nll_better_than_global": true,
+    "tree_nll_better_than_random": true,
+    "tree_stability_better_than_random": true,
+    "mean_utilization_ge_0_75": true,
+    "mean_occupancy_entropy_ge_0_75": true,
+    "conservation_le_1e_5": true
+  },
+  "background_level": "BG1",
+  "elapsed_seconds": 10.383695363998413
+}

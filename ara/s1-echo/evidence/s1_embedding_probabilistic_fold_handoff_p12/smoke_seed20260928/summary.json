@@ -1,0 +1,866 @@
+{
+  "claim": "S1-EMBEDDING-PROBABILISTIC-FOLD-HANDOFF-P12-C01",
+  "status": "not_supported",
+  "boundary": "Frozen corpus-context embedding to probabilistic trigram FOLD smoke; no translation or free generation.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_embedding_probabilistic_fold_handoff_p12/smoke_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "start_line": 450000,
+    "split_shift": 11,
+    "split_mod": 20,
+    "train_records": 1200,
+    "dev_records": 160,
+    "test_records": 160,
+    "max_chars": 1000,
+    "vocab_size": 256,
+    "context_budget": 96,
+    "context_window": 3,
+    "max_train_events": 80000,
+    "max_dev_events": 20000,
+    "max_test_events": 20000,
+    "leaves": 16,
+    "seed_tokens": 32,
+    "split_iters": 4,
+    "channel_alpha": 0.0001,
+    "profile_alpha": 0.1,
+    "beta": 8.0,
+    "emission_alpha": 0.1,
+    "steps": 300,
+    "train_batch_size": 512,
+    "batch_size": 2048,
+    "eval_every": 50,
+    "lr": 0.003,
+    "weight_decay": 1e-05,
+    "clip_grad": 1.0,
+    "seed": 20260928,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 1200,
+        "first_source_line": 450000,
+        "last_source_line": 451333,
+        "source_line_sha256": "e5038a71ef223a81351fc347f660c566ed88916bda85ab23022be8490dffba7d",
+        "tokens": 485804
+      },
+      "dev": {
+        "documents": 160,
+        "first_source_line": 450010,
+        "last_source_line": 453190,
+        "source_line_sha256": "cb556d46e9a0b01c2accd564b739d893509927cbc9c96da37278aa484c461f1b",
+        "tokens": 66662
+      },
+      "test": {
+        "documents": 160,
+        "first_source_line": 450009,
+        "last_source_line": 453189,
+        "source_line_sha256": "cbcc26a872d79ded3327b91df18c49d5fe41194d3ae62ead8949c3912b57f109",
+        "tokens": 62405
+      }
+    },
+    "vocabulary_size": 256,
+    "context_size": 96,
+    "train_events": 36421,
+    "dev_events": 4617,
+    "test_events": 4297,
+    "dev_unseen_exact": 2317,
+    "test_unseen_exact": 2240,
+    "embedding_leaf_utilization": 0.4375,
+    "tree_root_mass": 256.0
+  },
+  "arms": {
+    "context_embedding": {
+      "name": "context_embedding",
+      "finite": true,
+      "trainable_parameters": 8192,
+      "best_step": 300,
+      "initial_dev_unseen_nll": 5.44490385055542,
+      "best_dev_unseen_nll": 5.260324001312256,
+      "trace": [
+        {
+          "step": 0,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 5.030972003936768,
+              "ppl": 153.08173645434667,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.44490385055542,
+              "ppl": 231.5750128328051,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.613980293273926,
+              "ppl": 100.88490305029647,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 1.0,
+              "mean_coordinate_std": 1.7093530004785862e-06,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 50,
+          "train_nll": 5.017772674560547,
+          "gradient_norm": 0.0219730231910944,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.975987434387207,
+              "ppl": 144.89182570585496,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.384737968444824,
+              "ppl": 218.05295986481522,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.564216136932373,
+              "ppl": 95.9873236016019,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9977615475654602,
+              "mean_coordinate_std": 0.0007890063570812345,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 100,
+          "train_nll": 4.949572563171387,
+          "gradient_norm": 0.01764747127890587,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.935323238372803,
+              "ppl": 139.11810357454672,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.339735507965088,
+              "ppl": 208.4575676307653,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.527921676635742,
+              "ppl": 92.56597899063036,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9912599921226501,
+              "mean_coordinate_std": 0.0016169340815395117,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 150,
+          "train_nll": 4.915557384490967,
+          "gradient_norm": 0.016813090071082115,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.9078593254089355,
+              "ppl": 135.34936512182543,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.309642314910889,
+              "ppl": 202.27786367133646,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.503106117248535,
+              "ppl": 90.29716975570592,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9810500144958496,
+              "mean_coordinate_std": 0.002460442716255784,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 200,
+          "train_nll": 4.910663604736328,
+          "gradient_norm": 0.016518542543053627,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.887969970703125,
+              "ppl": 132.68394816765036,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.287423610687256,
+              "ppl": 197.8330732431373,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.485564708709717,
+              "ppl": 88.72704160145693,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9669306874275208,
+              "mean_coordinate_std": 0.0034319099504500628,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 250,
+          "train_nll": 4.829183578491211,
+          "gradient_norm": 0.013748065568506718,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.873955726623535,
+              "ppl": 130.8374517788713,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.271859645843506,
+              "ppl": 194.77784366302606,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.473111152648926,
+              "ppl": 87.62892632711518,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9530602693557739,
+              "mean_coordinate_std": 0.004505561664700508,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 300,
+          "train_nll": 4.910406112670898,
+          "gradient_norm": 0.016338448971509933,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.863866329193115,
+              "ppl": 129.52401774988485,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.260324001312256,
+              "ppl": 192.5438656571525,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.4644775390625,
+              "ppl": 86.87562855832299,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9374940991401672,
+              "mean_coordinate_std": 0.005508005153387785,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        }
+      ],
+      "test": {
+        "overall": {
+          "events": 4297,
+          "nll": 4.887111663818359,
+          "ppl": 132.57011348097626,
+          "top1": 0.08703746800093089
+        },
+        "unseen_exact": {
+          "events": 2240,
+          "nll": 5.213651180267334,
+          "ppl": 183.763789516935,
+          "top1": 0.04642857142857143
+        },
+        "seen_exact": {
+          "events": 2057,
+          "nll": 4.531521320343018,
+          "ppl": 92.89978396345877,
+          "top1": 0.13125911521633446
+        },
+        "parent": {
+          "mean_normalized_entropy": 0.9386864900588989,
+          "mean_coordinate_std": 0.0057725487276911736,
+          "normalization_max_abs": 2.384185791015625e-07
+        }
+      }
+    },
+    "permuted_embedding": {
+      "name": "permuted_embedding",
+      "finite": true,
+      "trainable_parameters": 8192,
+      "best_step": 300,
+      "initial_dev_unseen_nll": 5.451138019561768,
+      "best_dev_unseen_nll": 5.266589164733887,
+      "trace": [
+        {
+          "step": 0,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 5.031011581420898,
+              "ppl": 153.08779516423536,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.451138019561768,
+              "ppl": 233.0232000320316,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.6077799797058105,
+              "ppl": 100.26132021938386,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 1.0,
+              "mean_coordinate_std": 1.8215156387668685e-06,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 50,
+          "train_nll": 5.011214256286621,
+          "gradient_norm": 0.02409607544541359,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.97498893737793,
+              "ppl": 144.74722385549046,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.388309478759766,
+              "ppl": 218.8331306248334,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.558613300323486,
+              "ppl": 95.451026107498,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9965882897377014,
+              "mean_coordinate_std": 2.3758975657983683e-05,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 100,
+          "train_nll": 4.944432258605957,
+          "gradient_norm": 0.018204813823103905,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.935091495513916,
+              "ppl": 139.08586768286457,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.342265605926514,
+              "ppl": 208.9856534704177,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.52490758895874,
+              "ppl": 92.28739706013026,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9879160523414612,
+              "mean_coordinate_std": 7.087989069987088e-05,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 150,
+          "train_nll": 4.914100646972656,
+          "gradient_norm": 0.01711053028702736,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.909573078155518,
+              "ppl": 135.58151933869576,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.312310218811035,
+              "ppl": 202.81824209106387,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.50385856628418,
+              "ppl": 90.36513934262818,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9770215153694153,
+              "mean_coordinate_std": 0.00011989440827164799,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 200,
+          "train_nll": 4.91461181640625,
+          "gradient_norm": 0.016381675377488136,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.892366886138916,
+              "ppl": 133.26863272974978,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.290952205657959,
+              "ppl": 198.53237908837912,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.490835666656494,
+              "ppl": 89.19595282650806,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9646095037460327,
+              "mean_coordinate_std": 0.00020446357666514814,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 250,
+          "train_nll": 4.834303379058838,
+          "gradient_norm": 0.013261436484754086,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.8811845779418945,
+              "ppl": 131.78668305693645,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.276854515075684,
+              "ppl": 195.75316730070767,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.482590675354004,
+              "ppl": 88.46355642124557,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9548707604408264,
+              "mean_coordinate_std": 0.00033146614441648126,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        },
+        {
+          "step": 300,
+          "train_nll": 4.919511795043945,
+          "gradient_norm": 0.015492534264922142,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.873710632324219,
+              "ppl": 130.80538819476456,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.266589164733887,
+              "ppl": 193.7539712376565,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.477928638458252,
+              "ppl": 88.05209592453213,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9446402788162231,
+              "mean_coordinate_std": 0.0005326750106178224,
+              "normalization_max_abs": 2.384185791015625e-07
+            }
+          }
+        }
+      ],
+      "test": {
+        "overall": {
+          "events": 4297,
+          "nll": 4.895876884460449,
+          "ppl": 133.7372273089437,
+          "top1": 0.08703746800093089
+        },
+        "unseen_exact": {
+          "events": 2240,
+          "nll": 5.219311714172363,
+          "ppl": 184.80694028781156,
+          "top1": 0.04642857142857143
+        },
+        "seen_exact": {
+          "events": 2057,
+          "nll": 4.543668270111084,
+          "ppl": 94.0351144140567,
+          "top1": 0.13125911521633446
+        },
+        "parent": {
+          "mean_normalized_entropy": 0.9446666240692139,
+          "mean_coordinate_std": 0.0005484502180479467,
+          "normalization_max_abs": 2.384185791015625e-07
+        }
+      }
+    },
+    "uniform_embedding": {
+      "name": "uniform_embedding",
+      "finite": true,
+      "trainable_parameters": 8192,
+      "best_step": 300,
+      "initial_dev_unseen_nll": 5.4326066970825195,
+      "best_dev_unseen_nll": 5.2635111808776855,
+      "trace": [
+        {
+          "step": 0,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 5.012981414794922,
+              "ppl": 150.35233124900708,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.4326066970825195,
+              "ppl": 228.74473719256696,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.590254783630371,
+              "ppl": 98.51952812757395,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 1.0,
+              "mean_coordinate_std": 1.2523565517952306e-09,
+              "normalization_max_abs": 1.1920928955078125e-07
+            }
+          }
+        },
+        {
+          "step": 50,
+          "train_nll": 5.0083136558532715,
+          "gradient_norm": 0.022267848253250122,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.965739727020264,
+              "ppl": 143.41459869882306,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.378655910491943,
+              "ppl": 216.73077400741764,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.549771785736084,
+              "ppl": 94.61081431364116,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 1.0,
+              "mean_coordinate_std": 6.630123117190578e-10,
+              "normalization_max_abs": 0.0
+            }
+          }
+        },
+        {
+          "step": 100,
+          "train_nll": 4.941834926605225,
+          "gradient_norm": 0.016656696796417236,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.931338787078857,
+              "ppl": 138.56489711073831,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.338294506072998,
+              "ppl": 208.15739620712546,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.521376132965088,
+              "ppl": 91.96206296826632,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9999998807907104,
+              "mean_coordinate_std": 1.0313525589111805e-09,
+              "normalization_max_abs": 0.0
+            }
+          }
+        },
+        {
+          "step": 150,
+          "train_nll": 4.91472053527832,
+          "gradient_norm": 0.015468732453882694,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.908936977386475,
+              "ppl": 135.49530325394238,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.311618328094482,
+              "ppl": 202.67796256685992,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.503279685974121,
+              "ppl": 90.31284388061403,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9992673397064209,
+              "mean_coordinate_std": 8.840164711365617e-10,
+              "normalization_max_abs": 0.0
+            }
+          }
+        },
+        {
+          "step": 200,
+          "train_nll": 4.914884567260742,
+          "gradient_norm": 0.015279214829206467,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.892880439758301,
+              "ppl": 133.3370908954034,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.291425704956055,
+              "ppl": 198.62640628967688,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.491390228271484,
+              "ppl": 89.24543119629242,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9792662858963013,
+              "mean_coordinate_std": 8.103483994936767e-10,
+              "normalization_max_abs": 5.960464477539063e-08
+            }
+          }
+        },
+        {
+          "step": 250,
+          "train_nll": 4.834127426147461,
+          "gradient_norm": 0.013235606253147125,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.880609512329102,
+              "ppl": 131.71091885406818,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.2757344245910645,
+              "ppl": 195.5340287910708,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.4825639724731445,
+              "ppl": 88.46119422097698,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.9299420714378357,
+              "mean_coordinate_std": 5.156762794555902e-10,
+              "normalization_max_abs": 0.0
+            }
+          }
+        },
+        {
+          "step": 300,
+          "train_nll": 4.916841506958008,
+          "gradient_norm": 0.016357634216547012,
+          "dev": {
+            "overall": {
+              "events": 4617,
+              "nll": 4.871997833251953,
+              "ppl": 130.58153660833776,
+              "top1": 0.09053497942386832
+            },
+            "unseen_exact": {
+              "events": 2317,
+              "nll": 5.2635111808776855,
+              "ppl": 193.15851651223875,
+              "top1": 0.044454035390591284
+            },
+            "seen_exact": {
+              "events": 2300,
+              "nll": 4.477590084075928,
+              "ppl": 88.02229054723928,
+              "top1": 0.13695652173913042
+            },
+            "parent": {
+              "mean_normalized_entropy": 0.876701295375824,
+              "mean_coordinate_std": 6.630123672302091e-10,
+              "normalization_max_abs": 5.960464477539063e-08
+            }
+          }
+        }
+      ],
+      "test": {
+        "overall": {
+          "events": 4297,
+          "nll": 4.894323348999023,
+          "ppl": 133.52962308582167,
+          "top1": 0.08703746800093089
+        },
+        "unseen_exact": {
+          "events": 2240,
+          "nll": 5.216651916503906,
+          "ppl": 184.31604435025898,
+          "top1": 0.04642857142857143
+        },
+        "seen_exact": {
+          "events": 2057,
+          "nll": 4.543318748474121,
+          "ppl": 94.00225285018304,
+          "top1": 0.13125911521633446
+        },
+        "parent": {
+          "mean_normalized_entropy": 0.8767012357711792,
+          "mean_coordinate_std": 0.0,
+          "normalization_max_abs": 5.960464477539063e-08
+        }
+      }
+    }
+  },
+  "controls": {
+    "shuffled_first": {
+      "overall": {
+        "events": 4297,
+        "nll": 4.889799118041992,
+        "ppl": 132.9268687593987,
+        "top1": 0.08703746800093089
+      },
+      "unseen_exact": {
+        "events": 2240,
+        "nll": 5.215641498565674,
+        "ppl": 184.12990216927955,
+        "top1": 0.04642857142857143
+      },
+      "seen_exact": {
+        "events": 2057,
+        "nll": 4.534968852996826,
+        "ppl": 93.22061171651606,
+        "top1": 0.13125911521633446
+      },
+      "parent": {
+        "mean_normalized_entropy": 0.9387584924697876,
+        "mean_coordinate_std": 0.004712128546088934,
+        "normalization_max_abs": 2.384185791015625e-07
+      }
+    },
+    "uniform_parent": {
+      "overall": {
+        "events": 4297,
+        "nll": 4.903123378753662,
+        "ppl": 134.70987324376716,
+        "top1": 0.08703746800093089
+      },
+      "unseen_exact": {
+        "events": 2240,
+        "nll": 5.217581748962402,
+        "ppl": 184.48750709437618,
+        "top1": 0.04642857142857143
+      },
+      "seen_exact": {
+        "events": 2057,
+        "nll": 4.560688495635986,
+        "ppl": 95.64931129854055,
+        "top1": 0.13125911521633446
+      },
+      "parent": {
+        "mean_normalized_entropy": 1.0,
+        "mean_coordinate_std": 0.0,
+        "normalization_max_abs": 0.0
+      }
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_trains_after_step0_gain_ge_0_01": true,
+    "P2_beats_permuted_ge_0_005": true,
+    "P3_shuffle_damage_ge_0_005": false,
+    "P4_uniform_parent_damage_ge_0_005": false,
+    "P5_parent_variation_ge_1e_4": true
+  },
+  "elapsed_seconds": 17.002891540527344
+}

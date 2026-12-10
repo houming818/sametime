@@ -1,0 +1,3058 @@
+{
+  "claim": "S1-BPE-FALL-C01",
+  "experiment": "P-S1-BPE-FALL-B01",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_progressive_bpe_treeheap_fall_b01/smoke_r8_m4_l8_seed19801",
+    "roots": 8,
+    "modifiers": 4,
+    "leaves": 8,
+    "steps": 40,
+    "learning_rate": 0.02,
+    "balance_weight": 0.1,
+    "temperature": 0.7,
+    "seed": 19801,
+    "device": "cuda"
+  },
+  "data": {
+    "units": 132,
+    "contexts": 38,
+    "stage_counts": {
+      "base": 28,
+      "repeat": 8,
+      "compound": 32,
+      "short": 32,
+      "long": 32
+    }
+  },
+  "arms": {
+    "progressive_replay": {
+      "stages": [
+        {
+          "stage": "base",
+          "trained_units": 28,
+          "before": {
+            "unit_count": 28,
+            "context_nll": 3.6375865936279297,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 5,
+            "leaf_utilization": 0.625,
+            "occupancy_min": 0,
+            "occupancy_max": 20,
+            "occupancy_entropy": 0.4352111518383026,
+            "merged_child_js": null,
+            "merged_random_js": null,
+            "merged_child_lcp": null,
+            "merged_random_lcp": null,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "可食用",
+                    0.02631578966975212
+                  ],
+                  [
+                    "可冲泡",
+                    0.02631578966975212
+                  ],
+                  [
+                    "可饮用",
+                    0.02631578966975212
+                  ],
+                  [
+                    "有嚼劲",
+                    0.02631578966975212
+                  ],
+                  [
+                    "含酒精",
+                    0.02631578966975212
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "可食用",
+                    0.02631579153239727
+                  ],
+                  [
+                    "可冲泡",
+                    0.02631579153239727
+                  ],
+                  [
+                    "可饮用",
+                    0.02631579153239727
+                  ],
+                  [
+                    "有嚼劲",
+                    0.02631579153239727
+                  ],
+                  [
+                    "含酒精",
+                    0.02631579153239727
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 28,
+            "context_nll": 3.21478009223938,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 4,
+            "leaf_utilization": 0.5,
+            "occupancy_min": 0,
+            "occupancy_max": 14,
+            "occupancy_entropy": 0.4910621643066406,
+            "merged_child_js": null,
+            "merged_random_js": null,
+            "merged_child_lcp": null,
+            "merged_random_lcp": null,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08628546446561813
+                  ],
+                  [
+                    "role:root",
+                    0.08407774567604065
+                  ],
+                  [
+                    "role:function",
+                    0.07346908003091812
+                  ],
+                  [
+                    "甜",
+                    0.06923629343509674
+                  ],
+                  [
+                    "role:modifier",
+                    0.035031646490097046
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08629060536623001
+                  ],
+                  [
+                    "role:root",
+                    0.08407953381538391
+                  ],
+                  [
+                    "role:function",
+                    0.0734814926981926
+                  ],
+                  [
+                    "甜",
+                    0.06922847032546997
+                  ],
+                  [
+                    "role:modifier",
+                    0.03507062420248985
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": null,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.6376211643218994,
+              "context_nll": 3.6375865936279297,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 10,
+              "objective": 3.49507999420166,
+              "context_nll": 3.494774580001831,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.3757996559143066,
+              "context_nll": 3.3757200241088867,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.2827439308166504,
+              "context_nll": 3.2827184200286865,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 40,
+              "objective": 3.2147951126098633,
+              "context_nll": 3.21478009223938,
+              "conservation": 1.1920928955078125e-07
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "repeat",
+          "trained_units": 36,
+          "before": {
+            "unit_count": 36,
+            "context_nll": 3.2670278549194336,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 4,
+            "leaf_utilization": 0.5,
+            "occupancy_min": 0,
+            "occupancy_max": 22,
+            "occupancy_entropy": 0.4440375864505768,
+            "merged_child_js": 3.550339533830993e-05,
+            "merged_random_js": 0.0001200574952235911,
+            "merged_child_lcp": 2.5,
+            "merged_random_lcp": 2.625,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08628546446561813
+                  ],
+                  [
+                    "role:root",
+                    0.08407774567604065
+                  ],
+                  [
+                    "role:function",
+                    0.07346908003091812
+                  ],
+                  [
+                    "甜",
+                    0.06923629343509674
+                  ],
+                  [
+                    "role:modifier",
+                    0.035031646490097046
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08629060536623001
+                  ],
+                  [
+                    "role:root",
+                    0.08407953381538391
+                  ],
+                  [
+                    "role:function",
+                    0.0734814926981926
+                  ],
+                  [
+                    "甜",
+                    0.06922847032546997
+                  ],
+                  [
+                    "role:modifier",
+                    0.03507062420248985
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 36,
+            "context_nll": 3.1301982402801514,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 5,
+            "leaf_utilization": 0.625,
+            "occupancy_min": 0,
+            "occupancy_max": 15,
+            "occupancy_entropy": 0.6621661186218262,
+            "merged_child_js": 0.0014537227980326861,
+            "merged_random_js": 0.011250871000811458,
+            "merged_child_lcp": 1.75,
+            "merged_random_lcp": 1.125,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.18980225920677185
+                  ],
+                  [
+                    "role:root",
+                    0.1432812511920929
+                  ],
+                  [
+                    "role:function",
+                    0.05506444722414017
+                  ],
+                  [
+                    "甜",
+                    0.052303798496723175
+                  ],
+                  [
+                    "role:repeat",
+                    0.03006156161427498
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.190108522772789
+                  ],
+                  [
+                    "role:root",
+                    0.13734909892082214
+                  ],
+                  [
+                    "role:function",
+                    0.058789558708667755
+                  ],
+                  [
+                    "甜",
+                    0.05117645114660263
+                  ],
+                  [
+                    "role:modifier",
+                    0.03304784744977951
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.008547916077077389,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.267045259475708,
+              "context_nll": 3.2670278549194336,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 10,
+              "objective": 3.20241379737854,
+              "context_nll": 3.202232599258423,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.168429136276245,
+              "context_nll": 3.1683666706085205,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 30,
+              "objective": 3.1504502296447754,
+              "context_nll": 3.15043044090271,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 40,
+              "objective": 3.130277633666992,
+              "context_nll": 3.1301982402801514,
+              "conservation": 5.960464477539063e-08
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "compound",
+          "trained_units": 68,
+          "before": {
+            "unit_count": 68,
+            "context_nll": 3.3243017196655273,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 5,
+            "leaf_utilization": 0.625,
+            "occupancy_min": 0,
+            "occupancy_max": 36,
+            "occupancy_entropy": 0.5942490696907043,
+            "merged_child_js": 0.007417150220135227,
+            "merged_random_js": 0.007981660586665384,
+            "merged_child_lcp": 1.55,
+            "merged_random_lcp": 1.575,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.18980225920677185
+                  ],
+                  [
+                    "role:root",
+                    0.1432812511920929
+                  ],
+                  [
+                    "role:function",
+                    0.05506444722414017
+                  ],
+                  [
+                    "甜",
+                    0.052303798496723175
+                  ],
+                  [
+                    "role:repeat",
+                    0.03006156161427498
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.190108522772789
+                  ],
+                  [
+                    "role:root",
+                    0.13734909892082214
+                  ],
+                  [
+                    "role:function",
+                    0.058789558708667755
+                  ],
+                  [
+                    "甜",
+                    0.05117645114660263
+                  ],
+                  [
+                    "role:modifier",
+                    0.03304784744977951
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.19002297520637512
+                  ],
+                  [
+                    "role:root",
+                    0.14019820094108582
+                  ],
+                  [
+                    "role:function",
+                    0.05701741576194763
+                  ],
+                  [
+                    "甜",
+                    0.05176103860139847
+                  ],
+                  [
+                    "role:modifier",
+                    0.031029976904392242
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 68,
+            "context_nll": 3.1743016242980957,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 6,
+            "leaf_utilization": 0.75,
+            "occupancy_min": 0,
+            "occupancy_max": 22,
+            "occupancy_entropy": 0.8127840757369995,
+            "merged_child_js": 0.06439309786073863,
+            "merged_random_js": 0.07957927163806744,
+            "merged_child_lcp": 1.25,
+            "merged_random_lcp": 1.225,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.19401602447032928
+                  ],
+                  [
+                    "role:root",
+                    0.13542377948760986
+                  ],
+                  [
+                    "甜",
+                    0.06822872161865234
+                  ],
+                  [
+                    "role:modifier",
+                    0.03899616748094559
+                  ],
+                  [
+                    "酸",
+                    0.0361393503844738
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.15840080380439758
+                  ],
+                  [
+                    "role:root",
+                    0.08815127611160278
+                  ],
+                  [
+                    "role:modifier",
+                    0.07600867003202438
+                  ],
+                  [
+                    "甜",
+                    0.05778929218649864
+                  ],
+                  [
+                    "可饮用",
+                    0.04713572934269905
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.16739770770072937
+                  ],
+                  [
+                    "role:root",
+                    0.09633836150169373
+                  ],
+                  [
+                    "甜",
+                    0.07123969495296478
+                  ],
+                  [
+                    "role:modifier",
+                    0.06412561237812042
+                  ],
+                  [
+                    "role:function",
+                    0.0406440794467926
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.04006567224860191,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.324854850769043,
+              "context_nll": 3.3243017196655273,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 10,
+              "objective": 3.27614164352417,
+              "context_nll": 3.275563955307007,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.242426872253418,
+              "context_nll": 3.2422385215759277,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.209092140197754,
+              "context_nll": 3.208982229232788,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 40,
+              "objective": 3.1744673252105713,
+              "context_nll": 3.1743016242980957,
+              "conservation": 1.1920928955078125e-07
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "short",
+          "trained_units": 100,
+          "before": {
+            "unit_count": 100,
+            "context_nll": 3.2865724563598633,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 6,
+            "leaf_utilization": 0.75,
+            "occupancy_min": 0,
+            "occupancy_max": 26,
+            "occupancy_entropy": 0.8371172547340393,
+            "merged_child_js": 0.04323965043941927,
+            "merged_random_js": 0.0799609571210264,
+            "merged_child_lcp": 1.4722222222222223,
+            "merged_random_lcp": 0.7777777777777778,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.19401602447032928
+                  ],
+                  [
+                    "role:root",
+                    0.13542377948760986
+                  ],
+                  [
+                    "甜",
+                    0.06822872161865234
+                  ],
+                  [
+                    "role:modifier",
+                    0.03899616748094559
+                  ],
+                  [
+                    "酸",
+                    0.0361393503844738
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.15840080380439758
+                  ],
+                  [
+                    "role:root",
+                    0.08815127611160278
+                  ],
+                  [
+                    "role:modifier",
+                    0.07600867003202438
+                  ],
+                  [
+                    "甜",
+                    0.05778929218649864
+                  ],
+                  [
+                    "可饮用",
+                    0.04713572934269905
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.16739770770072937
+                  ],
+                  [
+                    "role:root",
+                    0.09633836150169373
+                  ],
+                  [
+                    "甜",
+                    0.07123969495296478
+                  ],
+                  [
+                    "role:modifier",
+                    0.06412561237812042
+                  ],
+                  [
+                    "role:function",
+                    0.0406440794467926
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.17311182618141174
+                  ],
+                  [
+                    "role:root",
+                    0.09564761072397232
+                  ],
+                  [
+                    "甜",
+                    0.07054079324007034
+                  ],
+                  [
+                    "role:modifier",
+                    0.06117359548807144
+                  ],
+                  [
+                    "role:function",
+                    0.041548799723386765
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 100,
+            "context_nll": 3.1673357486724854,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 7,
+            "leaf_utilization": 0.875,
+            "occupancy_min": 0,
+            "occupancy_max": 27,
+            "occupancy_entropy": 0.8324450254440308,
+            "merged_child_js": 0.10076176331171559,
+            "merged_random_js": 0.1600933789805923,
+            "merged_child_lcp": 1.6527777777777777,
+            "merged_random_lcp": 0.875,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.18939761817455292
+                  ],
+                  [
+                    "role:root",
+                    0.13760319352149963
+                  ],
+                  [
+                    "甜",
+                    0.07874780148267746
+                  ],
+                  [
+                    "酸",
+                    0.053352586925029755
+                  ],
+                  [
+                    "role:compound",
+                    0.03875565528869629
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.12403112649917603
+                  ],
+                  [
+                    "甜",
+                    0.07343558967113495
+                  ],
+                  [
+                    "role:modifier",
+                    0.07214885205030441
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05766523256897926
+                  ],
+                  [
+                    "role:compound",
+                    0.05766523256897926
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.13328082859516144
+                  ],
+                  [
+                    "甜",
+                    0.09815207868814468
+                  ],
+                  [
+                    "role:root",
+                    0.06981481611728668
+                  ],
+                  [
+                    "resolution:compound",
+                    0.059691596776247025
+                  ],
+                  [
+                    "role:compound",
+                    0.059691596776247025
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.1394067406654358
+                  ],
+                  [
+                    "甜",
+                    0.09870307892560959
+                  ],
+                  [
+                    "role:root",
+                    0.06420136243104935
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05938921123743057
+                  ],
+                  [
+                    "role:compound",
+                    0.05938921123743057
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.02228042297065258,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.2877979278564453,
+              "context_nll": 3.2865724563598633,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 10,
+              "objective": 3.2448835372924805,
+              "context_nll": 3.244227170944214,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.2122201919555664,
+              "context_nll": 3.211597442626953,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.187175989151001,
+              "context_nll": 3.186551332473755,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 40,
+              "objective": 3.1681556701660156,
+              "context_nll": 3.1673357486724854,
+              "conservation": 5.960464477539063e-08
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "long",
+          "trained_units": 132,
+          "before": {
+            "unit_count": 132,
+            "context_nll": 3.2543785572052,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 7,
+            "leaf_utilization": 0.875,
+            "occupancy_min": 0,
+            "occupancy_max": 37,
+            "occupancy_entropy": 0.8812274932861328,
+            "merged_child_js": 0.08500231508738719,
+            "merged_random_js": 0.12638428286076164,
+            "merged_child_lcp": 1.4615384615384615,
+            "merged_random_lcp": 1.1346153846153846,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.18939761817455292
+                  ],
+                  [
+                    "role:root",
+                    0.13760319352149963
+                  ],
+                  [
+                    "甜",
+                    0.07874780148267746
+                  ],
+                  [
+                    "酸",
+                    0.053352586925029755
+                  ],
+                  [
+                    "role:compound",
+                    0.03875565528869629
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.12403112649917603
+                  ],
+                  [
+                    "甜",
+                    0.07343558967113495
+                  ],
+                  [
+                    "role:modifier",
+                    0.07214885205030441
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05766523256897926
+                  ],
+                  [
+                    "role:compound",
+                    0.05766523256897926
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.13328082859516144
+                  ],
+                  [
+                    "甜",
+                    0.09815207868814468
+                  ],
+                  [
+                    "role:root",
+                    0.06981481611728668
+                  ],
+                  [
+                    "resolution:compound",
+                    0.059691596776247025
+                  ],
+                  [
+                    "role:compound",
+                    0.059691596776247025
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.1394067406654358
+                  ],
+                  [
+                    "甜",
+                    0.09870307892560959
+                  ],
+                  [
+                    "role:root",
+                    0.06420136243104935
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05938921123743057
+                  ],
+                  [
+                    "role:compound",
+                    0.05938921123743057
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干通常是甜的",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.14866769313812256
+                  ],
+                  [
+                    "甜",
+                    0.08682005852460861
+                  ],
+                  [
+                    "role:function",
+                    0.06559930741786957
+                  ],
+                  [
+                    "role:root",
+                    0.05871115252375603
+                  ],
+                  [
+                    "role:compound",
+                    0.05522746965289116
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 132,
+            "context_nll": 3.1886258125305176,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 8,
+            "leaf_utilization": 1.0,
+            "occupancy_min": 6,
+            "occupancy_max": 22,
+            "occupancy_entropy": 0.9782859086990356,
+            "merged_child_js": 0.11324169212737335,
+            "merged_random_js": 0.16916201802758643,
+            "merged_child_lcp": 1.2307692307692308,
+            "merged_random_lcp": 0.9134615384615384,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.1720358282327652
+                  ],
+                  [
+                    "role:root",
+                    0.13983242213726044
+                  ],
+                  [
+                    "甜",
+                    0.12589313089847565
+                  ],
+                  [
+                    "酸",
+                    0.060786172747612
+                  ],
+                  [
+                    "role:compound",
+                    0.030439838767051697
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.09897615015506744
+                  ],
+                  [
+                    "甜",
+                    0.06593921035528183
+                  ],
+                  [
+                    "role:modifier",
+                    0.06403008848428726
+                  ],
+                  [
+                    "耐储存",
+                    0.06187988072633743
+                  ],
+                  [
+                    "有嚼劲",
+                    0.06187988072633743
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11590304225683212
+                  ],
+                  [
+                    "甜",
+                    0.09933674335479736
+                  ],
+                  [
+                    "role:root",
+                    0.06230451539158821
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05279042199254036
+                  ],
+                  [
+                    "role:compound",
+                    0.05279042199254036
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.10336727648973465
+                  ],
+                  [
+                    "甜",
+                    0.09714633226394653
+                  ],
+                  [
+                    "syntax:是",
+                    0.06484659016132355
+                  ],
+                  [
+                    "耐储存",
+                    0.05045437067747116
+                  ],
+                  [
+                    "有嚼劲",
+                    0.05045437067747116
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干通常是甜的",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.10376426577568054
+                  ],
+                  [
+                    "甜",
+                    0.07964134216308594
+                  ],
+                  [
+                    "syntax:是",
+                    0.07605770975351334
+                  ],
+                  [
+                    "role:function",
+                    0.06450485438108444
+                  ],
+                  [
+                    "有嚼劲",
+                    0.04728585481643677
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.0165767353028059,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.256716728210449,
+              "context_nll": 3.2543785572052,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 10,
+              "objective": 3.231910467147827,
+              "context_nll": 3.231027126312256,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 20,
+              "objective": 3.215473175048828,
+              "context_nll": 3.2149136066436768,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 30,
+              "objective": 3.2019736766815186,
+              "context_nll": 3.2012839317321777,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 40,
+              "objective": 3.1894726753234863,
+              "context_nll": 3.1886258125305176,
+              "conservation": 1.1920928955078125e-07
+            }
+          ],
+          "finite_gradients": true
+        }
+      ],
+      "final": {
+        "unit_count": 132,
+        "context_nll": 3.1886258125305176,
+        "conservation_max_abs": 1.1920928955078125e-07,
+        "leaf_used": 8,
+        "leaf_utilization": 1.0,
+        "occupancy_min": 6,
+        "occupancy_max": 22,
+        "occupancy_entropy": 0.9782859086990356,
+        "merged_child_js": 0.11324169212737335,
+        "merged_random_js": 0.16916201802758643,
+        "merged_child_lcp": 1.2307692307692308,
+        "merged_random_lcp": 0.9134615384615384,
+        "samples": [
+          {
+            "unit": "葡萄",
+            "leaf": 3,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.1720358282327652
+              ],
+              [
+                "role:root",
+                0.13983242213726044
+              ],
+              [
+                "甜",
+                0.12589313089847565
+              ],
+              [
+                "酸",
+                0.060786172747612
+              ],
+              [
+                "role:compound",
+                0.030439838767051697
+              ]
+            ]
+          },
+          {
+            "unit": "干",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.09897615015506744
+              ],
+              [
+                "甜",
+                0.06593921035528183
+              ],
+              [
+                "role:modifier",
+                0.06403008848428726
+              ],
+              [
+                "耐储存",
+                0.06187988072633743
+              ],
+              [
+                "有嚼劲",
+                0.06187988072633743
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.11590304225683212
+              ],
+              [
+                "甜",
+                0.09933674335479736
+              ],
+              [
+                "role:root",
+                0.06230451539158821
+              ],
+              [
+                "resolution:compound",
+                0.05279042199254036
+              ],
+              [
+                "role:compound",
+                0.05279042199254036
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干是甜",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.10336727648973465
+              ],
+              [
+                "甜",
+                0.09714633226394653
+              ],
+              [
+                "syntax:是",
+                0.06484659016132355
+              ],
+              [
+                "耐储存",
+                0.05045437067747116
+              ],
+              [
+                "有嚼劲",
+                0.05045437067747116
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干通常是甜的",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.10376426577568054
+              ],
+              [
+                "甜",
+                0.07964134216308594
+              ],
+              [
+                "syntax:是",
+                0.07605770975351334
+              ],
+              [
+                "role:function",
+                0.06450485438108444
+              ],
+              [
+                "有嚼劲",
+                0.04728585481643677
+              ]
+            ]
+          }
+        ],
+        "finite": true
+      },
+      "finite": true
+    },
+    "progressive_new_only": {
+      "stages": [
+        {
+          "stage": "base",
+          "trained_units": 28,
+          "before": {
+            "unit_count": 28,
+            "context_nll": 3.6375865936279297,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 5,
+            "leaf_utilization": 0.625,
+            "occupancy_min": 0,
+            "occupancy_max": 20,
+            "occupancy_entropy": 0.4352111518383026,
+            "merged_child_js": null,
+            "merged_random_js": null,
+            "merged_child_lcp": null,
+            "merged_random_lcp": null,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "可食用",
+                    0.02631578966975212
+                  ],
+                  [
+                    "可冲泡",
+                    0.02631578966975212
+                  ],
+                  [
+                    "可饮用",
+                    0.02631578966975212
+                  ],
+                  [
+                    "有嚼劲",
+                    0.02631578966975212
+                  ],
+                  [
+                    "含酒精",
+                    0.02631578966975212
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "可食用",
+                    0.02631579153239727
+                  ],
+                  [
+                    "可冲泡",
+                    0.02631579153239727
+                  ],
+                  [
+                    "可饮用",
+                    0.02631579153239727
+                  ],
+                  [
+                    "有嚼劲",
+                    0.02631579153239727
+                  ],
+                  [
+                    "含酒精",
+                    0.02631579153239727
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 28,
+            "context_nll": 3.21478009223938,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 4,
+            "leaf_utilization": 0.5,
+            "occupancy_min": 0,
+            "occupancy_max": 14,
+            "occupancy_entropy": 0.4910621643066406,
+            "merged_child_js": null,
+            "merged_random_js": null,
+            "merged_child_lcp": null,
+            "merged_random_lcp": null,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08628546446561813
+                  ],
+                  [
+                    "role:root",
+                    0.08407774567604065
+                  ],
+                  [
+                    "role:function",
+                    0.07346908003091812
+                  ],
+                  [
+                    "甜",
+                    0.06923629343509674
+                  ],
+                  [
+                    "role:modifier",
+                    0.035031646490097046
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08629060536623001
+                  ],
+                  [
+                    "role:root",
+                    0.08407953381538391
+                  ],
+                  [
+                    "role:function",
+                    0.0734814926981926
+                  ],
+                  [
+                    "甜",
+                    0.06922847032546997
+                  ],
+                  [
+                    "role:modifier",
+                    0.03507062420248985
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": null,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.6376211643218994,
+              "context_nll": 3.6375865936279297,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 10,
+              "objective": 3.49507999420166,
+              "context_nll": 3.494774580001831,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.3757996559143066,
+              "context_nll": 3.3757200241088867,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.2827439308166504,
+              "context_nll": 3.2827184200286865,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 40,
+              "objective": 3.2147951126098633,
+              "context_nll": 3.21478009223938,
+              "conservation": 1.1920928955078125e-07
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "repeat",
+          "trained_units": 8,
+          "before": {
+            "unit_count": 36,
+            "context_nll": 3.2670278549194336,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 4,
+            "leaf_utilization": 0.5,
+            "occupancy_min": 0,
+            "occupancy_max": 22,
+            "occupancy_entropy": 0.4440375864505768,
+            "merged_child_js": 3.550339533830993e-05,
+            "merged_random_js": 0.0001200574952235911,
+            "merged_child_lcp": 2.5,
+            "merged_random_lcp": 2.625,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 3,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08628546446561813
+                  ],
+                  [
+                    "role:root",
+                    0.08407774567604065
+                  ],
+                  [
+                    "role:function",
+                    0.07346908003091812
+                  ],
+                  [
+                    "甜",
+                    0.06923629343509674
+                  ],
+                  [
+                    "role:modifier",
+                    0.035031646490097046
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 7,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08629060536623001
+                  ],
+                  [
+                    "role:root",
+                    0.08407953381538391
+                  ],
+                  [
+                    "role:function",
+                    0.0734814926981926
+                  ],
+                  [
+                    "甜",
+                    0.06922847032546997
+                  ],
+                  [
+                    "role:modifier",
+                    0.03507062420248985
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 36,
+            "context_nll": 3.1912264823913574,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 5,
+            "leaf_utilization": 0.625,
+            "occupancy_min": 0,
+            "occupancy_max": 21,
+            "occupancy_entropy": 0.5761772990226746,
+            "merged_child_js": 0.0002225786265626084,
+            "merged_random_js": 0.0025134985662589315,
+            "merged_child_lcp": 3.0,
+            "merged_random_lcp": 1.375,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "role:root",
+                    0.16149166226387024
+                  ],
+                  [
+                    "resolution:base",
+                    0.16106058657169342
+                  ],
+                  [
+                    "intensity",
+                    0.04955873638391495
+                  ],
+                  [
+                    "resolution:repeat",
+                    0.04955873638391495
+                  ],
+                  [
+                    "role:repeat",
+                    0.04955873638391495
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "role:root",
+                    0.16135072708129883
+                  ],
+                  [
+                    "resolution:base",
+                    0.16092036664485931
+                  ],
+                  [
+                    "intensity",
+                    0.04953192174434662
+                  ],
+                  [
+                    "resolution:repeat",
+                    0.04953192174434662
+                  ],
+                  [
+                    "role:repeat",
+                    0.04953192174434662
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.000680789293255657,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.449928045272827,
+              "context_nll": 3.4498958587646484,
+              "conservation": 0.0
+            },
+            {
+              "step": 10,
+              "objective": 3.3187694549560547,
+              "context_nll": 3.318450927734375,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.2249717712402344,
+              "context_nll": 3.2248644828796387,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.1621711254119873,
+              "context_nll": 3.162128210067749,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 40,
+              "objective": 3.116758108139038,
+              "context_nll": 3.1167354583740234,
+              "conservation": 5.960464477539063e-08
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "compound",
+          "trained_units": 32,
+          "before": {
+            "unit_count": 68,
+            "context_nll": 3.3987948894500732,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 5,
+            "leaf_utilization": 0.625,
+            "occupancy_min": 0,
+            "occupancy_max": 39,
+            "occupancy_entropy": 0.5077359080314636,
+            "merged_child_js": 0.0001760252118401695,
+            "merged_random_js": 0.0006587281972315395,
+            "merged_child_lcp": 2.15,
+            "merged_random_lcp": 2.35,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 5,
+                "top_contexts": [
+                  [
+                    "role:root",
+                    0.16149166226387024
+                  ],
+                  [
+                    "resolution:base",
+                    0.16106058657169342
+                  ],
+                  [
+                    "intensity",
+                    0.04955873638391495
+                  ],
+                  [
+                    "resolution:repeat",
+                    0.04955873638391495
+                  ],
+                  [
+                    "role:repeat",
+                    0.04955873638391495
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "role:root",
+                    0.16135072708129883
+                  ],
+                  [
+                    "resolution:base",
+                    0.16092036664485931
+                  ],
+                  [
+                    "intensity",
+                    0.04953192174434662
+                  ],
+                  [
+                    "resolution:repeat",
+                    0.04953192174434662
+                  ],
+                  [
+                    "role:repeat",
+                    0.04953192174434662
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "role:root",
+                    0.16144442558288574
+                  ],
+                  [
+                    "resolution:base",
+                    0.16101475059986115
+                  ],
+                  [
+                    "intensity",
+                    0.04955112189054489
+                  ],
+                  [
+                    "resolution:repeat",
+                    0.04955112189054489
+                  ],
+                  [
+                    "role:repeat",
+                    0.04955112189054489
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 68,
+            "context_nll": 3.272024631500244,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 6,
+            "leaf_utilization": 0.75,
+            "occupancy_min": 0,
+            "occupancy_max": 27,
+            "occupancy_entropy": 0.7319023609161377,
+            "merged_child_js": 0.0004023903125926154,
+            "merged_random_js": 0.0012337411229964347,
+            "merged_child_lcp": 1.95,
+            "merged_random_lcp": 0.95,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.14346198737621307
+                  ],
+                  [
+                    "role:root",
+                    0.10055786371231079
+                  ],
+                  [
+                    "甜",
+                    0.06004788354039192
+                  ],
+                  [
+                    "role:modifier",
+                    0.05468244105577469
+                  ],
+                  [
+                    "可饮用",
+                    0.03582187741994858
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.1438327431678772
+                  ],
+                  [
+                    "role:root",
+                    0.100310780107975
+                  ],
+                  [
+                    "甜",
+                    0.05977011099457741
+                  ],
+                  [
+                    "role:modifier",
+                    0.05459189787507057
+                  ],
+                  [
+                    "可饮用",
+                    0.03576590493321419
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.14362426102161407
+                  ],
+                  [
+                    "role:root",
+                    0.10044999420642853
+                  ],
+                  [
+                    "甜",
+                    0.05992818623781204
+                  ],
+                  [
+                    "role:modifier",
+                    0.054642483592033386
+                  ],
+                  [
+                    "可饮用",
+                    0.03579644486308098
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.0003966822405345738,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.6327834129333496,
+              "context_nll": 3.6323094367980957,
+              "conservation": 0.0
+            },
+            {
+              "step": 10,
+              "objective": 3.5098330974578857,
+              "context_nll": 3.5097763538360596,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 20,
+              "objective": 3.416872262954712,
+              "context_nll": 3.4168262481689453,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.349069118499756,
+              "context_nll": 3.3489930629730225,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 40,
+              "objective": 3.300520658493042,
+              "context_nll": 3.3004369735717773,
+              "conservation": 0.0
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "short",
+          "trained_units": 32,
+          "before": {
+            "unit_count": 100,
+            "context_nll": 3.3692991733551025,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 6,
+            "leaf_utilization": 0.75,
+            "occupancy_min": 0,
+            "occupancy_max": 45,
+            "occupancy_entropy": 0.6924535036087036,
+            "merged_child_js": 0.00035909619221759687,
+            "merged_random_js": 0.0014560213158903127,
+            "merged_child_lcp": 1.9583333333333333,
+            "merged_random_lcp": 0.7361111111111112,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.14346198737621307
+                  ],
+                  [
+                    "role:root",
+                    0.10055786371231079
+                  ],
+                  [
+                    "甜",
+                    0.06004788354039192
+                  ],
+                  [
+                    "role:modifier",
+                    0.05468244105577469
+                  ],
+                  [
+                    "可饮用",
+                    0.03582187741994858
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.1438327431678772
+                  ],
+                  [
+                    "role:root",
+                    0.100310780107975
+                  ],
+                  [
+                    "甜",
+                    0.05977011099457741
+                  ],
+                  [
+                    "role:modifier",
+                    0.05459189787507057
+                  ],
+                  [
+                    "可饮用",
+                    0.03576590493321419
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.14362426102161407
+                  ],
+                  [
+                    "role:root",
+                    0.10044999420642853
+                  ],
+                  [
+                    "甜",
+                    0.05992818623781204
+                  ],
+                  [
+                    "role:modifier",
+                    0.054642483592033386
+                  ],
+                  [
+                    "可饮用",
+                    0.03579644486308098
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.1435285061597824
+                  ],
+                  [
+                    "role:root",
+                    0.10051152110099792
+                  ],
+                  [
+                    "甜",
+                    0.060002315789461136
+                  ],
+                  [
+                    "role:modifier",
+                    0.054677534848451614
+                  ],
+                  [
+                    "可饮用",
+                    0.035814907401800156
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 100,
+            "context_nll": 3.315058469772339,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 4,
+            "leaf_utilization": 0.5,
+            "occupancy_min": 0,
+            "occupancy_max": 38,
+            "occupancy_entropy": 0.6459108591079712,
+            "merged_child_js": 0.0022688225318334945,
+            "merged_random_js": 0.008184312362371,
+            "merged_child_lcp": 1.6527777777777777,
+            "merged_random_lcp": 0.7222222222222222,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11750077456235886
+                  ],
+                  [
+                    "甜",
+                    0.08161724358797073
+                  ],
+                  [
+                    "role:root",
+                    0.07083981484174728
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05917906388640404
+                  ],
+                  [
+                    "role:compound",
+                    0.05917906388640404
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 1,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11788765341043472
+                  ],
+                  [
+                    "甜",
+                    0.07758791744709015
+                  ],
+                  [
+                    "role:root",
+                    0.07019173353910446
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05866216495633125
+                  ],
+                  [
+                    "role:compound",
+                    0.05866216495633125
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 0,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11770276725292206
+                  ],
+                  [
+                    "甜",
+                    0.07965079694986343
+                  ],
+                  [
+                    "role:root",
+                    0.07052332907915115
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05892748385667801
+                  ],
+                  [
+                    "role:compound",
+                    0.05892748385667801
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11763826012611389
+                  ],
+                  [
+                    "甜",
+                    0.08029676973819733
+                  ],
+                  [
+                    "role:root",
+                    0.07062634825706482
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05900980532169342
+                  ],
+                  [
+                    "role:compound",
+                    0.05900980532169342
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.0013059386983513832,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.576223373413086,
+              "context_nll": 3.576007843017578,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 10,
+              "objective": 3.4929871559143066,
+              "context_nll": 3.492734670639038,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 20,
+              "objective": 3.431565999984741,
+              "context_nll": 3.4314565658569336,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 30,
+              "objective": 3.381915330886841,
+              "context_nll": 3.3818531036376953,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 40,
+              "objective": 3.340371608734131,
+              "context_nll": 3.3402912616729736,
+              "conservation": 0.0
+            }
+          ],
+          "finite_gradients": true
+        },
+        {
+          "stage": "long",
+          "trained_units": 32,
+          "before": {
+            "unit_count": 132,
+            "context_nll": 3.381227493286133,
+            "conservation_max_abs": 1.1920928955078125e-07,
+            "leaf_used": 4,
+            "leaf_utilization": 0.5,
+            "occupancy_min": 0,
+            "occupancy_max": 56,
+            "occupancy_entropy": 0.6310704350471497,
+            "merged_child_js": 0.0022002290446695182,
+            "merged_random_js": 0.006054472903857599,
+            "merged_child_lcp": 1.7019230769230769,
+            "merged_random_lcp": 1.3269230769230769,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11750077456235886
+                  ],
+                  [
+                    "甜",
+                    0.08161724358797073
+                  ],
+                  [
+                    "role:root",
+                    0.07083981484174728
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05917906388640404
+                  ],
+                  [
+                    "role:compound",
+                    0.05917906388640404
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 1,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11788765341043472
+                  ],
+                  [
+                    "甜",
+                    0.07758791744709015
+                  ],
+                  [
+                    "role:root",
+                    0.07019173353910446
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05866216495633125
+                  ],
+                  [
+                    "role:compound",
+                    0.05866216495633125
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 0,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11770276725292206
+                  ],
+                  [
+                    "甜",
+                    0.07965079694986343
+                  ],
+                  [
+                    "role:root",
+                    0.07052332907915115
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05892748385667801
+                  ],
+                  [
+                    "role:compound",
+                    0.05892748385667801
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11763826012611389
+                  ],
+                  [
+                    "甜",
+                    0.08029676973819733
+                  ],
+                  [
+                    "role:root",
+                    0.07062634825706482
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05900980532169342
+                  ],
+                  [
+                    "role:compound",
+                    0.05900980532169342
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干通常是甜的",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.11761894077062607
+                  ],
+                  [
+                    "甜",
+                    0.08037757873535156
+                  ],
+                  [
+                    "role:root",
+                    0.07063984870910645
+                  ],
+                  [
+                    "resolution:compound",
+                    0.05901964008808136
+                  ],
+                  [
+                    "role:compound",
+                    0.05901964008808136
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "after": {
+            "unit_count": 132,
+            "context_nll": 3.3815340995788574,
+            "conservation_max_abs": 5.960464477539063e-08,
+            "leaf_used": 7,
+            "leaf_utilization": 0.875,
+            "occupancy_min": 0,
+            "occupancy_max": 32,
+            "occupancy_entropy": 0.8662230968475342,
+            "merged_child_js": 0.007085484069158645,
+            "merged_random_js": 0.018497860181714013,
+            "merged_child_lcp": 1.5865384615384615,
+            "merged_random_lcp": 0.9615384615384616,
+            "samples": [
+              {
+                "unit": "葡萄",
+                "leaf": 4,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08959102630615234
+                  ],
+                  [
+                    "syntax:是",
+                    0.0858563780784607
+                  ],
+                  [
+                    "甜",
+                    0.08232426643371582
+                  ],
+                  [
+                    "role:root",
+                    0.048086315393447876
+                  ],
+                  [
+                    "role:function",
+                    0.04642285406589508
+                  ]
+                ]
+              },
+              {
+                "unit": "干",
+                "leaf": 0,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.0897447019815445
+                  ],
+                  [
+                    "syntax:是",
+                    0.08480257540941238
+                  ],
+                  [
+                    "甜",
+                    0.07034116238355637
+                  ],
+                  [
+                    "role:root",
+                    0.04712092876434326
+                  ],
+                  [
+                    "role:function",
+                    0.04573337733745575
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干",
+                "leaf": 0,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08972574025392532
+                  ],
+                  [
+                    "syntax:是",
+                    0.08539234846830368
+                  ],
+                  [
+                    "甜",
+                    0.0763978436589241
+                  ],
+                  [
+                    "role:root",
+                    0.047632258385419846
+                  ],
+                  [
+                    "role:function",
+                    0.04608985036611557
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干是甜",
+                "leaf": 0,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08971521258354187
+                  ],
+                  [
+                    "syntax:是",
+                    0.08554363250732422
+                  ],
+                  [
+                    "甜",
+                    0.077973373234272
+                  ],
+                  [
+                    "role:root",
+                    0.04776942729949951
+                  ],
+                  [
+                    "role:function",
+                    0.04618897661566734
+                  ]
+                ]
+              },
+              {
+                "unit": "葡萄干通常是甜的",
+                "leaf": 0,
+                "top_contexts": [
+                  [
+                    "resolution:base",
+                    0.08965156227350235
+                  ],
+                  [
+                    "syntax:是",
+                    0.08549497276544571
+                  ],
+                  [
+                    "甜",
+                    0.07818544656038284
+                  ],
+                  [
+                    "role:root",
+                    0.04774532839655876
+                  ],
+                  [
+                    "role:function",
+                    0.04617267847061157
+                  ]
+                ]
+              }
+            ],
+            "finite": true
+          },
+          "old_route_js_drift": 0.0023562931455671787,
+          "trace": [
+            {
+              "step": 0,
+              "objective": 3.5881190299987793,
+              "context_nll": 3.5880050659179688,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 10,
+              "objective": 3.5089924335479736,
+              "context_nll": 3.5086617469787598,
+              "conservation": 1.1920928955078125e-07
+            },
+            {
+              "step": 20,
+              "objective": 3.4454946517944336,
+              "context_nll": 3.4452877044677734,
+              "conservation": 0.0
+            },
+            {
+              "step": 30,
+              "objective": 3.3977560997009277,
+              "context_nll": 3.3975887298583984,
+              "conservation": 5.960464477539063e-08
+            },
+            {
+              "step": 40,
+              "objective": 3.365130662918091,
+              "context_nll": 3.3649802207946777,
+              "conservation": 5.960464477539063e-08
+            }
+          ],
+          "finite_gradients": true
+        }
+      ],
+      "final": {
+        "unit_count": 132,
+        "context_nll": 3.3815340995788574,
+        "conservation_max_abs": 5.960464477539063e-08,
+        "leaf_used": 7,
+        "leaf_utilization": 0.875,
+        "occupancy_min": 0,
+        "occupancy_max": 32,
+        "occupancy_entropy": 0.8662230968475342,
+        "merged_child_js": 0.007085484069158645,
+        "merged_random_js": 0.018497860181714013,
+        "merged_child_lcp": 1.5865384615384615,
+        "merged_random_lcp": 0.9615384615384616,
+        "samples": [
+          {
+            "unit": "葡萄",
+            "leaf": 4,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.08959102630615234
+              ],
+              [
+                "syntax:是",
+                0.0858563780784607
+              ],
+              [
+                "甜",
+                0.08232426643371582
+              ],
+              [
+                "role:root",
+                0.048086315393447876
+              ],
+              [
+                "role:function",
+                0.04642285406589508
+              ]
+            ]
+          },
+          {
+            "unit": "干",
+            "leaf": 0,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.0897447019815445
+              ],
+              [
+                "syntax:是",
+                0.08480257540941238
+              ],
+              [
+                "甜",
+                0.07034116238355637
+              ],
+              [
+                "role:root",
+                0.04712092876434326
+              ],
+              [
+                "role:function",
+                0.04573337733745575
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干",
+            "leaf": 0,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.08972574025392532
+              ],
+              [
+                "syntax:是",
+                0.08539234846830368
+              ],
+              [
+                "甜",
+                0.0763978436589241
+              ],
+              [
+                "role:root",
+                0.047632258385419846
+              ],
+              [
+                "role:function",
+                0.04608985036611557
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干是甜",
+            "leaf": 0,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.08971521258354187
+              ],
+              [
+                "syntax:是",
+                0.08554363250732422
+              ],
+              [
+                "甜",
+                0.077973373234272
+              ],
+              [
+                "role:root",
+                0.04776942729949951
+              ],
+              [
+                "role:function",
+                0.04618897661566734
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干通常是甜的",
+            "leaf": 0,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.08965156227350235
+              ],
+              [
+                "syntax:是",
+                0.08549497276544571
+              ],
+              [
+                "甜",
+                0.07818544656038284
+              ],
+              [
+                "role:root",
+                0.04774532839655876
+              ],
+              [
+                "role:function",
+                0.04617267847061157
+              ]
+            ]
+          }
+        ],
+        "finite": true
+      },
+      "finite": true
+    },
+    "all_at_once": {
+      "before": {
+        "unit_count": 132,
+        "context_nll": 3.6375863552093506,
+        "conservation_max_abs": 5.960464477539063e-08,
+        "leaf_used": 5,
+        "leaf_utilization": 0.625,
+        "occupancy_min": 0,
+        "occupancy_max": 122,
+        "occupancy_entropy": 0.16327925026416779,
+        "merged_child_js": 1.4034472489863849e-05,
+        "merged_random_js": 1.7171377574133938e-05,
+        "merged_child_lcp": 2.7596153846153846,
+        "merged_random_lcp": 2.826923076923077,
+        "samples": [
+          {
+            "unit": "葡萄",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "可食用",
+                0.02631578966975212
+              ],
+              [
+                "可冲泡",
+                0.02631578966975212
+              ],
+              [
+                "可饮用",
+                0.02631578966975212
+              ],
+              [
+                "有嚼劲",
+                0.02631578966975212
+              ],
+              [
+                "含酒精",
+                0.02631578966975212
+              ]
+            ]
+          },
+          {
+            "unit": "干",
+            "leaf": 4,
+            "top_contexts": [
+              [
+                "可食用",
+                0.02631579153239727
+              ],
+              [
+                "可冲泡",
+                0.02631579153239727
+              ],
+              [
+                "可饮用",
+                0.02631579153239727
+              ],
+              [
+                "有嚼劲",
+                0.02631579153239727
+              ],
+              [
+                "含酒精",
+                0.02631579153239727
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "可食用",
+                0.02631579153239727
+              ],
+              [
+                "可冲泡",
+                0.02631579153239727
+              ],
+              [
+                "可饮用",
+                0.02631579153239727
+              ],
+              [
+                "有嚼劲",
+                0.02631579153239727
+              ],
+              [
+                "含酒精",
+                0.02631579153239727
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干是甜",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "可食用",
+                0.02631578966975212
+              ],
+              [
+                "可冲泡",
+                0.02631578966975212
+              ],
+              [
+                "可饮用",
+                0.02631578966975212
+              ],
+              [
+                "有嚼劲",
+                0.02631578966975212
+              ],
+              [
+                "含酒精",
+                0.02631578966975212
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干通常是甜的",
+            "leaf": 5,
+            "top_contexts": [
+              [
+                "可食用",
+                0.026315787807106972
+              ],
+              [
+                "可冲泡",
+                0.026315787807106972
+              ],
+              [
+                "可饮用",
+                0.026315787807106972
+              ],
+              [
+                "有嚼劲",
+                0.026315787807106972
+              ],
+              [
+                "含酒精",
+                0.026315787807106972
+              ]
+            ]
+          }
+        ],
+        "finite": true
+      },
+      "after": {
+        "unit_count": 132,
+        "context_nll": 3.1498830318450928,
+        "conservation_max_abs": 1.1920928955078125e-07,
+        "leaf_used": 8,
+        "leaf_utilization": 1.0,
+        "occupancy_min": 7,
+        "occupancy_max": 24,
+        "occupancy_entropy": 0.9647483825683594,
+        "merged_child_js": 0.17265707183665094,
+        "merged_random_js": 0.27710418238376194,
+        "merged_child_lcp": 1.75,
+        "merged_random_lcp": 0.7403846153846154,
+        "samples": [
+          {
+            "unit": "葡萄",
+            "leaf": 0,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.22275906801223755
+              ],
+              [
+                "role:root",
+                0.1787974089384079
+              ],
+              [
+                "甜",
+                0.14905309677124023
+              ],
+              [
+                "resolution:repeat",
+                0.018065351992845535
+              ],
+              [
+                "role:repeat",
+                0.018065351992845535
+              ]
+            ]
+          },
+          {
+            "unit": "干",
+            "leaf": 4,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.12586969137191772
+              ],
+              [
+                "耐储存",
+                0.11700569093227386
+              ],
+              [
+                "有嚼劲",
+                0.11700569093227386
+              ],
+              [
+                "role:modifier",
+                0.07629267871379852
+              ],
+              [
+                "甜",
+                0.07255187630653381
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干",
+            "leaf": 4,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.14503678679466248
+              ],
+              [
+                "甜",
+                0.08275323361158371
+              ],
+              [
+                "耐储存",
+                0.0775415375828743
+              ],
+              [
+                "有嚼劲",
+                0.0775415375828743
+              ],
+              [
+                "role:modifier",
+                0.07589076459407806
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干是甜",
+            "leaf": 4,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.10829126834869385
+              ],
+              [
+                "甜",
+                0.09772555530071259
+              ],
+              [
+                "syntax:是",
+                0.07177330553531647
+              ],
+              [
+                "耐储存",
+                0.060022298246622086
+              ],
+              [
+                "有嚼劲",
+                0.060022298246622086
+              ]
+            ]
+          },
+          {
+            "unit": "葡萄干通常是甜的",
+            "leaf": 4,
+            "top_contexts": [
+              [
+                "resolution:base",
+                0.11011887341737747
+              ],
+              [
+                "syntax:是",
+                0.07048624753952026
+              ],
+              [
+                "甜",
+                0.06711489707231522
+              ],
+              [
+                "耐储存",
+                0.062462177127599716
+              ],
+              [
+                "有嚼劲",
+                0.062462177127599716
+              ]
+            ]
+          }
+        ],
+        "finite": true
+      },
+      "trace": [
+        {
+          "step": 0,
+          "objective": 3.6376450061798096,
+          "context_nll": 3.6375863552093506,
+          "conservation": 5.960464477539063e-08
+        },
+        {
+          "step": 50,
+          "objective": 3.3753504753112793,
+          "context_nll": 3.37534499168396,
+          "conservation": 1.1920928955078125e-07
+        },
+        {
+          "step": 100,
+          "objective": 3.303011894226074,
+          "context_nll": 3.302704334259033,
+          "conservation": 5.960464477539063e-08
+        },
+        {
+          "step": 150,
+          "objective": 3.176692247390747,
+          "context_nll": 3.176377773284912,
+          "conservation": 1.1920928955078125e-07
+        },
+        {
+          "step": 200,
+          "objective": 3.1503348350524902,
+          "context_nll": 3.1498830318450928,
+          "conservation": 1.1920928955078125e-07
+        }
+      ],
+      "finite": true
+    }
+  },
+  "gates": {
+    "finite": true,
+    "conservation_lt_1e_6": true,
+    "each_replay_stage_nll_decreases": true,
+    "final_leaf_utilization_ge_0_75": true,
+    "replay_final_nll_within_0_05_of_all_at_once": true,
+    "replay_drift_below_new_only": false,
+    "merged_closer_to_children_js": true,
+    "merged_child_lcp_above_random": true
+  },
+  "operational": false,
+  "elapsed_seconds": 2.877993106842041
+}

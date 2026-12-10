@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "mono": {
+      "path": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+      "size_bytes": 5147059454,
+      "sha256": null
+    },
+    "parallel": {
+      "path": "/home/nio/datasets/nio/releases/NioClean-ZHEN-S098-7M-v2/pairs.tsv",
+      "size_bytes": 1535169936,
+      "sha256": null
+    },
+    "qa": {
+      "path": "/home/nio/datasets/nio/releases/NioQA-ZH-S090-v1/data.jsonl",
+      "size_bytes": 4798516596,
+      "sha256": null
+    }
+  },
+  "spm": {
+    "path": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "size_bytes": 756882,
+    "sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731"
+  },
+  "target_ids": {
+    "path": "ara/s1-echo/evidence/s1_semantic_context_rank_a03/formal_500k_seed20001/target_ids.json",
+    "count": 945,
+    "content_sha256": "f01e8fd8e9f531cff7496994bb399fe1610772b8106115fcb2253010c5702007",
+    "file_sha256": "e3c93ce486fb9bf5418e9a07ad1274d4f5a006e1ec048a7bc61e57f1a10f1df3"
+  },
+  "experiment_source": {
+    "path": "/home/nio/log/holds/SameTime/ara/s1-echo/src/s1_recursive_nonlinear_read_a04_r1.py",
+    "sha256": "3ca6e6fec460ed9c12470271910aef09e0e865f6eb9325d3b55a3466544d815b"
+  },
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_recursive_nonlinear_read_a04_r1/preflight_2k_seed20001",
+    "target_ids_json": "ara/s1-echo/evidence/s1_semantic_context_rank_a03/formal_500k_seed20001/target_ids.json",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "max_rows_per_source": 2000,
+    "window": 3,
+    "alpha": 0.05,
+    "leaves": 16,
+    "background_steps": 2,
+    "background_lr": 0.02,
+    "balance_weight": 0.1,
+    "stability_weight": 0.25,
+    "temperature": 0.7,
+    "read_steps": 25,
+    "read_lr": 0.01,
+    "recursive_width": 64,
+    "seed": 20001,
+    "device": "cuda",
+    "skip_source_hash": true
+  }
+}

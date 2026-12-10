@@ -5,11 +5,32 @@ from pathlib import Path
 import torch
 
 from s1_pretrained_checkpoint import restore_checkpoint
-from s1_pretrained_training_loop import train_updates
+from s1_pretrained_training_loop import train_updates, train_for_budget
 from s1_pretrained_tree_model import PretrainedFoldPredictor
 
 
 class LoopTests(unittest.TestCase):
+    def test_time_budget_resume_accounting(self):
+        torch.manual_seed(23)
+        model = PretrainedFoldPredictor(torch.randn(31, 12), hidden_size=8)
+        optimizer = torch.optim.AdamW(p for p in model.parameters() if p.requires_grad)
+        windows = torch.randint(0, 31, (32, 9))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "timed.pt"
+            step, elapsed = train_for_budget(model, optimizer, windows, "original", 0, 4, 17,
+                                             path, {"arm": "A"}, lambda: None, 0.05,
+                                             checkpoint_seconds=0.01)
+            self.assertGreater(step, 0)
+            self.assertGreaterEqual(elapsed, 0.05)
+            restored_step, cursor, restored_elapsed = restore_checkpoint(path, model, optimizer, {"arm": "A"})
+            self.assertEqual((restored_step, cursor), (step, step))
+            self.assertEqual(restored_elapsed, elapsed)
+            step_after, elapsed_after = train_for_budget(model, optimizer, windows, "original", step, 4, 17,
+                                                         path, {"arm": "A"}, lambda: None, 0.04,
+                                                         elapsed_seconds=elapsed)
+            self.assertEqual(step_after, step)
+            self.assertGreaterEqual(elapsed_after, elapsed)
+
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA unavailable")
     def test_gpu_resume(self):
         torch.manual_seed(35)

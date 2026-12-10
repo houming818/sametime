@@ -1,0 +1,1838 @@
+{
+  "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+  "passed": true,
+  "gates": {
+    "same_initial_model": true,
+    "same_parameter_count": true,
+    "same_cut_histogram": true,
+    "same_fresh_decoder": true,
+    "finite_metrics": true,
+    "raw_leaf_guard": true
+  },
+  "arms": {
+    "PB": {
+      "stage_a": {
+        "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+        "stage": "A",
+        "arm": "PB",
+        "seed": 9501,
+        "updates": 20,
+        "scored_tokens": 18906,
+        "cut_histogram": {
+          "12": 46,
+          "6": 44,
+          "38": 4,
+          "14": 66,
+          "37": 4,
+          "34": 10,
+          "1": 65,
+          "9": 47,
+          "21": 21,
+          "15": 50,
+          "4": 58,
+          "28": 13,
+          "18": 33,
+          "24": 22,
+          "7": 48,
+          "26": 15,
+          "8": 59,
+          "2": 50,
+          "35": 8,
+          "5": 46,
+          "32": 11,
+          "13": 72,
+          "51": 2,
+          "41": 3,
+          "11": 60,
+          "17": 27,
+          "23": 22,
+          "3": 54,
+          "25": 22,
+          "19": 41,
+          "27": 13,
+          "33": 8,
+          "22": 24,
+          "20": 29,
+          "44": 3,
+          "16": 43,
+          "10": 55,
+          "29": 20,
+          "36": 5,
+          "48": 2,
+          "43": 3,
+          "53": 3,
+          "30": 9,
+          "42": 4,
+          "31": 10,
+          "50": 3,
+          "47": 4,
+          "40": 5,
+          "46": 3,
+          "52": 2,
+          "45": 3,
+          "39": 3,
+          "56": 1,
+          "61": 1,
+          "60": 1
+        },
+        "parameters": 16829833,
+        "trainable_parameters": 16829833,
+        "initial_state_sha256": "d6adea382f29bda67cc2d2e9769d5d8ec634de94fac5c7a8d678813a27449bc1",
+        "final_state_sha256": "7cbc4aa3d8e877b4399a664bd516a79b4e7b42f8c076f70bcacd2c9573563180",
+        "final_grad_norm": 1.1763635873794556,
+        "metrics": {
+          "partial_nll": 8.513813972473145,
+          "full_nll": 8.529619216918945,
+          "all_blank_nll": 8.473198890686035,
+          "tokens": 820,
+          "route": [
+            4.043713033752283e-06,
+            0.0012686782283708453,
+            0.01069619506597519,
+            0.9880310297012329
+          ]
+        },
+        "elapsed_sec": 6.177114486694336,
+        "checkpoint": "ara/s3-generation/evidence/s3_partial_state_protocol_transfer/smoke/PB/stage_a/checkpoint_stage_a.pt"
+      },
+      "stage_b": {
+        "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+        "stage": "B",
+        "arm": "PB",
+        "seed": 9501,
+        "updates": 20,
+        "scored_tokens": 37037,
+        "encoder_parameters": 4294150,
+        "decoder_parameters": 12535683,
+        "trainable_parameters": 12535683,
+        "decoder_initial_sha256": "90a03baa9fd1e25fb87e8bc88c0e9747ec750a6675ce5a497fc3b3966311a07d",
+        "decoder_final_sha256": "2ea1546804f9c1d61be4c47934f3df2ffddcd2f9009dbf9ce12ecd08fef6115d",
+        "raw_leaf_access": false,
+        "accessible_depth": 3,
+        "accessible_states": 15,
+        "physical_leaf_states": 64,
+        "learning_curve": {
+          "0": {
+            "nll": 13.39930779889826,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.0,
+            "early_nll": 13.352622797762594,
+            "late_nll": 13.4474382769337,
+            "length_buckets": {
+              "16_32": {
+                "nll": 13.037341057808957,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 13.533356724194384,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 14.096202889668573,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.8811430931091309,
+              0.09034638851881027,
+              0.0175948366522789,
+              0.010915729217231274
+            ]
+          }
+        },
+        "native": {
+          "nll": 9.136797385065288,
+          "tokens": 1838,
+          "teacher_token_accuracy": 0.06147986942328618,
+          "early_nll": 9.464098506162916,
+          "late_nll": 8.799369820441989,
+          "length_buckets": {
+            "16_32": {
+              "nll": 9.093059633432102,
+              "tokens": 937
+            },
+            "33_48": {
+              "nll": 9.265737076251828,
+              "tokens": 513
+            },
+            "49_64": {
+              "nll": 9.071944089279961,
+              "tokens": 388
+            }
+          },
+          "route": [
+            1.0268379924127657e-07,
+            0.0001422122586518526,
+            0.0024316771887242794,
+            0.9974259734153748
+          ],
+          "generation": {
+            "rows": 32,
+            "exact_rate": 0.0,
+            "nonempty_rate": 1.0,
+            "severe_repetition_rate": 0.8125,
+            "examples": [
+              {
+                "row_id": "146:zh",
+                "language": "zh",
+                "source": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+                "reference": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 16,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "146:en",
+                "language": "en",
+                "source": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+                "reference": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+                "generation": "the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 25,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "1659:zh",
+                "language": "zh",
+                "source": "这个疑问不止一次的出现在田歌的脑海之中了。",
+                "reference": "这个疑问不止一次的出现在田歌的脑海之中了。",
+                "generation": "",
+                "reference_pieces": 15,
+                "generation_pieces": 1,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "1659:en",
+                "language": "en",
+                "source": "The eyes of the Deinonychus glinted even in the dim light.",
+                "reference": "The eyes of the Deinonychus glinted even in the dim light.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 18,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2307:zh",
+                "language": "zh",
+                "source": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+                "reference": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+                "generation": ",,,,,,,,,,,,,",
+                "reference_pieces": 20,
+                "generation_pieces": 14,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2307:en",
+                "language": "en",
+                "source": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+                "reference": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+                "generation": ", the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 19,
+                "generation_pieces": 63,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2958:zh",
+                "language": "zh",
+                "source": "如果 CRC 数值不同,代表目前读取的文件数据与以前文件写入磁盘时的数据不同。",
+                "reference": "如果 CRC 数值不同,代表目前读取的文件数据与以前文件写入磁盘时的数据不同。",
+                "generation": ",,,,,,,,,,,",
+                "reference_pieces": 21,
+                "generation_pieces": 12,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2958:en",
+                "language": "en",
+                "source": "If the CRC values are different, then it is absolutely certain that the information written to the file is not the same as the information read.",
+                "reference": "If the CRC values are different, then it is absolutely certain that the information written to the file is not the same as the information read.",
+                "generation": ",,,,,,,,,,,,,,,,,,, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 29,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "3285:zh",
+                "language": "zh",
+                "source": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+                "reference": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+                "generation": ",.",
+                "reference_pieces": 37,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "3285:en",
+                "language": "en",
+                "source": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+                "reference": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 40,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "12295:zh",
+                "language": "zh",
+                "source": "弟子:有的学员长时间处于消病业的状态,始终停留在那一层次中上不去?",
+                "reference": "弟子:有的学员长时间处于消病业的状态,始终停留在那一层次中上不去?",
+                "generation": ".",
+                "reference_pieces": 22,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "12295:en",
+                "language": "en",
+                "source": "Question: Some students have been in the state of eliminating sickness karma for a long period of time.",
+                "reference": "Question: Some students have been in the state of eliminating sickness karma for a long period of time.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 23,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "16097:en",
+                "language": "en",
+                "source": "It is often referred to as a charitable donation from a trust that they have set up.",
+                "reference": "It is often referred to as a charitable donation from a trust that they have set up.",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 20,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "16773:en",
+                "language": "en",
+                "source": "Unbelievable price on Kubovka in Almaty (Kazakhstan) company Expochem.",
+                "reference": "Unbelievable price on Kubovka in Almaty (Kazakhstan) company Expochem.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 24,
+                "generation_pieces": 24,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18349:zh",
+                "language": "zh",
+                "source": "1. 参孙的经历:士14:5-9参孙跟他父母下亭拿去。 到了亭拿的葡萄园,见有一只少壮狮子向他吼叫。",
+                "reference": "1. 参孙的经历:士14:5-9参孙跟他父母下亭拿去。 到了亭拿的葡萄园,见有一只少壮狮子向他吼叫。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 36,
+                "generation_pieces": 52,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18349:en",
+                "language": "en",
+                "source": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and behold, a young lion roared against him.",
+                "reference": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and behold, a young lion roared against him.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 42,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18756:zh",
+                "language": "zh",
+                "source": "如果您使用我公司网站,并且(或者)向我公司或我公司的业务合作伙伴透露相关信息以加深我公司与您的业务联系,则表示您接受并同意本《隐私声明》中阐述的做法。",
+                "reference": "如果您使用我公司网站,并且(或者)向我公司或我公司的业务合作伙伴透露相关信息以加深我公司与您的业务联系,则表示您接受并同意本《隐私声明》中阐述的做法。",
+                "generation": ",",
+                "reference_pieces": 39,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "18756:en",
+                "language": "en",
+                "source": "By using our Products and Services and/or by disclosing information to us or our business partners in furtherance of our business relationships with you, you are accepting and agreeing to the practices described in this Privacy Statement.",
+                "reference": "By using our Products and Services and/or by disclosing information to us or our business partners in furtherance of our business relationships with you, you are accepting and agreeing to the practices described in this Privacy Statement.",
+                "generation": ", and,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 44,
+                "generation_pieces": 44,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "20895:zh",
+                "language": "zh",
+                "source": "酒店设有收费的(24 小时提供)从机场到酒店的班车,此外还提供免费自助停车。 参阅更多 沙滩",
+                "reference": "酒店设有收费的(24 小时提供)从机场到酒店的班车,此外还提供免费自助停车。 参阅更多 沙滩",
+                "generation": ",.",
+                "reference_pieces": 25,
+                "generation_pieces": 3,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "20895:en",
+                "language": "en",
+                "source": "A shuttle from the airport to the hotel is provided for a surcharge (available 24 hours), and free self parking is available onsite. Read more Beach",
+                "reference": "A shuttle from the airport to the hotel is provided for a surcharge (available 24 hours), and free self parking is available onsite. Read more Beach",
+                "generation": "The the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 30,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "24397:en",
+                "language": "en",
+                "source": "It's time to fight benefit sanctions - with or without PCS | libcom.",
+                "reference": "It's time to fight benefit sanctions - with or without PCS | libcom.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 19,
+                "generation_pieces": 36,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "24437:en",
+                "language": "en",
+                "source": "Use the Tab key to move through the rest of the values and factors.",
+                "reference": "Use the Tab key to move through the rest of the values and factors.",
+                "generation": "The, and,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 15,
+                "generation_pieces": 28,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "25290:en",
+                "language": "en",
+                "source": "Government Careers Content on this page requires a newer version of Adobe Flash Player.",
+                "reference": "Government Careers Content on this page requires a newer version of Adobe Flash Player.",
+                "generation": ",,,,,,,,,,",
+                "reference_pieces": 16,
+                "generation_pieces": 11,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "28528:zh",
+                "language": "zh",
+                "source": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+                "reference": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 60,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "28528:en",
+                "language": "en",
+                "source": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+                "reference": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 52,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "31288:zh",
+                "language": "zh",
+                "source": "快速查看 愿望清单 ALLSAINTS Kiara 豹纹弹力棉上衣",
+                "reference": "快速查看 愿望清单 ALLSAINTS Kiara 豹纹弹力棉上衣",
+                "generation": ",",
+                "reference_pieces": 16,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "31288:en",
+                "language": "en",
+                "source": "Quick view Wish list ALLSAINTS Kiara leopard print stretch-cotton top",
+                "reference": "Quick view Wish list ALLSAINTS Kiara leopard print stretch-cotton top",
+                "generation": "the the the the the the the",
+                "reference_pieces": 18,
+                "generation_pieces": 8,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "31506:zh",
+                "language": "zh",
+                "source": "虽然近年来精神疾病的污名化程度已不像过去那么严重,但在一百二十万名患有临床忧郁症的美国人里,不愿接受治疗的人仍占绝大多数。",
+                "reference": "虽然近年来精神疾病的污名化程度已不像过去那么严重,但在一百二十万名患有临床忧郁症的美国人里,不愿接受治疗的人仍占绝大多数。",
+                "generation": ",, the the the,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 44,
+                "generation_pieces": 48,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "31506:en",
+                "language": "en",
+                "source": "Although the stigma once associated with mental illness has receded in recent years, most of the 12 million Americans who have clinical depression still don't get treated for it, partly because many are too embarrassed to go to a psychologist.",
+                "reference": "Although the stigma once associated with mental illness has receded in recent years, most of the 12 million Americans who have clinical depression still don't get treated for it, partly because many are too embarrassed to go to a psychologist.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 53,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "32408:zh",
+                "language": "zh",
+                "source": "Aena 信息咨询区 若您在机场时想咨询停车事项,可以前往航站楼 2B 中的其中一个 Aena 机场信息咨询台(专门针对机场信息的咨询台)咨询。",
+                "reference": "Aena 信息咨询区 若您在机场时想咨询停车事项,可以前往航站楼 2B 中的其中一个 Aena 机场信息咨询台(专门针对机场信息的咨询台)咨询。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 39,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "32408:en",
+                "language": "en",
+                "source": "Aena Information Area If you have any queries regarding the parking whilst at the airport you can speak to one of the Aena airport information desks (information desks dealing solely with information about the airport) located in Terminal 2B.",
+                "reference": "Aena Information Area If you have any queries regarding the parking whilst at the airport you can speak to one of the Aena airport information desks (information desks dealing solely with information about the airport) located in Terminal 2B.",
+                "generation": "the the the the the the the the the the the the the the the",
+                "reference_pieces": 49,
+                "generation_pieces": 15,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "34080:zh",
+                "language": "zh",
+                "source": "请帮住我们,每天不要忘记感谢,因为您所作的,远远多于我们知道的。",
+                "reference": "请帮住我们,每天不要忘记感谢,因为您所作的,远远多于我们知道的。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 21,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              }
+            ]
+          }
+        },
+        "interventions": {
+          "wrong_sample": {
+            "nll": 9.215468579978237,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.05277475516866159,
+            "early_nll": 9.540107097400858,
+            "late_nll": 8.880785458390884,
+            "length_buckets": {
+              "16_32": {
+                "nll": 9.175940237788279,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.416310092859101,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.045382155585536,
+                "tokens": 388
+              }
+            },
+            "route": [
+              1.0326296262519463e-07,
+              0.00014014773478265852,
+              0.0024153420235961676,
+              0.9974443316459656
+            ]
+          },
+          "mirror": {
+            "nll": 9.136797385065288,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.06147986942328618,
+            "early_nll": 9.464098506162916,
+            "late_nll": 8.799369820441989,
+            "length_buckets": {
+              "16_32": {
+                "nll": 9.093059552008468,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.265737135740284,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.071944167933513,
+                "tokens": 388
+              }
+            },
+            "route": [
+              1.0268379924127657e-07,
+              0.0001422122586518526,
+              0.002431677421554923,
+              0.9974259734153748
+            ]
+          },
+          "encoder_reset": {
+            "nll": 10.502718222932536,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.008161044613710556,
+            "early_nll": 10.698839847936764,
+            "late_nll": 10.300525509323204,
+            "length_buckets": {
+              "16_32": {
+                "nll": 11.145639344238802,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.848649290802419,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.814878404754953,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.5805214643478394,
+              0.2174830287694931,
+              0.07877900451421738,
+              0.12321652472019196
+            ]
+          },
+          "wrong_sample_damage": 0.07867119491294972,
+          "mirror_damage": 0.0,
+          "encoder_reset_damage": 1.3659208378672485
+        },
+        "final_grad_norm": 0.5166575908660889,
+        "elapsed_sec": 7.263970613479614,
+        "checkpoint": "ara/s3-generation/evidence/s3_partial_state_protocol_transfer/smoke/PB/stage_b/checkpoint_stage_b.pt"
+      }
+    },
+    "SP": {
+      "stage_a": {
+        "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+        "stage": "A",
+        "arm": "SP",
+        "seed": 9501,
+        "updates": 20,
+        "scored_tokens": 18906,
+        "cut_histogram": {
+          "12": 46,
+          "6": 44,
+          "38": 4,
+          "14": 66,
+          "37": 4,
+          "34": 10,
+          "1": 65,
+          "9": 47,
+          "21": 21,
+          "15": 50,
+          "4": 58,
+          "28": 13,
+          "18": 33,
+          "24": 22,
+          "7": 48,
+          "26": 15,
+          "8": 59,
+          "2": 50,
+          "35": 8,
+          "5": 46,
+          "32": 11,
+          "13": 72,
+          "51": 2,
+          "41": 3,
+          "11": 60,
+          "17": 27,
+          "23": 22,
+          "3": 54,
+          "25": 22,
+          "19": 41,
+          "27": 13,
+          "33": 8,
+          "22": 24,
+          "20": 29,
+          "44": 3,
+          "16": 43,
+          "10": 55,
+          "29": 20,
+          "36": 5,
+          "48": 2,
+          "43": 3,
+          "53": 3,
+          "30": 9,
+          "42": 4,
+          "31": 10,
+          "50": 3,
+          "47": 4,
+          "40": 5,
+          "46": 3,
+          "52": 2,
+          "45": 3,
+          "39": 3,
+          "56": 1,
+          "61": 1,
+          "60": 1
+        },
+        "parameters": 16829833,
+        "trainable_parameters": 16829833,
+        "initial_state_sha256": "d6adea382f29bda67cc2d2e9769d5d8ec634de94fac5c7a8d678813a27449bc1",
+        "final_state_sha256": "b3cc25c030160aec97a805c590dac8c0b1ce6145daf2f0b1691385347454ccc3",
+        "final_grad_norm": 1.3462576866149902,
+        "metrics": {
+          "partial_nll": 8.546905517578125,
+          "full_nll": 8.577200889587402,
+          "all_blank_nll": 8.504606246948242,
+          "tokens": 820,
+          "route": [
+            8.938131941249594e-06,
+            0.0018504960462450981,
+            0.011992123909294605,
+            0.986148476600647
+          ]
+        },
+        "elapsed_sec": 5.75996732711792,
+        "checkpoint": "ara/s3-generation/evidence/s3_partial_state_protocol_transfer/smoke/SP/stage_a/checkpoint_stage_a.pt"
+      },
+      "stage_b": {
+        "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+        "stage": "B",
+        "arm": "SP",
+        "seed": 9501,
+        "updates": 20,
+        "scored_tokens": 37037,
+        "encoder_parameters": 4294150,
+        "decoder_parameters": 12535683,
+        "trainable_parameters": 12535683,
+        "decoder_initial_sha256": "90a03baa9fd1e25fb87e8bc88c0e9747ec750a6675ce5a497fc3b3966311a07d",
+        "decoder_final_sha256": "97fb6749d9758842c7cdc841dcf966b9277d4da52b9ddce13a3067ed02d747cf",
+        "raw_leaf_access": false,
+        "accessible_depth": 3,
+        "accessible_states": 15,
+        "physical_leaf_states": 64,
+        "learning_curve": {
+          "0": {
+            "nll": 13.02674442328618,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.0,
+            "early_nll": 12.98923164523044,
+            "late_nll": 13.065416738604972,
+            "length_buckets": {
+              "16_32": {
+                "nll": 12.753583014456668,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 13.089041548165662,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 13.604046221860905,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.8764185309410095,
+              0.09365365654230118,
+              0.018567679449915886,
+              0.01136015821248293
+            ]
+          }
+        },
+        "native": {
+          "nll": 9.080498928862895,
+          "tokens": 1838,
+          "teacher_token_accuracy": 0.056583242655059846,
+          "early_nll": 9.406449917939442,
+          "late_nll": 8.74446218922652,
+          "length_buckets": {
+            "16_32": {
+              "nll": 9.04031511304727,
+              "tokens": 937
+            },
+            "33_48": {
+              "nll": 9.200720060173763,
+              "tokens": 513
+            },
+            "49_64": {
+              "nll": 9.01858583430654,
+              "tokens": 388
+            }
+          },
+          "route": [
+            4.113449847409356e-07,
+            0.0001504752435721457,
+            0.003514837706461549,
+            0.9963341951370239
+          ],
+          "generation": {
+            "rows": 32,
+            "exact_rate": 0.0,
+            "nonempty_rate": 1.0,
+            "severe_repetition_rate": 0.71875,
+            "examples": [
+              {
+                "row_id": "146:zh",
+                "language": "zh",
+                "source": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+                "reference": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 16,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "146:en",
+                "language": "en",
+                "source": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+                "reference": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+                "generation": "the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 25,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "1659:zh",
+                "language": "zh",
+                "source": "这个疑问不止一次的出现在田歌的脑海之中了。",
+                "reference": "这个疑问不止一次的出现在田歌的脑海之中了。",
+                "generation": "",
+                "reference_pieces": 15,
+                "generation_pieces": 1,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "1659:en",
+                "language": "en",
+                "source": "The eyes of the Deinonychus glinted even in the dim light.",
+                "reference": "The eyes of the Deinonychus glinted even in the dim light.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 18,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2307:zh",
+                "language": "zh",
+                "source": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+                "reference": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+                "generation": ",,,,,,,,,,。",
+                "reference_pieces": 20,
+                "generation_pieces": 12,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2307:en",
+                "language": "en",
+                "source": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+                "reference": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+                "generation": "the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 19,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2958:zh",
+                "language": "zh",
+                "source": "如果 CRC 数值不同,代表目前读取的文件数据与以前文件写入磁盘时的数据不同。",
+                "reference": "如果 CRC 数值不同,代表目前读取的文件数据与以前文件写入磁盘时的数据不同。",
+                "generation": ",,,,,,,,,,",
+                "reference_pieces": 21,
+                "generation_pieces": 11,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2958:en",
+                "language": "en",
+                "source": "If the CRC values are different, then it is absolutely certain that the information written to the file is not the same as the information read.",
+                "reference": "If the CRC values are different, then it is absolutely certain that the information written to the file is not the same as the information read.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 29,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "3285:zh",
+                "language": "zh",
+                "source": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+                "reference": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+                "generation": ", and and.",
+                "reference_pieces": 37,
+                "generation_pieces": 4,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "3285:en",
+                "language": "en",
+                "source": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+                "reference": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,.",
+                "reference_pieces": 40,
+                "generation_pieces": 26,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "12295:zh",
+                "language": "zh",
+                "source": "弟子:有的学员长时间处于消病业的状态,始终停留在那一层次中上不去?",
+                "reference": "弟子:有的学员长时间处于消病业的状态,始终停留在那一层次中上不去?",
+                "generation": ",",
+                "reference_pieces": 22,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "12295:en",
+                "language": "en",
+                "source": "Question: Some students have been in the state of eliminating sickness karma for a long period of time.",
+                "reference": "Question: Some students have been in the state of eliminating sickness karma for a long period of time.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 23,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "16097:en",
+                "language": "en",
+                "source": "It is often referred to as a charitable donation from a trust that they have set up.",
+                "reference": "It is often referred to as a charitable donation from a trust that they have set up.",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 20,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "16773:en",
+                "language": "en",
+                "source": "Unbelievable price on Kubovka in Almaty (Kazakhstan) company Expochem.",
+                "reference": "Unbelievable price on Kubovka in Almaty (Kazakhstan) company Expochem.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 24,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18349:zh",
+                "language": "zh",
+                "source": "1. 参孙的经历:士14:5-9参孙跟他父母下亭拿去。 到了亭拿的葡萄园,见有一只少壮狮子向他吼叫。",
+                "reference": "1. 参孙的经历:士14:5-9参孙跟他父母下亭拿去。 到了亭拿的葡萄园,见有一只少壮狮子向他吼叫。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 36,
+                "generation_pieces": 27,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18349:en",
+                "language": "en",
+                "source": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and behold, a young lion roared against him.",
+                "reference": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and behold, a young lion roared against him.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 42,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18756:zh",
+                "language": "zh",
+                "source": "如果您使用我公司网站,并且(或者)向我公司或我公司的业务合作伙伴透露相关信息以加深我公司与您的业务联系,则表示您接受并同意本《隐私声明》中阐述的做法。",
+                "reference": "如果您使用我公司网站,并且(或者)向我公司或我公司的业务合作伙伴透露相关信息以加深我公司与您的业务联系,则表示您接受并同意本《隐私声明》中阐述的做法。",
+                "generation": ",",
+                "reference_pieces": 39,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "18756:en",
+                "language": "en",
+                "source": "By using our Products and Services and/or by disclosing information to us or our business partners in furtherance of our business relationships with you, you are accepting and agreeing to the practices described in this Privacy Statement.",
+                "reference": "By using our Products and Services and/or by disclosing information to us or our business partners in furtherance of our business relationships with you, you are accepting and agreeing to the practices described in this Privacy Statement.",
+                "generation": ", and,,,,,,,,,,,,,,,,,, the",
+                "reference_pieces": 44,
+                "generation_pieces": 22,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "20895:zh",
+                "language": "zh",
+                "source": "酒店设有收费的(24 小时提供)从机场到酒店的班车,此外还提供免费自助停车。 参阅更多 沙滩",
+                "reference": "酒店设有收费的(24 小时提供)从机场到酒店的班车,此外还提供免费自助停车。 参阅更多 沙滩",
+                "generation": "。",
+                "reference_pieces": 25,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "20895:en",
+                "language": "en",
+                "source": "A shuttle from the airport to the hotel is provided for a surcharge (available 24 hours), and free self parking is available onsite. Read more Beach",
+                "reference": "A shuttle from the airport to the hotel is provided for a surcharge (available 24 hours), and free self parking is available onsite. Read more Beach",
+                "generation": "The the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 30,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "24397:en",
+                "language": "en",
+                "source": "It's time to fight benefit sanctions - with or without PCS | libcom.",
+                "reference": "It's time to fight benefit sanctions - with or without PCS | libcom.",
+                "generation": ",,,,,,,,,,,,,,",
+                "reference_pieces": 19,
+                "generation_pieces": 15,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "24437:en",
+                "language": "en",
+                "source": "Use the Tab key to move through the rest of the values and factors.",
+                "reference": "Use the Tab key to move through the rest of the values and factors.",
+                "generation": "The, and, and, and, and, and, and, and, and, and, and, and, and, and, and",
+                "reference_pieces": 15,
+                "generation_pieces": 29,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "25290:en",
+                "language": "en",
+                "source": "Government Careers Content on this page requires a newer version of Adobe Flash Player.",
+                "reference": "Government Careers Content on this page requires a newer version of Adobe Flash Player.",
+                "generation": "The, and.",
+                "reference_pieces": 16,
+                "generation_pieces": 4,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "28528:zh",
+                "language": "zh",
+                "source": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+                "reference": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 60,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "28528:en",
+                "language": "en",
+                "source": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+                "reference": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 52,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "31288:zh",
+                "language": "zh",
+                "source": "快速查看 愿望清单 ALLSAINTS Kiara 豹纹弹力棉上衣",
+                "reference": "快速查看 愿望清单 ALLSAINTS Kiara 豹纹弹力棉上衣",
+                "generation": ",",
+                "reference_pieces": 16,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "31288:en",
+                "language": "en",
+                "source": "Quick view Wish list ALLSAINTS Kiara leopard print stretch-cotton top",
+                "reference": "Quick view Wish list ALLSAINTS Kiara leopard print stretch-cotton top",
+                "generation": "the the the the the the",
+                "reference_pieces": 18,
+                "generation_pieces": 7,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "31506:zh",
+                "language": "zh",
+                "source": "虽然近年来精神疾病的污名化程度已不像过去那么严重,但在一百二十万名患有临床忧郁症的美国人里,不愿接受治疗的人仍占绝大多数。",
+                "reference": "虽然近年来精神疾病的污名化程度已不像过去那么严重,但在一百二十万名患有临床忧郁症的美国人里,不愿接受治疗的人仍占绝大多数。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 44,
+                "generation_pieces": 47,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "31506:en",
+                "language": "en",
+                "source": "Although the stigma once associated with mental illness has receded in recent years, most of the 12 million Americans who have clinical depression still don't get treated for it, partly because many are too embarrassed to go to a psychologist.",
+                "reference": "Although the stigma once associated with mental illness has receded in recent years, most of the 12 million Americans who have clinical depression still don't get treated for it, partly because many are too embarrassed to go to a psychologist.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 53,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "32408:zh",
+                "language": "zh",
+                "source": "Aena 信息咨询区 若您在机场时想咨询停车事项,可以前往航站楼 2B 中的其中一个 Aena 机场信息咨询台(专门针对机场信息的咨询台)咨询。",
+                "reference": "Aena 信息咨询区 若您在机场时想咨询停车事项,可以前往航站楼 2B 中的其中一个 Aena 机场信息咨询台(专门针对机场信息的咨询台)咨询。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 39,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "32408:en",
+                "language": "en",
+                "source": "Aena Information Area If you have any queries regarding the parking whilst at the airport you can speak to one of the Aena airport information desks (information desks dealing solely with information about the airport) located in Terminal 2B.",
+                "reference": "Aena Information Area If you have any queries regarding the parking whilst at the airport you can speak to one of the Aena airport information desks (information desks dealing solely with information about the airport) located in Terminal 2B.",
+                "generation": "the the the the the",
+                "reference_pieces": 49,
+                "generation_pieces": 5,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "34080:zh",
+                "language": "zh",
+                "source": "请帮住我们,每天不要忘记感谢,因为您所作的,远远多于我们知道的。",
+                "reference": "请帮住我们,每天不要忘记感谢,因为您所作的,远远多于我们知道的。",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 21,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              }
+            ]
+          }
+        },
+        "interventions": {
+          "wrong_sample": {
+            "nll": 9.165477931175191,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.05005440696409141,
+            "early_nll": 9.488761681069132,
+            "late_nll": 8.832193111187845,
+            "length_buckets": {
+              "16_32": {
+                "nll": 9.124895948737764,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.367683931168525,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 8.996133941965004,
+                "tokens": 388
+              }
+            },
+            "route": [
+              4.130439776872663e-07,
+              0.00015019378042779863,
+              0.0035127648152410984,
+              0.9963365793228149
+            ]
+          },
+          "mirror": {
+            "nll": 9.080498928862895,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.056583242655059846,
+            "early_nll": 9.406449917939442,
+            "late_nll": 8.74446218922652,
+            "length_buckets": {
+              "16_32": {
+                "nll": 9.04031522704036,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.200720060173763,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.01858583430654,
+                "tokens": 388
+              }
+            },
+            "route": [
+              4.113449847409356e-07,
+              0.0001504752435721457,
+              0.003514837706461549,
+              0.9963341951370239
+            ]
+          },
+          "encoder_reset": {
+            "nll": 10.936282219124047,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.00544069640914037,
+            "early_nll": 11.059284565916398,
+            "late_nll": 10.809474274861879,
+            "length_buckets": {
+              "16_32": {
+                "nll": 11.777432013219551,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 10.110855846144768,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.996300923455621,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.6554118394851685,
+              0.17951349914073944,
+              0.0696052834391594,
+              0.0954694002866745
+            ]
+          },
+          "wrong_sample_damage": 0.08497900231229671,
+          "mirror_damage": 0.0,
+          "encoder_reset_damage": 1.8557832902611526
+        },
+        "final_grad_norm": 0.5151827931404114,
+        "elapsed_sec": 7.216105222702026,
+        "checkpoint": "ara/s3-generation/evidence/s3_partial_state_protocol_transfer/smoke/SP/stage_b/checkpoint_stage_b.pt"
+      }
+    },
+    "PF": {
+      "stage_a": {
+        "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+        "stage": "A",
+        "arm": "PF",
+        "seed": 9501,
+        "updates": 20,
+        "scored_tokens": 18906,
+        "cut_histogram": {
+          "12": 46,
+          "6": 44,
+          "38": 4,
+          "14": 66,
+          "37": 4,
+          "34": 10,
+          "1": 65,
+          "9": 47,
+          "21": 21,
+          "15": 50,
+          "4": 58,
+          "28": 13,
+          "18": 33,
+          "24": 22,
+          "7": 48,
+          "26": 15,
+          "8": 59,
+          "2": 50,
+          "35": 8,
+          "5": 46,
+          "32": 11,
+          "13": 72,
+          "51": 2,
+          "41": 3,
+          "11": 60,
+          "17": 27,
+          "23": 22,
+          "3": 54,
+          "25": 22,
+          "19": 41,
+          "27": 13,
+          "33": 8,
+          "22": 24,
+          "20": 29,
+          "44": 3,
+          "16": 43,
+          "10": 55,
+          "29": 20,
+          "36": 5,
+          "48": 2,
+          "43": 3,
+          "53": 3,
+          "30": 9,
+          "42": 4,
+          "31": 10,
+          "50": 3,
+          "47": 4,
+          "40": 5,
+          "46": 3,
+          "52": 2,
+          "45": 3,
+          "39": 3,
+          "56": 1,
+          "61": 1,
+          "60": 1
+        },
+        "parameters": 16829833,
+        "trainable_parameters": 16829833,
+        "initial_state_sha256": "d6adea382f29bda67cc2d2e9769d5d8ec634de94fac5c7a8d678813a27449bc1",
+        "final_state_sha256": "b430a100028a5287cd7a96302ab6afdb8da134fc038ae88759e49fe02ba6cc5e",
+        "final_grad_norm": 1.3742756843566895,
+        "metrics": {
+          "partial_nll": 8.525994300842285,
+          "full_nll": 8.470376968383789,
+          "all_blank_nll": 10.708438873291016,
+          "tokens": 820,
+          "route": [
+            0.15176236629486084,
+            0.16402949392795563,
+            0.16193655133247375,
+            0.5222716331481934
+          ]
+        },
+        "elapsed_sec": 5.758027076721191,
+        "checkpoint": "ara/s3-generation/evidence/s3_partial_state_protocol_transfer/smoke/PF/stage_a/checkpoint_stage_a.pt"
+      },
+      "stage_b": {
+        "claim": "S3-TREEHEAP-PARTIAL-STATE-PROTOCOL-C09",
+        "stage": "B",
+        "arm": "PF",
+        "seed": 9501,
+        "updates": 20,
+        "scored_tokens": 37037,
+        "encoder_parameters": 4294150,
+        "decoder_parameters": 12535683,
+        "trainable_parameters": 12535683,
+        "decoder_initial_sha256": "90a03baa9fd1e25fb87e8bc88c0e9747ec750a6675ce5a497fc3b3966311a07d",
+        "decoder_final_sha256": "68d1278a3845d22b776ff6a434664cfd310bf98e493edc16aba2a8bf82e03e3a",
+        "raw_leaf_access": false,
+        "accessible_depth": 3,
+        "accessible_states": 15,
+        "physical_leaf_states": 64,
+        "learning_curve": {
+          "0": {
+            "nll": 11.49989373639826,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.0,
+            "early_nll": 11.49736024584673,
+            "late_nll": 11.50250669026243,
+            "length_buckets": {
+              "16_32": {
+                "nll": 11.649853440715257,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 11.359813608388919,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 11.322957933563547,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.7660788297653198,
+              0.16738642752170563,
+              0.03866193816065788,
+              0.027872873470187187
+            ]
+          }
+        },
+        "native": {
+          "nll": 9.05767031930087,
+          "tokens": 1838,
+          "teacher_token_accuracy": 0.062023939064200215,
+          "early_nll": 9.35237054528403,
+          "late_nll": 8.753853375345304,
+          "length_buckets": {
+            "16_32": {
+              "nll": 8.955666207198528,
+              "tokens": 937
+            },
+            "33_48": {
+              "nll": 9.29368421766493,
+              "tokens": 513
+            },
+            "49_64": {
+              "nll": 8.99195767432144,
+              "tokens": 388
+            }
+          },
+          "route": [
+            0.00791569147258997,
+            0.17355647683143616,
+            0.26691514253616333,
+            0.5516127347946167
+          ],
+          "generation": {
+            "rows": 32,
+            "exact_rate": 0.0,
+            "nonempty_rate": 1.0,
+            "severe_repetition_rate": 0.65625,
+            "examples": [
+              {
+                "row_id": "146:zh",
+                "language": "zh",
+                "source": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+                "reference": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 16,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "146:en",
+                "language": "en",
+                "source": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+                "reference": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+                "generation": "The the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 25,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "1659:zh",
+                "language": "zh",
+                "source": "这个疑问不止一次的出现在田歌的脑海之中了。",
+                "reference": "这个疑问不止一次的出现在田歌的脑海之中了。",
+                "generation": "The",
+                "reference_pieces": 15,
+                "generation_pieces": 1,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "1659:en",
+                "language": "en",
+                "source": "The eyes of the Deinonychus glinted even in the dim light.",
+                "reference": "The eyes of the Deinonychus glinted even in the dim light.",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 18,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2307:zh",
+                "language": "zh",
+                "source": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+                "reference": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+                "generation": "The。",
+                "reference_pieces": 20,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "2307:en",
+                "language": "en",
+                "source": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+                "reference": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+                "generation": "The the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 19,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "2958:zh",
+                "language": "zh",
+                "source": "如果 CRC 数值不同,代表目前读取的文件数据与以前文件写入磁盘时的数据不同。",
+                "reference": "如果 CRC 数值不同,代表目前读取的文件数据与以前文件写入磁盘时的数据不同。",
+                "generation": "The",
+                "reference_pieces": 21,
+                "generation_pieces": 1,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "2958:en",
+                "language": "en",
+                "source": "If the CRC values are different, then it is absolutely certain that the information written to the file is not the same as the information read.",
+                "reference": "If the CRC values are different, then it is absolutely certain that the information written to the file is not the same as the information read.",
+                "generation": "The the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 29,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "3285:zh",
+                "language": "zh",
+                "source": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+                "reference": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+                "generation": "The. the. the. the. the.",
+                "reference_pieces": 37,
+                "generation_pieces": 10,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "3285:en",
+                "language": "en",
+                "source": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+                "reference": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+                "generation": ",,,,,,,,.",
+                "reference_pieces": 40,
+                "generation_pieces": 10,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "12295:zh",
+                "language": "zh",
+                "source": "弟子:有的学员长时间处于消病业的状态,始终停留在那一层次中上不去?",
+                "reference": "弟子:有的学员长时间处于消病业的状态,始终停留在那一层次中上不去?",
+                "generation": "The 。",
+                "reference_pieces": 22,
+                "generation_pieces": 3,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "12295:en",
+                "language": "en",
+                "source": "Question: Some students have been in the state of eliminating sickness karma for a long period of time.",
+                "reference": "Question: Some students have been in the state of eliminating sickness karma for a long period of time.",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 23,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "16097:en",
+                "language": "en",
+                "source": "It is often referred to as a charitable donation from a trust that they have set up.",
+                "reference": "It is often referred to as a charitable donation from a trust that they have set up.",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 20,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "16773:en",
+                "language": "en",
+                "source": "Unbelievable price on Kubovka in Almaty (Kazakhstan) company Expochem.",
+                "reference": "Unbelievable price on Kubovka in Almaty (Kazakhstan) company Expochem.",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 24,
+                "generation_pieces": 21,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18349:zh",
+                "language": "zh",
+                "source": "1. 参孙的经历:士14:5-9参孙跟他父母下亭拿去。 到了亭拿的葡萄园,见有一只少壮狮子向他吼叫。",
+                "reference": "1. 参孙的经历:士14:5-9参孙跟他父母下亭拿去。 到了亭拿的葡萄园,见有一只少壮狮子向他吼叫。",
+                "generation": ",,,,,,,,,,",
+                "reference_pieces": 36,
+                "generation_pieces": 11,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18349:en",
+                "language": "en",
+                "source": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and behold, a young lion roared against him.",
+                "reference": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and behold, a young lion roared against him.",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 42,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "18756:zh",
+                "language": "zh",
+                "source": "如果您使用我公司网站,并且(或者)向我公司或我公司的业务合作伙伴透露相关信息以加深我公司与您的业务联系,则表示您接受并同意本《隐私声明》中阐述的做法。",
+                "reference": "如果您使用我公司网站,并且(或者)向我公司或我公司的业务合作伙伴透露相关信息以加深我公司与您的业务联系,则表示您接受并同意本《隐私声明》中阐述的做法。",
+                "generation": ",,,",
+                "reference_pieces": 39,
+                "generation_pieces": 4,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "18756:en",
+                "language": "en",
+                "source": "By using our Products and Services and/or by disclosing information to us or our business partners in furtherance of our business relationships with you, you are accepting and agreeing to the practices described in this Privacy Statement.",
+                "reference": "By using our Products and Services and/or by disclosing information to us or our business partners in furtherance of our business relationships with you, you are accepting and agreeing to the practices described in this Privacy Statement.",
+                "generation": "The is,",
+                "reference_pieces": 44,
+                "generation_pieces": 3,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "20895:zh",
+                "language": "zh",
+                "source": "酒店设有收费的(24 小时提供)从机场到酒店的班车,此外还提供免费自助停车。 参阅更多 沙滩",
+                "reference": "酒店设有收费的(24 小时提供)从机场到酒店的班车,此外还提供免费自助停车。 参阅更多 沙滩",
+                "generation": "The。的,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 25,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "20895:en",
+                "language": "en",
+                "source": "A shuttle from the airport to the hotel is provided for a surcharge (available 24 hours), and free self parking is available onsite. Read more Beach",
+                "reference": "A shuttle from the airport to the hotel is provided for a surcharge (available 24 hours), and free self parking is available onsite. Read more Beach",
+                "generation": "The of the of the of the of the of the of the the of the the of the the of the the the of the the the of the the the of the the the the of the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 30,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "24397:en",
+                "language": "en",
+                "source": "It's time to fight benefit sanctions - with or without PCS | libcom.",
+                "reference": "It's time to fight benefit sanctions - with or without PCS | libcom.",
+                "generation": "The,,,,,,,",
+                "reference_pieces": 19,
+                "generation_pieces": 8,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "24437:en",
+                "language": "en",
+                "source": "Use the Tab key to move through the rest of the values and factors.",
+                "reference": "Use the Tab key to move through the rest of the values and factors.",
+                "generation": "The the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 15,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "25290:en",
+                "language": "en",
+                "source": "Government Careers Content on this page requires a newer version of Adobe Flash Player.",
+                "reference": "Government Careers Content on this page requires a newer version of Adobe Flash Player.",
+                "generation": "The on.",
+                "reference_pieces": 16,
+                "generation_pieces": 3,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "28528:zh",
+                "language": "zh",
+                "source": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+                "reference": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.",
+                "reference_pieces": 60,
+                "generation_pieces": 44,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "28528:en",
+                "language": "en",
+                "source": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+                "reference": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+                "generation": ".......",
+                "reference_pieces": 52,
+                "generation_pieces": 7,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "31288:zh",
+                "language": "zh",
+                "source": "快速查看 愿望清单 ALLSAINTS Kiara 豹纹弹力棉上衣",
+                "reference": "快速查看 愿望清单 ALLSAINTS Kiara 豹纹弹力棉上衣",
+                "generation": "The",
+                "reference_pieces": 16,
+                "generation_pieces": 1,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "31288:en",
+                "language": "en",
+                "source": "Quick view Wish list ALLSAINTS Kiara leopard print stretch-cotton top",
+                "reference": "Quick view Wish list ALLSAINTS Kiara leopard print stretch-cotton top",
+                "generation": "The.",
+                "reference_pieces": 18,
+                "generation_pieces": 2,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "31506:zh",
+                "language": "zh",
+                "source": "虽然近年来精神疾病的污名化程度已不像过去那么严重,但在一百二十万名患有临床忧郁症的美国人里,不愿接受治疗的人仍占绝大多数。",
+                "reference": "虽然近年来精神疾病的污名化程度已不像过去那么严重,但在一百二十万名患有临床忧郁症的美国人里,不愿接受治疗的人仍占绝大多数。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 44,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "31506:en",
+                "language": "en",
+                "source": "Although the stigma once associated with mental illness has receded in recent years, most of the 12 million Americans who have clinical depression still don't get treated for it, partly because many are too embarrassed to go to a psychologist.",
+                "reference": "Although the stigma once associated with mental illness has receded in recent years, most of the 12 million Americans who have clinical depression still don't get treated for it, partly because many are too embarrassed to go to a psychologist.",
+                "generation": ",,.",
+                "reference_pieces": 53,
+                "generation_pieces": 3,
+                "exact": false,
+                "severe_repetition": false
+              },
+              {
+                "row_id": "32408:zh",
+                "language": "zh",
+                "source": "Aena 信息咨询区 若您在机场时想咨询停车事项,可以前往航站楼 2B 中的其中一个 Aena 机场信息咨询台(专门针对机场信息的咨询台)咨询。",
+                "reference": "Aena 信息咨询区 若您在机场时想咨询停车事项,可以前往航站楼 2B 中的其中一个 Aena 机场信息咨询台(专门针对机场信息的咨询台)咨询。",
+                "generation": ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 39,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "32408:en",
+                "language": "en",
+                "source": "Aena Information Area If you have any queries regarding the parking whilst at the airport you can speak to one of the Aena airport information desks (information desks dealing solely with information about the airport) located in Terminal 2B.",
+                "reference": "Aena Information Area If you have any queries regarding the parking whilst at the airport you can speak to one of the Aena airport information desks (information desks dealing solely with information about the airport) located in Terminal 2B.",
+                "generation": "the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+                "reference_pieces": 49,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              },
+              {
+                "row_id": "34080:zh",
+                "language": "zh",
+                "source": "请帮住我们,每天不要忘记感谢,因为您所作的,远远多于我们知道的。",
+                "reference": "请帮住我们,每天不要忘记感谢,因为您所作的,远远多于我们知道的。",
+                "generation": "The,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+                "reference_pieces": 21,
+                "generation_pieces": 64,
+                "exact": false,
+                "severe_repetition": true
+              }
+            ]
+          }
+        },
+        "interventions": {
+          "wrong_sample": {
+            "nll": 9.28154541281284,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.04352557127312296,
+            "early_nll": 9.597801740018756,
+            "late_nll": 8.955504359461326,
+            "length_buckets": {
+              "16_32": {
+                "nll": 9.235958486127497,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.533651489495766,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.058310754520377,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.007916148751974106,
+              0.17357902228832245,
+              0.26695701479911804,
+              0.5515478253364563
+            ]
+          },
+          "mirror": {
+            "nll": 9.05767031930087,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.062023939064200215,
+            "early_nll": 9.35237054528403,
+            "late_nll": 8.753853375345304,
+            "length_buckets": {
+              "16_32": {
+                "nll": 8.955666231625617,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.29368421766493,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 8.991957752974992,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.00791569147258997,
+              0.17355647683143616,
+              0.26691511273384094,
+              0.5516127347946167
+            ]
+          },
+          "encoder_reset": {
+            "nll": 9.343607606773666,
+            "tokens": 1838,
+            "teacher_token_accuracy": 0.032100108813928184,
+            "early_nll": 9.52369707931404,
+            "late_nll": 9.157946305248618,
+            "length_buckets": {
+              "16_32": {
+                "nll": 9.287266343482148,
+                "tokens": 937
+              },
+              "33_48": {
+                "nll": 9.4324065983644,
+                "tokens": 513
+              },
+              "49_64": {
+                "nll": 9.362262843810406,
+                "tokens": 388
+              }
+            },
+            "route": [
+              0.0408933162689209,
+              0.43157246708869934,
+              0.3036937713623047,
+              0.22384044528007507
+            ]
+          },
+          "wrong_sample_damage": 0.22387509351196933,
+          "mirror_damage": 0.0,
+          "encoder_reset_damage": 0.28593728747279634
+        },
+        "final_grad_norm": 0.8749805092811584,
+        "elapsed_sec": 7.026730060577393,
+        "checkpoint": "ara/s3-generation/evidence/s3_partial_state_protocol_transfer/smoke/PF/stage_b/checkpoint_stage_b.pt"
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "claim": "S1-F-SEQUENCE-HANDOFF-P13-C01",
+  "status": "supported",
+  "boundary": "Authentic frozen A13 probability-residual F direct sequence handoff; no learned READ, Decoder, translation, or free generation.",
+  "config": {
+    "checkpoint": "ara/s1-echo/evidence/s1_probability_residual_embedding_checkpoint_a13/formal/depth_5_seed20260928/embedding_checkpoint.pt",
+    "data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "out": "ara/s1-echo/evidence/s1_probability_residual_f_sequence_handoff_p13/smoke_seed20260928",
+    "max_lines": 200000,
+    "test_mod": 10,
+    "max_sentence_tokens": 96,
+    "max_events": 30000,
+    "seed": 20260928
+  },
+  "material": {
+    "checkpoint_sha256": "b8beca72cbc5d1e1bc2084f08216e1cc97a3146b25f8021001954a93f6c29f5b",
+    "spm_sha256": "9956eff597852f8c684c4ad23243d15889da6a9b138f8fd025570147324cc731",
+    "depth": 5,
+    "leaves": 32,
+    "target_tokens": 512,
+    "context_tokens": 1024,
+    "sealed_events": 30000,
+    "unseen_exact_events": 6851,
+    "unique_train_trigrams": 99333
+  },
+  "audits": {
+    "path_residual_closure_max_abs": 1.3877787807814457e-17,
+    "fold_normalization_max_abs": 4.440892098500626e-16,
+    "reverse_pair_probability_max_abs": 0.0
+  },
+  "arms": {
+    "f_leaf": {
+      "overall": {
+        "events": 30000,
+        "nll": 4.812742082212359,
+        "ppl": 123.06861953501226,
+        "top1": 0.12796667218208313
+      },
+      "unseen_exact": {
+        "events": 6851,
+        "nll": 5.651528142253692,
+        "ppl": 284.72623573574003,
+        "top1": 0.03824259340763092
+      },
+      "seen_exact": {
+        "events": 23149,
+        "nll": 4.5645014110238336,
+        "ppl": 96.01471020429246,
+        "top1": 0.15452072024345398
+      }
+    },
+    "exact_profile": {
+      "overall": {
+        "events": 30000,
+        "nll": 4.396640058608095,
+        "ppl": 81.17765776327053,
+        "top1": 0.15543332695960999
+      },
+      "unseen_exact": {
+        "events": 6851,
+        "nll": 5.515420114273484,
+        "ppl": 248.49435134529566,
+        "top1": 0.046270616352558136
+      },
+      "seen_exact": {
+        "events": 23149,
+        "nll": 4.065534517921087,
+        "ppl": 58.29606048522724,
+        "top1": 0.187740296125412
+      }
+    },
+    "permuted_f_leaf": {
+      "overall": {
+        "events": 30000,
+        "nll": 5.5926589209522195,
+        "ppl": 268.4484548287004,
+        "top1": 0.09279999881982803
+      },
+      "unseen_exact": {
+        "events": 6851,
+        "nll": 6.026344349770381,
+        "ppl": 414.19809501942575,
+        "top1": 0.03882644698023796
+      },
+      "seen_exact": {
+        "events": 23149,
+        "nll": 5.464308716933331,
+        "ppl": 236.11257805299545,
+        "top1": 0.1087735965847969
+      }
+    },
+    "unigram": {
+      "overall": {
+        "events": 30000,
+        "nll": 5.108502192916386,
+        "ppl": 165.4223983845039,
+        "top1": 0.09493333101272583
+      },
+      "unseen_exact": {
+        "events": 6851,
+        "nll": 5.772169760900162,
+        "ppl": 321.23397795645343,
+        "top1": 0.039264339953660965
+      },
+      "seen_exact": {
+        "events": 23149,
+        "nll": 4.912088243793018,
+        "ppl": 135.92295852527417,
+        "top1": 0.11140870302915573
+      }
+    },
+    "shuffle_first": {
+      "overall": {
+        "events": 30000,
+        "nll": 4.968105491888413,
+        "ppl": 143.75428556920536,
+        "top1": 0.10253333300352097
+      },
+      "unseen_exact": {
+        "events": 6851,
+        "nll": 5.718976611180455,
+        "ppl": 304.5930462805018,
+        "top1": 0.0394103042781353
+      },
+      "seen_exact": {
+        "events": 23149,
+        "nll": 4.745883450406286,
+        "ppl": 115.10945408973845,
+        "top1": 0.12121473997831345
+      }
+    }
+  },
+  "gates": {
+    "P0_finite": true,
+    "P1_events_ge_1000_unseen_ge_500": true,
+    "P2_path_residual_closure_le_1e_6": true,
+    "P3_fold_normalization_le_1e_6": true,
+    "P4_reverse_pair_delta_le_1e_7": true,
+    "P5_beats_permuted_by_0_005": true,
+    "P6_beats_unigram_by_0_005": true,
+    "P7_shuffle_first_damage_ge_0_005": true
+  }
+}

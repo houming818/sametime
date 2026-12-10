@@ -1,0 +1,157 @@
+{
+  "claim": "S3-QK-FALLING-EMBEDDING-TRANSFER-A01",
+  "steps": 25000,
+  "results": {
+    "ordinary": {
+      "test": {
+        "nll": 5.889066445263294,
+        "ppl": 361.068050194964,
+        "tokens": 22228,
+        "route_depth_mass": [
+          0.4935482144355774,
+          0.9052094221115112,
+          1.4260027408599854,
+          1.981906771659851,
+          2.5223748683929443
+        ]
+      },
+      "generation": {
+        "nll": 6.113239284299049,
+        "ppl": 451.79985554381625,
+        "tokens": 2839,
+        "route_depth_mass": [
+          0.5075490474700928,
+          0.9261296987533569,
+          1.4553050994873047,
+          2.0077240467071533,
+          2.548837184906006
+        ],
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 2.1394291379634787
+      },
+      "interventions": {
+        "source_shuffle": {
+          "nll": 7.780475006185892,
+          "damage": 1.8914085609225975
+        },
+        "path_zero": {
+          "nll": 6.1469971713604465,
+          "damage": 0.2579307260971522
+        },
+        "uniform": {
+          "nll": 6.659396457311724,
+          "damage": 0.7703300120484293
+        }
+      },
+      "repetition": {
+        "repeated_token_fraction": 0.45213379469434833,
+        "adjacent_repeat_fraction": 0.12050141528507885,
+        "nonempty_sequences": 128
+      }
+    },
+    "falling": {
+      "test": {
+        "nll": 5.95369585499567,
+        "ppl": 385.1742598976683,
+        "tokens": 22228,
+        "route_depth_mass": [
+          0.47314393520355225,
+          0.8784490823745728,
+          1.377687931060791,
+          1.9186692237854004,
+          2.469721794128418
+        ]
+      },
+      "generation": {
+        "nll": 6.172206253852589,
+        "ppl": 479.2422706832653,
+        "tokens": 2839,
+        "route_depth_mass": [
+          0.4872888922691345,
+          0.903044581413269,
+          1.4149678945541382,
+          1.9561817646026611,
+          2.511420488357544
+        ],
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 1.556543738634971
+      },
+      "interventions": {
+        "source_shuffle": {
+          "nll": 8.531135640085141,
+          "damage": 2.5774397850894717
+        },
+        "path_zero": {
+          "nll": 6.183495711525159,
+          "damage": 0.22979985652948987
+        },
+        "uniform": {
+          "nll": 6.654313679712806,
+          "damage": 0.7006178247171366
+        }
+      },
+      "repetition": {
+        "repeated_token_fraction": 0.45020362828582006,
+        "adjacent_repeat_fraction": 0.05130198212203654,
+        "nonempty_sequences": 128
+      }
+    },
+    "random_tree": {
+      "test": {
+        "nll": 5.932500982361773,
+        "ppl": 377.09644701729087,
+        "tokens": 22228,
+        "route_depth_mass": [
+          0.4803416430950165,
+          0.8790769577026367,
+          1.3739901781082153,
+          1.9118036031723022,
+          2.4684548377990723
+        ]
+      },
+      "generation": {
+        "nll": 6.173316625022014,
+        "ppl": 479.77470302786054,
+        "tokens": 2839,
+        "route_depth_mass": [
+          0.4930676221847534,
+          0.9022372961044312,
+          1.4110759496688843,
+          1.9453136920928955,
+          2.5061662197113037
+        ],
+        "exact": 0.0,
+        "nonempty": 1.0,
+        "token_bleu4": 1.756398185333273
+      },
+      "interventions": {
+        "source_shuffle": {
+          "nll": 8.482086439752226,
+          "damage": 2.549585457390453
+        },
+        "path_zero": {
+          "nll": 6.171048295997728,
+          "damage": 0.23854731363595505
+        },
+        "uniform": {
+          "nll": 6.605082439307967,
+          "damage": 0.6725814569461939
+        }
+      },
+      "repetition": {
+        "repeated_token_fraction": 0.4352720450281426,
+        "adjacent_repeat_fraction": 0.0910524241229799,
+        "nonempty_sequences": 128
+      }
+    }
+  },
+  "reload": {
+    "ordinary": 0.0,
+    "falling": 0.0,
+    "random_tree": 0.0
+  },
+  "seconds": 25102.736926078796,
+  "boundary": "single-seed transfer; not STOP, not learned discrete tree, not energy superiority"
+}

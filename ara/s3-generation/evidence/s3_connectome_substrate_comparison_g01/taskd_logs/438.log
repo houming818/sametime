@@ -1,0 +1,68 @@
+=== taskd run 438 2026-09-13T15:46:26Z ===
+=== cwd=/home/nio/log/holds/SameTime ===
+=== cmd=["bash", "ara/s3-generation/src/run_connectome_substrate_g01.sh"] ===
+already verified: /home/nio/datasets/wheels/pyarrow-20.0.0-cp310-manylinux2014-x86_64.whl
+pyarrow 20.0.0
+NVIDIA GeForce RTX 3090, 270.00 W, 40, 24576 MiB, 1 MiB
+/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_connectome_substrate_comparison_g01.py:307: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.matrix = torch.sparse_coo_tensor(indices, values, coo.shape).coalesce().to(self.device)
+{
+  "claim": "S3-CONNECTOME-SUBSTRATE-COMPARISON-G01",
+  "elapsed_seconds": 1.218517780303955,
+  "delay0_token_accuracy": {
+    "fly": 0.07211538404226303,
+    "rewired": 0.07211538404226303,
+    "treeheap": 0.07211538404226303,
+    "direct": 0.06730769574642181
+  },
+  "delay8_token_accuracy": {
+    "fly": 0.03846153989434242,
+    "rewired": 0.004807692486792803,
+    "treeheap": 0.03846153989434242,
+    "direct": 0.06730769574642181
+  },
+  "causality_drop": {
+    "fly": 0.062499999068677425,
+    "rewired": 0.05288461409509182,
+    "treeheap": 0.062499999068677425,
+    "direct": 0.0480769257992506
+  },
+  "repeat_monotonic": {
+    "fly": false,
+    "rewired": true,
+    "treeheap": false,
+    "direct": false
+  }
+}
+/home/nio/log/holds/SameTime/ara/s3-generation/src/s3_connectome_substrate_comparison_g01.py:307: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.matrix = torch.sparse_coo_tensor(indices, values, coo.shape).coalesce().to(self.device)
+{
+  "claim": "S3-CONNECTOME-SUBSTRATE-COMPARISON-G01",
+  "elapsed_seconds": 2.9008777141571045,
+  "delay0_token_accuracy": {
+    "fly": 0.21097561717033386,
+    "rewired": 0.04817073047161102,
+    "treeheap": 0.2542682886123657,
+    "direct": 0.8530488014221191
+  },
+  "delay8_token_accuracy": {
+    "fly": 0.12743902206420898,
+    "rewired": 0.021341463550925255,
+    "treeheap": 0.2567073106765747,
+    "direct": 0.8530488014221191
+  },
+  "causality_drop": {
+    "fly": 0.201829276047647,
+    "rewired": 0.034756096079945564,
+    "treeheap": 0.24085365422070026,
+    "direct": 0.8390244115144014
+  },
+  "repeat_monotonic": {
+    "fly": false,
+    "rewired": false,
+    "treeheap": false,
+    "direct": false
+  }
+}
+NVIDIA GeForce RTX 3090, 270.00 W, 60, 24576 MiB, 1 MiB
+=== status=done exit=0 elapsed=28.6s 2026-09-13T15:46:54Z ===

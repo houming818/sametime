@@ -1,0 +1,347 @@
+{
+  "claim": "S1-PAIR-ONE-SHOT-P04-C01",
+  "boundary": "One categorical measurement over an ordered-pair codebook; no autoregressive second token and no unseen-class claim.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_one_shot_pair_measurement_p04/paired_r1_seed20260926",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "build_records": 500,
+    "eval_records": 100,
+    "test_mod": 20,
+    "max_chars": 1000,
+    "target_budget": 512,
+    "context_budget": 128,
+    "context_window": 3,
+    "pair_distance": 3,
+    "max_build_pairs": 20000,
+    "max_eval_pairs": 10000,
+    "leaves": 32,
+    "seed_tokens": 64,
+    "split_iters": 4,
+    "alpha": 0.05,
+    "channel_alpha": 0.0001,
+    "residual_clip": 8.0,
+    "beta": 8.0,
+    "pair_classes": 256,
+    "min_pair_count": 4,
+    "steps": 400,
+    "batch_size": 512,
+    "learning_rate": 0.01,
+    "seed": 20260926,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "vocabulary": {
+      "records": 500,
+      "tokens": 203535,
+      "unique_tokens": 29409,
+      "top_tokens": [
+        [
+          "，",
+          14918
+        ],
+        [
+          "的",
+          8695
+        ],
+        [
+          "。",
+          5809
+        ],
+        [
+          "、",
+          3284
+        ],
+        [
+          "了",
+          1955
+        ],
+        [
+          "在",
+          1886
+        ],
+        [
+          "是",
+          1803
+        ],
+        [
+          "“",
+          1568
+        ],
+        [
+          "”",
+          1543
+        ],
+        [
+          "一",
+          1197
+        ],
+        [
+          "和",
+          1172
+        ],
+        [
+          "有",
+          984
+        ],
+        [
+          "不",
+          953
+        ],
+        [
+          "：",
+          874
+        ],
+        [
+          "也",
+          750
+        ],
+        [
+          "就",
+          632
+        ],
+        [
+          "为",
+          611
+        ],
+        [
+          "我",
+          591
+        ],
+        [
+          "与",
+          566
+        ],
+        [
+          ".",
+          562
+        ]
+      ]
+    },
+    "build_pair_occurrences": 20000,
+    "build_pair_types": 10028,
+    "registered_pair_classes": 256,
+    "read_train_occurrences": 4863,
+    "heldout_registered_occurrences": 2401,
+    "heldout_total_pair_occurrences": 10000,
+    "parsed_records": 34,
+    "measurement_dimension": 288
+  },
+  "one_shot_joint_read": {
+    "exact_top1": 0.5147855281829834,
+    "exact_top5": 0.8912952936276551,
+    "left_token_accuracy": 0.5985006247396918,
+    "right_token_accuracy": 0.6126613910870471
+  },
+  "paired_background_effect": {
+    "seed_background": {
+      "exact_top1": 0.5197834372520447,
+      "exact_top5": 0.9025406080799667,
+      "left_token_accuracy": 0.599750104123282,
+      "right_token_accuracy": 0.6164098292378176
+    },
+    "final_background": {
+      "exact_top1": 0.5147855281829834,
+      "exact_top5": 0.8912952936276551,
+      "left_token_accuracy": 0.5985006247396918,
+      "right_token_accuracy": 0.6126613910870471
+    },
+    "exact_top1_delta": -0.004997909069061279,
+    "exact_top5_delta": -0.011245314452311583,
+    "left_token_accuracy_delta": -0.001249479383590213,
+    "right_token_accuracy_delta": -0.0037484381507705278
+  },
+  "controls": {
+    "seed_background_joint_read": {
+      "exact_top1": 0.5197834372520447,
+      "exact_top5": 0.9025406080799667,
+      "left_token_accuracy": 0.599750104123282,
+      "right_token_accuracy": 0.6164098292378176
+    },
+    "most_frequent_pair": {
+      "exact_top1": 0.07746772468090057,
+      "left_token_accuracy": 0.16826322365680965,
+      "right_token_accuracy": 0.28779675135360266
+    },
+    "hard_leaf_codebook": {
+      "exact_top1": 0.17034569382667542,
+      "left_token_accuracy": 0.4277384423157018,
+      "right_token_accuracy": 0.33527696793002915
+    },
+    "route_only_linear": {
+      "exact_top1": 0.1207830086350441,
+      "exact_top5": 0.24406497292794668,
+      "left_token_accuracy": 0.22948771345272803,
+      "right_token_accuracy": 0.34110787172011664
+    },
+    "shuffled_hidden_linear": {
+      "exact_top1": 0.07746772468090057,
+      "exact_top5": 0.21282798833819241,
+      "left_token_accuracy": 0.16826322365680965,
+      "right_token_accuracy": 0.28779675135360266
+    }
+  },
+  "training_trace": {
+    "seed_background": [
+      {
+        "step": 0,
+        "loss": 5.544802188873291
+      },
+      {
+        "step": 50,
+        "loss": 4.912289619445801
+      },
+      {
+        "step": 100,
+        "loss": 4.5276384353637695
+      },
+      {
+        "step": 150,
+        "loss": 4.161617279052734
+      },
+      {
+        "step": 200,
+        "loss": 3.826106071472168
+      },
+      {
+        "step": 250,
+        "loss": 3.5693438053131104
+      },
+      {
+        "step": 300,
+        "loss": 3.225052833557129
+      },
+      {
+        "step": 350,
+        "loss": 3.0365898609161377
+      },
+      {
+        "step": 400,
+        "loss": 2.748455762863159
+      }
+    ],
+    "full": [
+      {
+        "step": 0,
+        "loss": 5.544777870178223
+      },
+      {
+        "step": 50,
+        "loss": 4.912858009338379
+      },
+      {
+        "step": 100,
+        "loss": 4.526749610900879
+      },
+      {
+        "step": 150,
+        "loss": 4.165465354919434
+      },
+      {
+        "step": 200,
+        "loss": 3.83187198638916
+      },
+      {
+        "step": 250,
+        "loss": 3.5787081718444824
+      },
+      {
+        "step": 300,
+        "loss": 3.2326292991638184
+      },
+      {
+        "step": 350,
+        "loss": 3.0566701889038086
+      },
+      {
+        "step": 400,
+        "loss": 2.767354726791382
+      }
+    ],
+    "route_only": [
+      {
+        "step": 0,
+        "loss": 5.55128812789917
+      },
+      {
+        "step": 50,
+        "loss": 5.246125221252441
+      },
+      {
+        "step": 100,
+        "loss": 5.146875858306885
+      },
+      {
+        "step": 150,
+        "loss": 5.0655035972595215
+      },
+      {
+        "step": 200,
+        "loss": 5.00113582611084
+      },
+      {
+        "step": 250,
+        "loss": 4.976438999176025
+      },
+      {
+        "step": 300,
+        "loss": 4.868038177490234
+      },
+      {
+        "step": 350,
+        "loss": 4.903085708618164
+      },
+      {
+        "step": 400,
+        "loss": 4.853229522705078
+      }
+    ],
+    "shuffled": [
+      {
+        "step": 0,
+        "loss": 5.542339324951172
+      },
+      {
+        "step": 50,
+        "loss": 5.239688396453857
+      },
+      {
+        "step": 100,
+        "loss": 5.176568508148193
+      },
+      {
+        "step": 150,
+        "loss": 5.067052841186523
+      },
+      {
+        "step": 200,
+        "loss": 5.086684226989746
+      },
+      {
+        "step": 250,
+        "loss": 5.0475568771362305
+      },
+      {
+        "step": 300,
+        "loss": 5.020368576049805
+      },
+      {
+        "step": 350,
+        "loss": 4.986492156982422
+      },
+      {
+        "step": 400,
+        "loss": 4.9390339851379395
+      }
+    ]
+  },
+  "gates": {
+    "finite": true,
+    "eval_rows_ge_100": true,
+    "final_exact_top1_gt_seed_background": false,
+    "full_exact_top1_gt_all_controls": false
+  },
+  "claim_supported": false,
+  "elapsed_seconds": 124.52079343795776
+}

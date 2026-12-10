@@ -1,0 +1,491 @@
+{
+  "claim": "S1-TREEHEAP-ROUTE-TRIGRAM-P07-C01",
+  "status": "not_supported",
+  "boundary": "Shared TreeHeap route compression of sequential token traces; no pair token and no Decoder.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_treeheap_route_trigram_generalization_p07/formal_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "train_records": 3000,
+    "dev_records": 300,
+    "test_records": 300,
+    "split_mod": 20,
+    "max_chars": 1000,
+    "vocab_size": 512,
+    "context_budget": 128,
+    "context_window": 3,
+    "max_train_events": 200000,
+    "max_dev_events": 50000,
+    "max_test_events": 50000,
+    "leaves": 32,
+    "depths": "2,3,4,5",
+    "seed_tokens": 64,
+    "split_iters": 4,
+    "channel_alpha": 0.0001,
+    "profile_alpha": 0.1,
+    "beta": 8.0,
+    "ngram_alpha": 0.1,
+    "tau2": 100.0,
+    "tau3": 100.0,
+    "tau_grid": "0.1,0.3,1,3,10,30,100,300,1000",
+    "batch_size": 2048,
+    "seed": 20260928,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 3000,
+        "source_line_sha256": "30bc74778824fc59401e970d7908314fd7c0d9d01333da4f8f0b355fee65fce6",
+        "tokens": 1229135
+      },
+      "dev": {
+        "documents": 300,
+        "source_line_sha256": "d21f8295ac9c64ba4e7dd6742f5fdb0a736ba5c4cf0fcf42af328e0bc4b85fd6",
+        "tokens": 117254
+      },
+      "test": {
+        "documents": 300,
+        "source_line_sha256": "e4a07b7e7fd6de2ee27566c5fb8edd07dfd76c31dfaeabe521c1be1fc555c410",
+        "tokens": 124993
+      }
+    },
+    "vocabulary_size": 512,
+    "context_size": 128,
+    "train_events": 163025,
+    "dev_events": 14750,
+    "test_events": 15980,
+    "test_unseen_exact": 7966,
+    "tree_root_mass": 512.0,
+    "leaf_utilization": 0.40625
+  },
+  "selected_soft_arm": "soft_d5",
+  "results": {
+    "soft_d2": {
+      "tau": 1000.0,
+      "overall": {
+        "events": 15980,
+        "nll": 5.081705570220947,
+        "top1": 0.08360450563204005
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.620389461517334,
+        "top1": 0.03954305799648506
+      },
+      "seen_exact": {
+        "events": 8014,
+        "nll": 4.546248912811279,
+        "top1": 0.12740204641876715
+      },
+      "dev_tuning": [
+        {
+          "tau": 0.1,
+          "unseen_nll": 5.809206485748291,
+          "overall_nll": 5.360985279083252
+        },
+        {
+          "tau": 0.3,
+          "unseen_nll": 5.80912971496582,
+          "overall_nll": 5.360857009887695
+        },
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.80886173248291,
+          "overall_nll": 5.360412120819092
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.808099746704102,
+          "overall_nll": 5.35914945602417
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.805484294891357,
+          "overall_nll": 5.354836940765381
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.79838228225708,
+          "overall_nll": 5.343286037445068
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.776463031768799,
+          "overall_nll": 5.308692932128906
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.727147102355957,
+          "overall_nll": 5.2339043617248535
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.614287376403809,
+          "overall_nll": 5.068542003631592
+        }
+      ]
+    },
+    "soft_d3": {
+      "tau": 1000.0,
+      "overall": {
+        "events": 15980,
+        "nll": 4.855550765991211,
+        "top1": 0.09612015018773466
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.463444232940674,
+        "top1": 0.044940999246798896
+      },
+      "seen_exact": {
+        "events": 8014,
+        "nll": 4.251298427581787,
+        "top1": 0.14699276266533567
+      },
+      "dev_tuning": [
+        {
+          "tau": 0.1,
+          "unseen_nll": 5.810109615325928,
+          "overall_nll": 5.359710216522217
+        },
+        {
+          "tau": 0.3,
+          "unseen_nll": 5.80987548828125,
+          "overall_nll": 5.359321594238281
+        },
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.809058666229248,
+          "overall_nll": 5.35797119140625
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.806769847869873,
+          "overall_nll": 5.3542094230651855
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.79918098449707,
+          "overall_nll": 5.341949462890625
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.780002593994141,
+          "overall_nll": 5.311947345733643
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.72776985168457,
+          "overall_nll": 5.233633041381836
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.628664493560791,
+          "overall_nll": 5.089791297912598
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.450287818908691,
+          "overall_nll": 4.832533836364746
+        }
+      ]
+    },
+    "soft_d4": {
+      "tau": 1000.0,
+      "overall": {
+        "events": 15980,
+        "nll": 4.569738388061523,
+        "top1": 0.14224030037546934
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.274801731109619,
+        "top1": 0.06088375596284208
+      },
+      "seen_exact": {
+        "events": 8014,
+        "nll": 3.868898868560791,
+        "top1": 0.2231095582730222
+      },
+      "dev_tuning": [
+        {
+          "tau": 0.1,
+          "unseen_nll": 5.810944557189941,
+          "overall_nll": 5.358738422393799
+        },
+        {
+          "tau": 0.3,
+          "unseen_nll": 5.810152530670166,
+          "overall_nll": 5.35743522644043
+        },
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.807443618774414,
+          "overall_nll": 5.353010654449463
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.800137042999268,
+          "overall_nll": 5.341302871704102
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.777891159057617,
+          "overall_nll": 5.306939601898193
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.728700637817383,
+          "overall_nll": 5.234095573425293
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.617859363555908,
+          "overall_nll": 5.0748209953308105
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.454167366027832,
+          "overall_nll": 4.840034008026123
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.252968788146973,
+          "overall_nll": 4.534750938415527
+        }
+      ]
+    },
+    "soft_d5": {
+      "tau": 1000.0,
+      "overall": {
+        "events": 15980,
+        "nll": 4.337984561920166,
+        "top1": 0.1746558197747184
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.157978057861328,
+        "top1": 0.07494350991714788
+      },
+      "seen_exact": {
+        "events": 8014,
+        "nll": 3.5229032039642334,
+        "top1": 0.2737709009233841
+      },
+      "dev_tuning": [
+        {
+          "tau": 0.1,
+          "unseen_nll": 5.809519290924072,
+          "overall_nll": 5.356297969818115
+        },
+        {
+          "tau": 0.3,
+          "unseen_nll": 5.806602478027344,
+          "overall_nll": 5.351551055908203
+        },
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.797089099884033,
+          "overall_nll": 5.336411952972412
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.773725509643555,
+          "overall_nll": 5.300595283508301
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.7126641273498535,
+          "overall_nll": 5.210846424102783
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.602280139923096,
+          "overall_nll": 5.052785873413086
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.415459156036377,
+          "overall_nll": 4.783855438232422
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.236093044281006,
+          "overall_nll": 4.507243633270264
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.127102851867676,
+          "overall_nll": 4.291435718536377
+        }
+      ]
+    },
+    "hard_leaf": {
+      "tau": 1000.0,
+      "overall": {
+        "events": 15980,
+        "nll": 5.087981224060059,
+        "top1": 0.10400500625782227
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.6478071212768555,
+        "top1": 0.04569420035149385
+      },
+      "seen_exact": {
+        "events": 8014,
+        "nll": 4.531508445739746,
+        "top1": 0.16196655852258549
+      },
+      "dev_tuning": [
+        {
+          "tau": 0.1,
+          "unseen_nll": 6.0247955322265625,
+          "overall_nll": 5.332767963409424
+        },
+        {
+          "tau": 0.3,
+          "unseen_nll": 5.98204231262207,
+          "overall_nll": 5.311809539794922
+        },
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.935208320617676,
+          "overall_nll": 5.288757801055908
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.8924736976623535,
+          "overall_nll": 5.267479419708252
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.845476150512695,
+          "overall_nll": 5.24334192276001
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.801954746246338,
+          "overall_nll": 5.219425201416016
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.752357482910156,
+          "overall_nll": 5.188445091247559
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.70342493057251,
+          "overall_nll": 5.1509575843811035
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.6424055099487305,
+          "overall_nll": 5.089950084686279
+        }
+      ]
+    },
+    "random_route": {
+      "tau": 1000.0,
+      "overall": {
+        "events": 15980,
+        "nll": 4.323051452636719,
+        "top1": 0.17453066332916145
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.158674716949463,
+        "top1": 0.07519457695204619
+      },
+      "seen_exact": {
+        "events": 8014,
+        "nll": 3.492431640625,
+        "top1": 0.2732717743948091
+      },
+      "dev_tuning": [
+        {
+          "tau": 0.1,
+          "unseen_nll": 5.817215919494629,
+          "overall_nll": 5.373088836669922
+        },
+        {
+          "tau": 0.3,
+          "unseen_nll": 5.814205169677734,
+          "overall_nll": 5.36822509765625
+        },
+        {
+          "tau": 1.0,
+          "unseen_nll": 5.804338455200195,
+          "overall_nll": 5.352427005767822
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 5.779863357543945,
+          "overall_nll": 5.3140106201171875
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 5.714956760406494,
+          "overall_nll": 5.215389728546143
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 5.5968122482299805,
+          "overall_nll": 5.041176795959473
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 5.400263786315918,
+          "overall_nll": 4.752657413482666
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 5.221164226531982,
+          "overall_nll": 4.472740650177002
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 5.123590469360352,
+          "overall_nll": 4.2723822593688965
+        }
+      ]
+    }
+  },
+  "rulers": {
+    "bigram": {
+      "overall": {
+        "events": 15980,
+        "nll": 4.248087166204901,
+        "top1": 0.1774092615769712
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.218813677017928,
+        "top1": 0.07896058247552096
+      }
+    },
+    "exact_trigram": {
+      "overall": {
+        "events": 15980,
+        "nll": 4.127326708013841,
+        "top1": 0.20143929912390487
+      },
+      "unseen_exact": {
+        "events": 7966,
+        "nll": 5.41906993937693,
+        "top1": 0.07619884509163946
+      }
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_unseen_beats_bigram_ge_0_01": true,
+    "P2_unseen_beats_exact_trigram_ge_0_01": true,
+    "P3_unseen_beats_random_ge_0_01": false,
+    "P4_overall_within_0_05_of_bigram": false,
+    "P5_unseen_top1_not_lower": false
+  },
+  "elapsed_seconds": 34.301347494125366
+}

@@ -1,0 +1,297 @@
+{
+  "claim": "S1-PREDICTIVE-ROLE-ROUTES-P08-C01",
+  "status": "not_supported",
+  "boundary": "Training-only predictive-role TreeHeap installation; no pair token or Decoder.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_predictive_role_treeheap_routes_p08/smoke_seed20260928",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "start_line": 100000,
+    "split_shift": 7,
+    "split_mod": 20,
+    "train_records": 300,
+    "dev_records": 120,
+    "test_records": 120,
+    "max_chars": 1000,
+    "vocab_size": 128,
+    "context_budget": 64,
+    "context_window": 3,
+    "max_train_events": 10000,
+    "max_dev_events": 6000,
+    "max_test_events": 6000,
+    "leaves": 16,
+    "depths": "1,2,3,4",
+    "seed_tokens": 32,
+    "split_iters": 4,
+    "channel_alpha": 0.0001,
+    "profile_alpha": 0.1,
+    "beta": 8.0,
+    "ngram_alpha": 0.1,
+    "tau2": 100.0,
+    "tau_grid": "1,3,10,30,100,300,1000,3000,10000",
+    "batch_size": 512,
+    "seed": 20260928,
+    "device": "cuda"
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "split_receipts": {
+      "train": {
+        "documents": 300,
+        "first_source_line": 100000,
+        "last_source_line": 100331,
+        "source_line_sha256": "f4fcbd4912cc84e4c5aa1cb9ac38eb86ed318911ba87a82f5b52c853e2e77659",
+        "tokens": 124516
+      },
+      "dev": {
+        "documents": 120,
+        "first_source_line": 100014,
+        "last_source_line": 102394,
+        "source_line_sha256": "019e98112d7c8ef45a4114ce90e6f73dbb80df52a60c4cdb1dbeda0257c6d366",
+        "tokens": 50218
+      },
+      "test": {
+        "documents": 120,
+        "first_source_line": 100013,
+        "last_source_line": 102393,
+        "source_line_sha256": "49737f551d05e007dd03b51c8837f76c3282f72f68276da833526a1513ade937",
+        "tokens": 48953
+      }
+    },
+    "vocabulary_size": 128,
+    "context_size": 64,
+    "train_events": 5378,
+    "dev_events": 2087,
+    "test_events": 1905,
+    "test_unseen_exact": 1161,
+    "context_leaf_utilization": 0.5625,
+    "role_leaf_utilization": 0.625,
+    "context_root_mass": 128.0,
+    "role_root_mass": 128.0
+  },
+  "selected": {
+    "predictive_role": "role_d4",
+    "context_profile": "context_d4"
+  },
+  "results": {
+    "predictive_role": {
+      "depth": 4,
+      "tau": 300.0,
+      "overall": {
+        "events": 1905,
+        "nll": 3.5968713760375977,
+        "top1": 0.194750656167979
+      },
+      "unseen_exact": {
+        "events": 1161,
+        "nll": 4.120366096496582,
+        "top1": 0.1024978466838932
+      },
+      "seen_exact": {
+        "events": 744,
+        "nll": 2.77996563911438,
+        "top1": 0.3387096774193548
+      },
+      "dev_tuning": [
+        {
+          "tau": 1.0,
+          "unseen_nll": 4.464056491851807,
+          "overall_nll": 4.190179347991943
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 4.410265922546387,
+          "overall_nll": 4.120787620544434
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 4.303056716918945,
+          "overall_nll": 3.9761545658111572
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 4.182021617889404,
+          "overall_nll": 3.8014488220214844
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 4.09674596786499,
+          "overall_nll": 3.6502087116241455
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 4.084207057952881,
+          "overall_nll": 3.5904431343078613
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 4.096287727355957,
+          "overall_nll": 3.5741078853607178
+        },
+        {
+          "tau": 3000.0,
+          "unseen_nll": 4.104711055755615,
+          "overall_nll": 3.571744441986084
+        },
+        {
+          "tau": 10000.0,
+          "unseen_nll": 4.108623504638672,
+          "overall_nll": 3.571415901184082
+        }
+      ]
+    },
+    "context_profile": {
+      "depth": 4,
+      "tau": 300.0,
+      "overall": {
+        "events": 1905,
+        "nll": 3.620969772338867,
+        "top1": 0.1921259842519685
+      },
+      "unseen_exact": {
+        "events": 1161,
+        "nll": 4.127181529998779,
+        "top1": 0.10163652024117141
+      },
+      "seen_exact": {
+        "events": 744,
+        "nll": 2.831033945083618,
+        "top1": 0.3333333333333333
+      },
+      "dev_tuning": [
+        {
+          "tau": 1.0,
+          "unseen_nll": 4.528017044067383,
+          "overall_nll": 4.279565811157227
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 4.483226299285889,
+          "overall_nll": 4.218809127807617
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 4.386852741241455,
+          "overall_nll": 4.085047245025635
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 4.258564472198486,
+          "overall_nll": 3.902606725692749
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 4.136612415313721,
+          "overall_nll": 3.7107994556427
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 4.094456672668457,
+          "overall_nll": 3.61440110206604
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 4.096168041229248,
+          "overall_nll": 3.5803487300872803
+        },
+        {
+          "tau": 3000.0,
+          "unseen_nll": 4.103872299194336,
+          "overall_nll": 3.5734593868255615
+        },
+        {
+          "tau": 10000.0,
+          "unseen_nll": 4.108243465423584,
+          "overall_nll": 3.571866273880005
+        }
+      ]
+    },
+    "random_route": {
+      "depth": 4,
+      "tau": 300.0,
+      "overall": {
+        "events": 1905,
+        "nll": 3.6041007041931152,
+        "top1": 0.194750656167979
+      },
+      "unseen_exact": {
+        "events": 1161,
+        "nll": 4.127993106842041,
+        "top1": 0.1024978466838932
+      },
+      "seen_exact": {
+        "events": 744,
+        "nll": 2.7865750789642334,
+        "top1": 0.3387096774193548
+      },
+      "dev_tuning": [
+        {
+          "tau": 1.0,
+          "unseen_nll": 4.523975372314453,
+          "overall_nll": 4.271212100982666
+        },
+        {
+          "tau": 3.0,
+          "unseen_nll": 4.467559337615967,
+          "overall_nll": 4.1955790519714355
+        },
+        {
+          "tau": 10.0,
+          "unseen_nll": 4.352845191955566,
+          "overall_nll": 4.036181926727295
+        },
+        {
+          "tau": 30.0,
+          "unseen_nll": 4.2197418212890625,
+          "overall_nll": 3.841616153717041
+        },
+        {
+          "tau": 100.0,
+          "unseen_nll": 4.1197943687438965,
+          "overall_nll": 3.6709365844726562
+        },
+        {
+          "tau": 300.0,
+          "unseen_nll": 4.096470832824707,
+          "overall_nll": 3.6002912521362305
+        },
+        {
+          "tau": 1000.0,
+          "unseen_nll": 4.101199150085449,
+          "overall_nll": 3.5778298377990723
+        },
+        {
+          "tau": 3000.0,
+          "unseen_nll": 4.106552600860596,
+          "overall_nll": 3.5731112957000732
+        },
+        {
+          "tau": 10000.0,
+          "unseen_nll": 4.1092047691345215,
+          "overall_nll": 3.5718441009521484
+        }
+      ]
+    }
+  },
+  "bigram_ruler": {
+    "overall": {
+      "events": 1905,
+      "nll": 3.576026805669027,
+      "top1": 0.1952755905511811
+    },
+    "unseen_exact": {
+      "events": 1161,
+      "nll": 4.1444827051668955,
+      "top1": 0.10335917312661498
+    }
+  },
+  "gates": {
+    "P0_contract": true,
+    "P1_role_beats_bigram_ge_0_01": true,
+    "P2_role_beats_random_ge_0_01": false,
+    "P3_role_beats_context_ge_0_01": false,
+    "P4_overall_within_0_05_of_bigram": true,
+    "P5_unseen_top1_not_lower": false
+  },
+  "elapsed_seconds": 6.9792540073394775
+}

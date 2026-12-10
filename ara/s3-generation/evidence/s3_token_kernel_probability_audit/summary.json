@@ -1,0 +1,2727 @@
+{
+  "audit": "S3-TREEHEAP-TOKEN-KERNEL-PROBABILITY-AUDIT-A01",
+  "status": "retrospective_observation",
+  "seeds": [
+    9401,
+    9402,
+    9403
+  ],
+  "arms": [
+    "k1",
+    "k3",
+    "k7"
+  ],
+  "eval_rows_per_seed": 256,
+  "position_bins": 8,
+  "teacher_forced_position_summary": {
+    "all": [
+      {
+        "count": 2223,
+        "entropy_k1": 3.755582815454288,
+        "nll_k1": 3.7058271064020416,
+        "target_probability_k1": 0.24905939333834629,
+        "entropy_k3": 3.761948633987626,
+        "nll_k3": 3.7121090633720093,
+        "target_probability_k3": 0.24914480499785815,
+        "entropy_k7": 3.7731228003456847,
+        "nll_k7": 3.7120375536714008,
+        "target_probability_k7": 0.24833975962245458,
+        "js_k1_k7": 0.002558172583660455,
+        "js_k1_k3": 0.0013892102770396734,
+        "top1_agreement_k1_k7": 0.9370220422852001,
+        "top1_agreement_k1_k3": 0.9523166891587944,
+        "entropy_delta_k7_minus_k1": 0.01753998489139663,
+        "nll_delta_k7_minus_k1": 0.006210447269359154
+      },
+      {
+        "count": 1854,
+        "entropy_k1": 3.7940115409118587,
+        "nll_k1": 3.68882740765585,
+        "target_probability_k1": 0.24982810123324264,
+        "entropy_k3": 3.8036995798252935,
+        "nll_k3": 3.686844077825289,
+        "target_probability_k3": 0.24944625008839233,
+        "entropy_k7": 3.807666922592937,
+        "nll_k7": 3.6894738198355435,
+        "target_probability_k7": 0.248978778639529,
+        "js_k1_k7": 0.0025738599753366963,
+        "js_k1_k3": 0.001382944965785311,
+        "top1_agreement_k1_k7": 0.9444444444444444,
+        "top1_agreement_k1_k3": 0.9563106796116505,
+        "entropy_delta_k7_minus_k1": 0.013655381681078271,
+        "nll_delta_k7_minus_k1": 0.000646412179693634
+      },
+      {
+        "count": 1989,
+        "entropy_k1": 3.8247072383828833,
+        "nll_k1": 3.5911039848193385,
+        "target_probability_k1": 0.24558049521295194,
+        "entropy_k3": 3.8322693914429755,
+        "nll_k3": 3.5943194389822737,
+        "target_probability_k3": 0.24506503820059705,
+        "entropy_k7": 3.837569634239538,
+        "nll_k7": 3.592374457373219,
+        "target_probability_k7": 0.245421338405005,
+        "js_k1_k7": 0.002829781743286242,
+        "js_k1_k3": 0.0015265728356836429,
+        "top1_agreement_k1_k7": 0.9326294620412268,
+        "top1_agreement_k1_k3": 0.9567621920563097,
+        "entropy_delta_k7_minus_k1": 0.012862395856654718,
+        "nll_delta_k7_minus_k1": 0.001270472553880353
+      },
+      {
+        "count": 1755,
+        "entropy_k1": 3.9530886310457842,
+        "nll_k1": 3.993256271666611,
+        "target_probability_k1": 0.21812466549397874,
+        "entropy_k3": 3.9584414924991096,
+        "nll_k3": 3.985197018354367,
+        "target_probability_k3": 0.21873698940983524,
+        "entropy_k7": 3.9593852073039084,
+        "nll_k7": 3.988355705065605,
+        "target_probability_k7": 0.218850336319361,
+        "js_k1_k7": 0.0029035431324926195,
+        "js_k1_k3": 0.0017031584508143938,
+        "top1_agreement_k1_k7": 0.927065527065527,
+        "top1_agreement_k1_k3": 0.950997150997151,
+        "entropy_delta_k7_minus_k1": 0.006296576258124187,
+        "nll_delta_k7_minus_k1": -0.00490056660100624
+      },
+      {
+        "count": 2043,
+        "entropy_k1": 3.8925853361408906,
+        "nll_k1": 3.9520432877879017,
+        "target_probability_k1": 0.22642811687915745,
+        "entropy_k3": 3.900411227726201,
+        "nll_k3": 3.9467061211300782,
+        "target_probability_k3": 0.22645186193422306,
+        "entropy_k7": 3.903948331544403,
+        "nll_k7": 3.948186227403548,
+        "target_probability_k7": 0.22661467609134772,
+        "js_k1_k7": 0.0027066773269553424,
+        "js_k1_k3": 0.0015023888320795649,
+        "top1_agreement_k1_k7": 0.9285364659813999,
+        "top1_agreement_k1_k3": 0.9495839451786589,
+        "entropy_delta_k7_minus_k1": 0.011362995403512155,
+        "nll_delta_k7_minus_k1": -0.0038570603843535167
+      },
+      {
+        "count": 1869,
+        "entropy_k1": 3.8657767682103565,
+        "nll_k1": 3.990352391813961,
+        "target_probability_k1": 0.21390097092791252,
+        "entropy_k3": 3.8634708786214844,
+        "nll_k3": 3.9937051535290533,
+        "target_probability_k3": 0.21391835386195623,
+        "entropy_k7": 3.86328610766693,
+        "nll_k7": 3.993923454631644,
+        "target_probability_k7": 0.21381268385197785,
+        "js_k1_k7": 0.0031235535943520904,
+        "js_k1_k3": 0.001726532264260317,
+        "top1_agreement_k1_k7": 0.9234884965222044,
+        "top1_agreement_k1_k3": 0.947565543071161,
+        "entropy_delta_k7_minus_k1": -0.002490660543426504,
+        "nll_delta_k7_minus_k1": 0.003571062817683046
+      },
+      {
+        "count": 1974,
+        "entropy_k1": 3.6362969805283627,
+        "nll_k1": 3.581949259130909,
+        "target_probability_k1": 0.23750987289645148,
+        "entropy_k3": 3.6372969684388257,
+        "nll_k3": 3.5892344110521743,
+        "target_probability_k3": 0.23662483547233884,
+        "entropy_k7": 3.64490323902505,
+        "nll_k7": 3.589464653347522,
+        "target_probability_k7": 0.2364128493489707,
+        "js_k1_k7": 0.003120006721659272,
+        "js_k1_k3": 0.0017395647754090656,
+        "top1_agreement_k1_k7": 0.9199594731509625,
+        "top1_agreement_k1_k3": 0.9361702127659575,
+        "entropy_delta_k7_minus_k1": 0.008606258496687502,
+        "nll_delta_k7_minus_k1": 0.007515394216612847
+      },
+      {
+        "count": 1539,
+        "entropy_k1": 3.174889266452207,
+        "nll_k1": 3.1074508669470875,
+        "target_probability_k1": 0.31396458999455323,
+        "entropy_k3": 3.1752333675134174,
+        "nll_k3": 3.10693293937698,
+        "target_probability_k3": 0.3143928548281188,
+        "entropy_k7": 3.1770278504330127,
+        "nll_k7": 3.108316944511468,
+        "target_probability_k7": 0.3141465980252172,
+        "js_k1_k7": 0.0026406558088914694,
+        "js_k1_k3": 0.0014871382435918087,
+        "top1_agreement_k1_k7": 0.9415204678362573,
+        "top1_agreement_k1_k3": 0.9558154645873944,
+        "entropy_delta_k7_minus_k1": 0.002138583980805908,
+        "nll_delta_k7_minus_k1": 0.0008660775643805074
+      }
+    ],
+    "en2zh": [
+      {
+        "count": 1032,
+        "entropy_k1": 4.08554682620736,
+        "nll_k1": 4.002185954604038,
+        "target_probability_k1": 0.21374019033225009,
+        "entropy_k3": 4.090236508569052,
+        "nll_k3": 4.008286546367083,
+        "target_probability_k3": 0.214501338642697,
+        "entropy_k7": 4.105933876924737,
+        "nll_k7": 4.010608954023021,
+        "target_probability_k7": 0.21295253551283547,
+        "js_k1_k7": 0.002652268943398498,
+        "js_k1_k3": 0.0014813093237521112,
+        "top1_agreement_k1_k7": 0.9273255813953488,
+        "top1_agreement_k1_k3": 0.9496124031007752,
+        "entropy_delta_k7_minus_k1": 0.020387050717376454,
+        "nll_delta_k7_minus_k1": 0.008422999418982613
+      },
+      {
+        "count": 849,
+        "entropy_k1": 4.1827726060847095,
+        "nll_k1": 4.160554443287484,
+        "target_probability_k1": 0.2153023290409497,
+        "entropy_k3": 4.196675726325548,
+        "nll_k3": 4.157582937898849,
+        "target_probability_k3": 0.21480516353962137,
+        "entropy_k7": 4.204863028194935,
+        "nll_k7": 4.163876536878175,
+        "target_probability_k7": 0.21379114461029378,
+        "js_k1_k7": 0.00279987863845272,
+        "js_k1_k3": 0.001486558833535765,
+        "top1_agreement_k1_k7": 0.9387514723203769,
+        "top1_agreement_k1_k3": 0.9422850412249706,
+        "entropy_delta_k7_minus_k1": 0.022090422110225383,
+        "nll_delta_k7_minus_k1": 0.003322093590690578
+      },
+      {
+        "count": 915,
+        "entropy_k1": 4.132784504708045,
+        "nll_k1": 3.9414856415628736,
+        "target_probability_k1": 0.21701725258853266,
+        "entropy_k3": 4.136277512513875,
+        "nll_k3": 3.942088593029585,
+        "target_probability_k3": 0.21685378095491337,
+        "entropy_k7": 4.150201270098243,
+        "nll_k7": 3.9420639663446146,
+        "target_probability_k7": 0.2159584296857073,
+        "js_k1_k7": 0.0030306601153859674,
+        "js_k1_k3": 0.001708631451582648,
+        "top1_agreement_k1_k7": 0.9344262295081968,
+        "top1_agreement_k1_k3": 0.9540983606557377,
+        "entropy_delta_k7_minus_k1": 0.017416765390198208,
+        "nll_delta_k7_minus_k1": 0.0005783247817410242
+      },
+      {
+        "count": 804,
+        "entropy_k1": 4.405496184505633,
+        "nll_k1": 4.531218837149701,
+        "target_probability_k1": 0.17829148708587855,
+        "entropy_k3": 4.412076295311771,
+        "nll_k3": 4.517951728099614,
+        "target_probability_k3": 0.18004633404722262,
+        "entropy_k7": 4.416675733689645,
+        "nll_k7": 4.52280827897105,
+        "target_probability_k7": 0.17992411071981362,
+        "js_k1_k7": 0.0032123603362275,
+        "js_k1_k3": 0.0021044988050797388,
+        "top1_agreement_k1_k7": 0.9166666666666666,
+        "top1_agreement_k1_k3": 0.9365671641791045,
+        "entropy_delta_k7_minus_k1": 0.011179549184011428,
+        "nll_delta_k7_minus_k1": -0.00841055817865044
+      },
+      {
+        "count": 951,
+        "entropy_k1": 4.283037640945643,
+        "nll_k1": 4.624520659822771,
+        "target_probability_k1": 0.1791487630108052,
+        "entropy_k3": 4.295721433140126,
+        "nll_k3": 4.614398370656556,
+        "target_probability_k3": 0.1792568603900705,
+        "entropy_k7": 4.3037883626173725,
+        "nll_k7": 4.62009228566969,
+        "target_probability_k7": 0.1793200356727143,
+        "js_k1_k7": 0.0029175837125656606,
+        "js_k1_k3": 0.0016837632547981732,
+        "top1_agreement_k1_k7": 0.9232386961093586,
+        "top1_agreement_k1_k3": 0.9411146161934806,
+        "entropy_delta_k7_minus_k1": 0.02075072167172909,
+        "nll_delta_k7_minus_k1": -0.0044283741530808385
+      },
+      {
+        "count": 840,
+        "entropy_k1": 4.178060781388056,
+        "nll_k1": 4.523568257831392,
+        "target_probability_k1": 0.18759446612426212,
+        "entropy_k3": 4.178067906697591,
+        "nll_k3": 4.527214994884672,
+        "target_probability_k3": 0.18702879867383412,
+        "entropy_k7": 4.177165331159319,
+        "nll_k7": 4.531351643516904,
+        "target_probability_k7": 0.18607200128691537,
+        "js_k1_k7": 0.003000385081395507,
+        "js_k1_k3": 0.0016105607673082324,
+        "top1_agreement_k1_k7": 0.919047619047619,
+        "top1_agreement_k1_k3": 0.944047619047619,
+        "entropy_delta_k7_minus_k1": -0.0008954502287368271,
+        "nll_delta_k7_minus_k1": 0.0077833856855118455
+      },
+      {
+        "count": 924,
+        "entropy_k1": 3.934396520837561,
+        "nll_k1": 3.972958535859079,
+        "target_probability_k1": 0.21983210465092679,
+        "entropy_k3": 3.941243200591116,
+        "nll_k3": 3.9832374605781586,
+        "target_probability_k3": 0.21816520931529793,
+        "entropy_k7": 3.954024872222504,
+        "nll_k7": 3.9904088850145216,
+        "target_probability_k7": 0.2169592555660706,
+        "js_k1_k7": 0.003448417704568539,
+        "js_k1_k3": 0.0019387228624064684,
+        "top1_agreement_k1_k7": 0.9101731601731602,
+        "top1_agreement_k1_k3": 0.9264069264069265,
+        "entropy_delta_k7_minus_k1": 0.0196283513849429,
+        "nll_delta_k7_minus_k1": 0.017450349155442524
+      },
+      {
+        "count": 699,
+        "entropy_k1": 3.4025383977930943,
+        "nll_k1": 3.285548327477364,
+        "target_probability_k1": 0.30147434645285764,
+        "entropy_k3": 3.4074545848011457,
+        "nll_k3": 3.290029950066868,
+        "target_probability_k3": 0.30139464813581696,
+        "entropy_k7": 3.411482217485813,
+        "nll_k7": 3.2909597797966823,
+        "target_probability_k7": 0.30097602570005755,
+        "js_k1_k7": 0.0026736830711599244,
+        "js_k1_k3": 0.0014853003289609166,
+        "top1_agreement_k1_k7": 0.9341917024320457,
+        "top1_agreement_k1_k3": 0.9470672389127325,
+        "entropy_delta_k7_minus_k1": 0.008943819692718513,
+        "nll_delta_k7_minus_k1": 0.005411452319318499
+      }
+    ],
+    "zh2en": [
+      {
+        "count": 1191,
+        "entropy_k1": 3.4696693420410156,
+        "nll_k1": 3.4490325376829314,
+        "target_probability_k1": 0.2796634531741779,
+        "entropy_k3": 3.4774874135489027,
+        "nll_k3": 3.4554713895398965,
+        "target_probability_k3": 0.2791633132522993,
+        "entropy_k7": 3.4847423527843304,
+        "nll_k7": 3.4533257007999243,
+        "target_probability_k7": 0.2790027480481754,
+        "js_k1_k7": 0.002476638157974763,
+        "js_k1_k3": 0.0013094065811775945,
+        "top1_agreement_k1_k7": 0.945424013434089,
+        "top1_agreement_k1_k3": 0.9546599496221663,
+        "entropy_delta_k7_minus_k1": 0.015073010743314796,
+        "nll_delta_k7_minus_k1": 0.004293163116992904
+      },
+      {
+        "count": 1005,
+        "entropy_k1": 3.4655953535393103,
+        "nll_k1": 3.2903236313245783,
+        "target_probability_k1": 0.27899466248887095,
+        "entropy_k3": 3.471722677809682,
+        "nll_k3": 3.2891751664194895,
+        "target_probability_k3": 0.2787102242607382,
+        "entropy_k7": 3.4721252346513283,
+        "nll_k7": 3.2887096234221955,
+        "target_probability_k7": 0.27870445310772946,
+        "js_k1_k7": 0.002382924911839452,
+        "js_k1_k3": 0.0012954144421223532,
+        "top1_agreement_k1_k7": 0.9492537313432836,
+        "top1_agreement_k1_k3": 0.9681592039800995,
+        "entropy_delta_k7_minus_k1": 0.006529881112018021,
+        "nll_delta_k7_minus_k1": -0.0016140079023827525
+      },
+      {
+        "count": 1074,
+        "entropy_k1": 3.5622390839418663,
+        "nll_k1": 3.2925943413704246,
+        "target_probability_k1": 0.2699150974746079,
+        "entropy_k3": 3.5732678354785428,
+        "nll_k3": 3.298035706887698,
+        "target_probability_k3": 0.26909975854600166,
+        "entropy_k7": 3.5712213818143423,
+        "nll_k7": 3.2944545266348557,
+        "target_probability_k7": 0.2705224228526849,
+        "js_k1_k7": 0.0026586423706076,
+        "js_k1_k3": 0.001371467001718821,
+        "top1_agreement_k1_k7": 0.931098696461825,
+        "top1_agreement_k1_k3": 0.9590316573556797,
+        "entropy_delta_k7_minus_k1": 0.008982297872476064,
+        "nll_delta_k7_minus_k1": 0.0018601852644311023
+      },
+      {
+        "count": 951,
+        "entropy_k1": 3.5706116047567376,
+        "nll_k1": 3.538448795033805,
+        "target_probability_k1": 0.2518006653283046,
+        "entropy_k3": 3.574926955968173,
+        "nll_k3": 3.534792503974666,
+        "target_probability_k3": 0.2514470722428381,
+        "entropy_k7": 3.572780077640441,
+        "nll_k7": 3.5365156520679046,
+        "target_probability_k7": 0.25175957171761526,
+        "js_k1_k7": 0.0026424611075443424,
+        "js_k1_k3": 0.001363854819064574,
+        "top1_agreement_k1_k7": 0.935856992639327,
+        "top1_agreement_k1_k3": 0.9631966351209253,
+        "entropy_delta_k7_minus_k1": 0.002168472883703476,
+        "nll_delta_k7_minus_k1": -0.001933142965900192
+      },
+      {
+        "count": 1092,
+        "entropy_k1": 3.552548516800989,
+        "nll_k1": 3.3663967782324486,
+        "target_probability_k1": 0.2676027277450422,
+        "entropy_k3": 3.556143732734652,
+        "nll_k3": 3.3652268800980005,
+        "target_probability_k3": 0.2675530031159684,
+        "entropy_k7": 3.5557359129517945,
+        "nll_k7": 3.363037360893501,
+        "target_probability_k7": 0.267802595218896,
+        "js_k1_k7": 0.0025230033712072687,
+        "js_k1_k3": 0.0013444336240381112,
+        "top1_agreement_k1_k7": 0.9331501831501832,
+        "top1_agreement_k1_k3": 0.956959706959707,
+        "entropy_delta_k7_minus_k1": 0.0031873961508055437,
+        "nll_delta_k7_minus_k1": -0.0033594173389475124
+      },
+      {
+        "count": 1029,
+        "entropy_k1": 3.6108509616091835,
+        "nll_k1": 3.555074209837918,
+        "target_probability_k1": 0.23537567115965344,
+        "entropy_k3": 3.606656933664928,
+        "nll_k3": 3.5581868674942774,
+        "target_probability_k3": 0.2358690058872234,
+        "entropy_k7": 3.6070581200750738,
+        "nll_k7": 3.5552064044830054,
+        "target_probability_k7": 0.23645813793552165,
+        "js_k1_k7": 0.00322409948755863,
+        "js_k1_k3": 0.0018212028794475732,
+        "top1_agreement_k1_k7": 0.9271137026239067,
+        "top1_agreement_k1_k3": 0.9504373177842566,
+        "entropy_delta_k7_minus_k1": -0.0037928415341097477,
+        "nll_delta_k7_minus_k1": 0.0001321946450874023
+      },
+      {
+        "count": 1050,
+        "entropy_k1": 3.373969423203241,
+        "nll_k1": 3.2378609648204986,
+        "target_probability_k1": 0.25306630208378744,
+        "entropy_k3": 3.3698242805117653,
+        "nll_k3": 3.242511626652309,
+        "target_probability_k3": 0.2528693057241894,
+        "entropy_k7": 3.3728763543991818,
+        "nll_k7": 3.2366337994166785,
+        "target_probability_k7": 0.253532015028454,
+        "js_k1_k7": 0.0028310051746666433,
+        "js_k1_k3": 0.0015643056406683866,
+        "top1_agreement_k1_k7": 0.9285714285714286,
+        "top1_agreement_k1_k3": 0.9447619047619048,
+        "entropy_delta_k7_minus_k1": -0.0010930688040593495,
+        "nll_delta_k7_minus_k1": -0.001227165403820063
+      },
+      {
+        "count": 840,
+        "entropy_k1": 2.98545268149603,
+        "nll_k1": 2.959248428401493,
+        "target_probability_k1": 0.3243582518327804,
+        "entropy_k3": 2.981992097128005,
+        "nll_k3": 2.9545700643743786,
+        "target_probability_k3": 0.32520922734623864,
+        "entropy_k7": 2.9819283394586473,
+        "nll_k7": 2.9563319901625316,
+        "target_probability_k7": 0.3251063903172811,
+        "js_k1_k7": 0.0026131724972011786,
+        "js_k1_k3": 0.0014886676552816338,
+        "top1_agreement_k1_k7": 0.9476190476190476,
+        "top1_agreement_k1_k3": 0.9630952380952381,
+        "entropy_delta_k7_minus_k1": -0.0035243420373824996,
+        "nll_delta_k7_minus_k1": -0.002916438238961483
+      }
+    ]
+  },
+  "trend": {
+    "early_entropy_delta_k7_minus_k1": 0.01577347658824965,
+    "late_entropy_delta_k7_minus_k1": 0.005772853691694113,
+    "early_js_k1_k7": 0.0025653063644227193,
+    "late_js_k1_k7": 0.0029100092679872967,
+    "early_top1_agreement_k1_k7": 0.9403973509933775,
+    "late_top1_agreement_k1_k7": 0.9294050668943923,
+    "descriptive_prefix_stable_suffix_spread": false
+  },
+  "candidate_examples": [
+    {
+      "score": 1.8697998523712158,
+      "seed": 9402,
+      "direction": "en2zh",
+      "source": "Download Stasis 2015 cd key generator and get your own special unused product key for TOTALLY FREE.",
+      "reference": "下载瘀 2015 CD密钥生成器 并获得自己的特殊未使用的产品密钥完全免费.",
+      "gold_prefix": "下载 ⁇  2015 CD密钥生成器 并获得自己的特殊未使用的产品",
+      "gold_piece": "密钥",
+      "position": 12,
+      "relative_position": 0.75,
+      "entropy_k1": 1.737433910369873,
+      "entropy_k7": 3.331671953201294,
+      "js_k1_k7": 0.06889046728610992,
+      "k1": [
+        {
+          "piece": "密钥",
+          "probability": 0.5846238732337952
+        },
+        {
+          "piece": "钥匙",
+          "probability": 0.25806885957717896
+        },
+        {
+          "piece": ",",
+          "probability": 0.014048063196241856
+        },
+        {
+          "piece": "关键",
+          "probability": 0.014035087078809738
+        },
+        {
+          "piece": "组合",
+          "probability": 0.012673250399529934
+        },
+        {
+          "piece": "的关键",
+          "probability": 0.011666263453662395
+        },
+        {
+          "piece": "免费",
+          "probability": 0.009410022757947445
+        },
+        {
+          "piece": "代码",
+          "probability": 0.006903583183884621
+        }
+      ],
+      "k7": [
+        {
+          "piece": "密钥",
+          "probability": 0.444288045167923
+        },
+        {
+          "piece": "钥匙",
+          "probability": 0.10065477341413498
+        },
+        {
+          "piece": "组合",
+          "probability": 0.058189548552036285
+        },
+        {
+          "piece": ",",
+          "probability": 0.05393887683749199
+        },
+        {
+          "piece": "免费",
+          "probability": 0.023857157677412033
+        },
+        {
+          "piece": "代码",
+          "probability": 0.016640951856970787
+        },
+        {
+          "piece": "关键",
+          "probability": 0.013611703179776669
+        },
+        {
+          "piece": "的关键",
+          "probability": 0.012488876469433308
+        }
+      ]
+    },
+    {
+      "score": 1.521410584449768,
+      "seed": 9401,
+      "direction": "en2zh",
+      "source": "Saucony Guide ISO Womens 924 kr",
+      "reference": "Saucony Peregrine 8 924 kr",
+      "gold_prefix": "Saucony Pere",
+      "gold_piece": "g",
+      "position": 4,
+      "relative_position": 0.4,
+      "entropy_k1": 2.1424317359924316,
+      "entropy_k7": 3.5444579124450684,
+      "js_k1_k7": 0.02984609268605709,
+      "k1": [
+        {
+          "piece": "▁ISO",
+          "probability": 0.7245934009552002
+        },
+        {
+          "piece": "x",
+          "probability": 0.03665008395910263
+        },
+        {
+          "piece": "▁W",
+          "probability": 0.019244447350502014
+        },
+        {
+          "piece": "z",
+          "probability": 0.012907835654914379
+        },
+        {
+          "piece": "▁Gu",
+          "probability": 0.009964087046682835
+        },
+        {
+          "piece": "che",
+          "probability": 0.007959016598761082
+        },
+        {
+          "piece": "▁x",
+          "probability": 0.0073199099861085415
+        },
+        {
+          "piece": "▁",
+          "probability": 0.00525673246011138
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁ISO",
+          "probability": 0.5037479996681213
+        },
+        {
+          "piece": "▁W",
+          "probability": 0.05148843675851822
+        },
+        {
+          "piece": "x",
+          "probability": 0.04356987774372101
+        },
+        {
+          "piece": "z",
+          "probability": 0.0208706334233284
+        },
+        {
+          "piece": "che",
+          "probability": 0.017460070550441742
+        },
+        {
+          "piece": "▁Gu",
+          "probability": 0.01691763661801815
+        },
+        {
+          "piece": "▁",
+          "probability": 0.012016347609460354
+        },
+        {
+          "piece": "▁N",
+          "probability": 0.007850788533687592
+        }
+      ]
+    },
+    {
+      "score": 1.3581231832504272,
+      "seed": 9403,
+      "direction": "en2zh",
+      "source": "Krämer Street (1.2 km) Malls Aachen Arkaden (2 km)",
+      "reference": "Shoppiung Malls Aachen Arkaden (2.0 km) Elisengalerie (1.0 km)",
+      "gold_prefix": "Shoppiung Malls Aachen Arkaden (2.0 km) Elisengalerie",
+      "gold_piece": "▁(",
+      "position": 21,
+      "relative_position": 0.84,
+      "entropy_k1": 1.6994874477386475,
+      "entropy_k7": 2.638981342315674,
+      "js_k1_k7": 0.10465732216835022,
+      "k1": [
+        {
+          "piece": "en",
+          "probability": 0.4170621931552887
+        },
+        {
+          "piece": "▁(2",
+          "probability": 0.30540868639945984
+        },
+        {
+          "piece": "▁(",
+          "probability": 0.14255814254283905
+        },
+        {
+          "piece": "(",
+          "probability": 0.05904649570584297
+        },
+        {
+          "piece": "</s>",
+          "probability": 0.014992225915193558
+        },
+        {
+          "piece": "▁(4",
+          "probability": 0.013556120917201042
+        },
+        {
+          "piece": "(2",
+          "probability": 0.004638224840164185
+        },
+        {
+          "piece": "▁(5",
+          "probability": 0.0042123678140342236
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁(",
+          "probability": 0.25995686650276184
+        },
+        {
+          "piece": "(",
+          "probability": 0.19882109761238098
+        },
+        {
+          "piece": "▁(2",
+          "probability": 0.19152429699897766
+        },
+        {
+          "piece": "en",
+          "probability": 0.11667264252901077
+        },
+        {
+          "piece": "</s>",
+          "probability": 0.07564397156238556
+        },
+        {
+          "piece": "▁(4",
+          "probability": 0.0232403427362442
+        },
+        {
+          "piece": "▁2",
+          "probability": 0.009066475555300713
+        },
+        {
+          "piece": "▁(5",
+          "probability": 0.005779284983873367
+        }
+      ]
+    },
+    {
+      "score": 1.3237181901931763,
+      "seed": 9403,
+      "direction": "zh2en",
+      "source": "同样,草和灌木的最大渲染距离和质量,以及树叶阴影 (由树叶投射的阴影) 的最大渲染距离都会提高。",
+      "reference": "Similarly, the maximum rendering distance and quality of grass and bushes is increased, as is the maximum rendering distance of Foliage Shadows (shadows cast by foliage).",
+      "gold_prefix": "Similarly, the maximum rendering distance and quality of grass and bushes is increased, as",
+      "gold_piece": "▁is",
+      "position": 19,
+      "relative_position": 0.475,
+      "entropy_k1": 3.1096205711364746,
+      "entropy_k7": 4.019026756286621,
+      "js_k1_k7": 0.10357800126075745,
+      "k1": [
+        {
+          "piece": "▁render",
+          "probability": 0.46808916330337524
+        },
+        {
+          "piece": "▁the",
+          "probability": 0.17444086074829102
+        },
+        {
+          "piece": "▁a",
+          "probability": 0.03468431159853935
+        },
+        {
+          "piece": "▁well",
+          "probability": 0.027817077934741974
+        },
+        {
+          "piece": "▁sh",
+          "probability": 0.010692097246646881
+        },
+        {
+          "piece": "▁Re",
+          "probability": 0.008725585415959358
+        },
+        {
+          "piece": "▁far",
+          "probability": 0.007474525831639767
+        },
+        {
+          "piece": "▁opposed",
+          "probability": 0.007296078372746706
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁the",
+          "probability": 0.3297763764858246
+        },
+        {
+          "piece": "▁render",
+          "probability": 0.09239667654037476
+        },
+        {
+          "piece": "▁well",
+          "probability": 0.08423659950494766
+        },
+        {
+          "piece": "▁a",
+          "probability": 0.0753309577703476
+        },
+        {
+          "piece": "▁sh",
+          "probability": 0.017390748485922813
+        },
+        {
+          "piece": "▁it",
+          "probability": 0.012849551625549793
+        },
+        {
+          "piece": "▁by",
+          "probability": 0.009843170642852783
+        },
+        {
+          "piece": "▁one",
+          "probability": 0.00952230766415596
+        }
+      ]
+    },
+    {
+      "score": 1.2892330884933472,
+      "seed": 9401,
+      "direction": "en2zh",
+      "source": "Sale Puma African Teamball 5 081740-02 Unisex ball 419 kr 199 kr",
+      "reference": "销售 Puma African Teamball 5 081740-02 Unisex ball 419 kr 199 kr",
+      "gold_prefix": "销售 Puma African Teamball",
+      "gold_piece": "▁5",
+      "position": 7,
+      "relative_position": 0.3181818181818182,
+      "entropy_k1": 1.6040250062942505,
+      "entropy_k7": 2.822160243988037,
+      "js_k1_k7": 0.01777445711195469,
+      "k1": [
+        {
+          "piece": "all",
+          "probability": 0.8322319984436035
+        },
+        {
+          "piece": "▁5",
+          "probability": 0.0073738498613238335
+        },
+        {
+          "piece": "o",
+          "probability": 0.004848620854318142
+        },
+        {
+          "piece": "ag",
+          "probability": 0.0044033643789589405
+        },
+        {
+          "piece": "a",
+          "probability": 0.004046227782964706
+        },
+        {
+          "piece": ",",
+          "probability": 0.003976179286837578
+        },
+        {
+          "piece": "is",
+          "probability": 0.003494172589853406
+        },
+        {
+          "piece": "▁4",
+          "probability": 0.0028783727902919054
+        }
+      ],
+      "k7": [
+        {
+          "piece": "all",
+          "probability": 0.6797803640365601
+        },
+        {
+          "piece": "▁5",
+          "probability": 0.017355673015117645
+        },
+        {
+          "piece": "a",
+          "probability": 0.00975609291344881
+        },
+        {
+          "piece": ",",
+          "probability": 0.00877446960657835
+        },
+        {
+          "piece": "is",
+          "probability": 0.007097028661519289
+        },
+        {
+          "piece": "eria",
+          "probability": 0.006812611129134893
+        },
+        {
+          "piece": "ag",
+          "probability": 0.006364474538713694
+        },
+        {
+          "piece": "o",
+          "probability": 0.00626715924590826
+        }
+      ]
+    },
+    {
+      "score": 1.2879579067230225,
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "84 - 87 Lower Camden Street , 都柏林 显示地图",
+      "reference": "84 - 87 Lower Camden Street , Dublin Display map",
+      "gold_prefix": "84 - 87 Lower Camden Street ,",
+      "gold_piece": "▁Dublin",
+      "position": 8,
+      "relative_position": 0.7272727272727273,
+      "entropy_k1": 1.862767219543457,
+      "entropy_k7": 3.0653269290924072,
+      "js_k1_k7": 0.02134956419467926,
+      "k1": [
+        {
+          "piece": "▁Dublin",
+          "probability": 0.7815349102020264
+        },
+        {
+          "piece": "▁St",
+          "probability": 0.01449736300855875
+        },
+        {
+          "piece": "▁都",
+          "probability": 0.008500919677317142
+        },
+        {
+          "piece": "▁He",
+          "probability": 0.007965011522173882
+        },
+        {
+          "piece": "▁Saint",
+          "probability": 0.006488090846687555
+        },
+        {
+          "piece": "▁Tur",
+          "probability": 0.005380070302635431
+        },
+        {
+          "piece": "▁West",
+          "probability": 0.005098540335893631
+        },
+        {
+          "piece": "▁City",
+          "probability": 0.004312123637646437
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁Dublin",
+          "probability": 0.6061056852340698
+        },
+        {
+          "piece": "▁St",
+          "probability": 0.03757766634225845
+        },
+        {
+          "piece": "▁He",
+          "probability": 0.016391342505812645
+        },
+        {
+          "piece": "▁Saint",
+          "probability": 0.012856844812631607
+        },
+        {
+          "piece": "▁都",
+          "probability": 0.0096293268725276
+        },
+        {
+          "piece": "▁Map",
+          "probability": 0.009602521546185017
+        },
+        {
+          "piece": "▁West",
+          "probability": 0.009398704394698143
+        },
+        {
+          "piece": "▁City",
+          "probability": 0.009019959717988968
+        }
+      ]
+    },
+    {
+      "score": 1.1405586004257202,
+      "seed": 9403,
+      "direction": "en2zh",
+      "source": "Coffee lacking body, but not flat.Â",
+      "reference": "咖啡缺少主体,但是不平。",
+      "gold_prefix": "咖啡缺少主体,但是不",
+      "gold_piece": "平",
+      "position": 6,
+      "relative_position": 0.75,
+      "entropy_k1": 2.7029194831848145,
+      "entropy_k7": 3.7849526405334473,
+      "js_k1_k7": 0.014631349593400955,
+      "k1": [
+        {
+          "piece": "平",
+          "probability": 0.6842319965362549
+        },
+        {
+          "piece": "容易",
+          "probability": 0.010810705833137035
+        },
+        {
+          "piece": "方便",
+          "probability": 0.0072012352757155895
+        },
+        {
+          "piece": "平衡",
+          "probability": 0.005646078381687403
+        },
+        {
+          "piece": "易",
+          "probability": 0.0049658347852528095
+        },
+        {
+          "piece": "至于",
+          "probability": 0.004806701559573412
+        },
+        {
+          "piece": "明显",
+          "probability": 0.0046389722265303135
+        },
+        {
+          "piece": "便",
+          "probability": 0.00463495496660471
+        }
+      ],
+      "k7": [
+        {
+          "piece": "平",
+          "probability": 0.5294510722160339
+        },
+        {
+          "piece": "容易",
+          "probability": 0.01510078739374876
+        },
+        {
+          "piece": "方便",
+          "probability": 0.01176911685615778
+        },
+        {
+          "piece": "易",
+          "probability": 0.00832603219896555
+        },
+        {
+          "piece": "明显",
+          "probability": 0.007554084528237581
+        },
+        {
+          "piece": "稳定",
+          "probability": 0.006555886473506689
+        },
+        {
+          "piece": "至于",
+          "probability": 0.006366135086864233
+        },
+        {
+          "piece": "便",
+          "probability": 0.006256049498915672
+        }
+      ]
+    },
+    {
+      "score": 1.1394612789154053,
+      "seed": 9403,
+      "direction": "en2zh",
+      "source": "Important details of sexydoll18",
+      "reference": "_GLORIA_重要详情",
+      "gold_prefix": "_GLORIA_",
+      "gold_piece": "重要详情",
+      "position": 5,
+      "relative_position": 0.8333333333333334,
+      "entropy_k1": 1.3206145763397217,
+      "entropy_k7": 2.338040828704834,
+      "js_k1_k7": 0.030508745461702347,
+      "k1": [
+        {
+          "piece": "重要详情",
+          "probability": 0.7926095128059387
+        },
+        {
+          "piece": "B",
+          "probability": 0.027423329651355743
+        },
+        {
+          "piece": "L",
+          "probability": 0.023176003247499466
+        },
+        {
+          "piece": "N",
+          "probability": 0.01577019691467285
+        },
+        {
+          "piece": "G",
+          "probability": 0.015236752107739449
+        },
+        {
+          "piece": "S",
+          "probability": 0.012870609760284424
+        },
+        {
+          "piece": "C",
+          "probability": 0.010598307475447655
+        },
+        {
+          "piece": "K",
+          "probability": 0.007403130177408457
+        }
+      ],
+      "k7": [
+        {
+          "piece": "重要详情",
+          "probability": 0.573366641998291
+        },
+        {
+          "piece": "L",
+          "probability": 0.060867924243211746
+        },
+        {
+          "piece": "B",
+          "probability": 0.05532239377498627
+        },
+        {
+          "piece": "N",
+          "probability": 0.03386421501636505
+        },
+        {
+          "piece": "S",
+          "probability": 0.026199398562312126
+        },
+        {
+          "piece": "C",
+          "probability": 0.023236408829689026
+        },
+        {
+          "piece": "G",
+          "probability": 0.019337598234415054
+        },
+        {
+          "piece": "Y",
+          "probability": 0.012252740561962128
+        }
+      ]
+    },
+    {
+      "score": 1.117861032485962,
+      "seed": 9403,
+      "direction": "zh2en",
+      "source": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+      "reference": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+      "gold_prefix": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in",
+      "gold_piece": "▁Ma",
+      "position": 33,
+      "relative_position": 0.825,
+      "entropy_k1": 1.9211735725402832,
+      "entropy_k7": 2.9751980304718018,
+      "js_k1_k7": 0.015959134325385094,
+      "k1": [
+        {
+          "piece": "▁Ma",
+          "probability": 0.7734745144844055
+        },
+        {
+          "piece": "▁the",
+          "probability": 0.031041117385029793
+        },
+        {
+          "piece": "▁town",
+          "probability": 0.010234419256448746
+        },
+        {
+          "piece": "▁towns",
+          "probability": 0.005373599473387003
+        },
+        {
+          "piece": "▁order",
+          "probability": 0.0048149824142456055
+        },
+        {
+          "piece": "▁villages",
+          "probability": 0.004371993709355593
+        },
+        {
+          "piece": "▁Mal",
+          "probability": 0.002993718022480607
+        },
+        {
+          "piece": "▁Ha",
+          "probability": 0.00292759551666677
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁Ma",
+          "probability": 0.6178885698318481
+        },
+        {
+          "piece": "▁the",
+          "probability": 0.0616779625415802
+        },
+        {
+          "piece": "▁town",
+          "probability": 0.01777060516178608
+        },
+        {
+          "piece": "▁towns",
+          "probability": 0.009867532178759575
+        },
+        {
+          "piece": "▁villages",
+          "probability": 0.007454508449882269
+        },
+        {
+          "piece": "▁order",
+          "probability": 0.006925135850906372
+        },
+        {
+          "piece": "▁this",
+          "probability": 0.0043276469223201275
+        },
+        {
+          "piece": "▁Ha",
+          "probability": 0.004198040813207626
+        }
+      ]
+    },
+    {
+      "score": 1.0748200416564941,
+      "seed": 9402,
+      "direction": "en2zh",
+      "source": "On the other hand, as CDT 's Samuel Wade notes in a recent post , the leaked directives may simply reflect the whistle-blowers' own judgment as to which items were interesting or important enough to risk leaking.",
+      "reference": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德(Samuel Wade)在最近的一篇贴文 中所指出的那样,被披露的指令可能仅仅反映了披露者自己的判断,即哪些项目是有趣的或重要的,并值得为之冒险。",
+      "gold_prefix": "另一方面,正如\"中国数字时代\"的萨缪尔·韦德",
+      "gold_piece": "(",
+      "position": 15,
+      "relative_position": 0.25,
+      "entropy_k1": 3.784125328063965,
+      "entropy_k7": 4.791059494018555,
+      "js_k1_k7": 0.016971472650766373,
+      "k1": [
+        {
+          "piece": "笔记",
+          "probability": 0.4856933355331421
+        },
+        {
+          "piece": "的",
+          "probability": 0.038419365882873535
+        },
+        {
+          "piece": "说",
+          "probability": 0.029747601598501205
+        },
+        {
+          "piece": "在",
+          "probability": 0.019983921200037003
+        },
+        {
+          "piece": "▁",
+          "probability": 0.016721481457352638
+        },
+        {
+          "piece": "(",
+          "probability": 0.013597067445516586
+        },
+        {
+          "piece": "音",
+          "probability": 0.010987690649926662
+        },
+        {
+          "piece": "将",
+          "probability": 0.007806779816746712
+        }
+      ],
+      "k7": [
+        {
+          "piece": "笔记",
+          "probability": 0.32294759154319763
+        },
+        {
+          "piece": "的",
+          "probability": 0.05462361127138138
+        },
+        {
+          "piece": "说",
+          "probability": 0.030602624639868736
+        },
+        {
+          "piece": "在",
+          "probability": 0.024748902767896652
+        },
+        {
+          "piece": "▁",
+          "probability": 0.02268429845571518
+        },
+        {
+          "piece": "(",
+          "probability": 0.01655346155166626
+        },
+        {
+          "piece": "将",
+          "probability": 0.012693480588495731
+        },
+        {
+          "piece": "音",
+          "probability": 0.012375443242490292
+        }
+      ]
+    },
+    {
+      "score": 1.0613821744918823,
+      "seed": 9402,
+      "direction": "en2zh",
+      "source": "The Kings Lynn Knights Hill Hotel & Spa, BW Signature Collection is a lovely hotel in King's Lynn, just over four miles from the town center.",
+      "reference": "Kings Lynn Knights Hill Hotel & Spa, BW Signature Collection 是位于金斯林的一家美丽酒店,距市中心只有 4 英里多。",
+      "gold_prefix": "Kings Lynn Knights Hill Hotel & Spa, BW",
+      "gold_piece": "▁Sign",
+      "position": 12,
+      "relative_position": 0.36363636363636365,
+      "entropy_k1": 3.024076461791992,
+      "entropy_k7": 4.0076446533203125,
+      "js_k1_k7": 0.019453490152955055,
+      "k1": [
+        {
+          "piece": "▁Sign",
+          "probability": 0.6010818481445312
+        },
+        {
+          "piece": "L",
+          "probability": 0.02748154290020466
+        },
+        {
+          "piece": "B",
+          "probability": 0.019863784313201904
+        },
+        {
+          "piece": "V",
+          "probability": 0.019256027415394783
+        },
+        {
+          "piece": "N",
+          "probability": 0.012248978950083256
+        },
+        {
+          "piece": "D",
+          "probability": 0.011220192536711693
+        },
+        {
+          "piece": "W",
+          "probability": 0.010177970863878727
+        },
+        {
+          "piece": "▁B",
+          "probability": 0.008020101115107536
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁Sign",
+          "probability": 0.42447569966316223
+        },
+        {
+          "piece": "B",
+          "probability": 0.03817330673336983
+        },
+        {
+          "piece": "L",
+          "probability": 0.0321490578353405
+        },
+        {
+          "piece": "V",
+          "probability": 0.028054922819137573
+        },
+        {
+          "piece": "W",
+          "probability": 0.022341271862387657
+        },
+        {
+          "piece": "D",
+          "probability": 0.0206716600805521
+        },
+        {
+          "piece": "▁B",
+          "probability": 0.019324149936437607
+        },
+        {
+          "piece": "N",
+          "probability": 0.016674377024173737
+        }
+      ]
+    },
+    {
+      "score": 1.0604029893875122,
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "从这个时间,休息在他的职业生涯为战争服务的奎因的研究主要是逻辑虽然总是一种哲学的动机。",
+      "reference": "From this time up to the break in his career for war service Quine's research was mainly on logic although always with a philosophical motivation.",
+      "gold_prefix": "From this time up to the break in his career for war service Quine's research was mainly on logic although always with a philosophical",
+      "gold_piece": "▁motiv",
+      "position": 29,
+      "relative_position": 0.90625,
+      "entropy_k1": 3.2316997051239014,
+      "entropy_k7": 4.226695537567139,
+      "js_k1_k7": 0.01635180227458477,
+      "k1": [
+        {
+          "piece": "▁philosophy",
+          "probability": 0.41671523451805115
+        },
+        {
+          "piece": "▁philos",
+          "probability": 0.253722608089447
+        },
+        {
+          "piece": ".",
+          "probability": 0.009710900485515594
+        },
+        {
+          "piece": "▁logic",
+          "probability": 0.00922233797609806
+        },
+        {
+          "piece": "▁theory",
+          "probability": 0.007000712212175131
+        },
+        {
+          "piece": "▁idea",
+          "probability": 0.006957204546779394
+        },
+        {
+          "piece": "▁of",
+          "probability": 0.005755510646849871
+        },
+        {
+          "piece": "▁he",
+          "probability": 0.005290501285344362
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁philosophy",
+          "probability": 0.27610546350479126
+        },
+        {
+          "piece": "▁philos",
+          "probability": 0.23930469155311584
+        },
+        {
+          "piece": ".",
+          "probability": 0.020450687035918236
+        },
+        {
+          "piece": "▁logic",
+          "probability": 0.011825622990727425
+        },
+        {
+          "piece": "▁of",
+          "probability": 0.010201969183981419
+        },
+        {
+          "piece": "▁theory",
+          "probability": 0.008896134793758392
+        },
+        {
+          "piece": "▁idea",
+          "probability": 0.0086740180850029
+        },
+        {
+          "piece": "▁he",
+          "probability": 0.007155515719205141
+        }
+      ]
+    },
+    {
+      "score": 1.0436290502548218,
+      "seed": 9402,
+      "direction": "zh2en",
+      "source": "Complete instructions. 客户对服务和支持团队的平均评分: 4.9 评价数 : 3637.",
+      "reference": "Longer burn times. Average customer review for service and support: 4.9 Number of reviews : 3557.",
+      "gold_prefix": "Longer burn times. Average customer review for service and support: 4.9 Number of reviews :",
+      "gold_piece": "▁3",
+      "position": 19,
+      "relative_position": 0.8636363636363636,
+      "entropy_k1": 1.6752448081970215,
+      "entropy_k7": 2.6504292488098145,
+      "js_k1_k7": 0.017111148685216904,
+      "k1": [
+        {
+          "piece": "▁36",
+          "probability": 0.7852566838264465
+        },
+        {
+          "piece": "36",
+          "probability": 0.027991430833935738
+        },
+        {
+          "piece": "▁4.",
+          "probability": 0.014284389093518257
+        },
+        {
+          "piece": "</s>",
+          "probability": 0.010941916145384312
+        },
+        {
+          "piece": "▁37",
+          "probability": 0.009598758071660995
+        },
+        {
+          "piece": "▁48",
+          "probability": 0.0059472667053341866
+        },
+        {
+          "piece": "▁47",
+          "probability": 0.005921151489019394
+        },
+        {
+          "piece": "▁3",
+          "probability": 0.005103777162730694
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁36",
+          "probability": 0.6335201263427734
+        },
+        {
+          "piece": "▁4.",
+          "probability": 0.035127706825733185
+        },
+        {
+          "piece": "36",
+          "probability": 0.025118961930274963
+        },
+        {
+          "piece": "▁37",
+          "probability": 0.02181237004697323
+        },
+        {
+          "piece": "</s>",
+          "probability": 0.019464148208498955
+        },
+        {
+          "piece": "▁47",
+          "probability": 0.011788735166192055
+        },
+        {
+          "piece": "▁3",
+          "probability": 0.010321252048015594
+        },
+        {
+          "piece": "▁48",
+          "probability": 0.008223437704145908
+        }
+      ]
+    },
+    {
+      "score": 1.0430105924606323,
+      "seed": 9402,
+      "direction": "zh2en",
+      "source": "Complete instructions. 客户对服务和支持团队的平均评分: 4.9 评价数 : 3637.",
+      "reference": "Longer burn times. Average customer review for service and support: 4.9 Number of reviews : 3557.",
+      "gold_prefix": "Longer burn times. Average customer review for service and support: 4.9 Number of",
+      "gold_piece": "▁reviews",
+      "position": 17,
+      "relative_position": 0.7727272727272727,
+      "entropy_k1": 4.493565559387207,
+      "entropy_k7": 5.482045650482178,
+      "js_k1_k7": 0.013632616028189659,
+      "k1": [
+        {
+          "piece": "▁36",
+          "probability": 0.42432212829589844
+        },
+        {
+          "piece": "36",
+          "probability": 0.06489638984203339
+        },
+        {
+          "piece": "▁ratings",
+          "probability": 0.037848714739084244
+        },
+        {
+          "piece": "▁languages",
+          "probability": 0.006670765113085508
+        },
+        {
+          "piece": "▁reviews",
+          "probability": 0.00638571148738265
+        },
+        {
+          "piece": "▁comment",
+          "probability": 0.006121236830949783
+        },
+        {
+          "piece": "▁people",
+          "probability": 0.0054689678363502026
+        },
+        {
+          "piece": "▁the",
+          "probability": 0.005243766587227583
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁36",
+          "probability": 0.3045092523097992
+        },
+        {
+          "piece": "36",
+          "probability": 0.04830983281135559
+        },
+        {
+          "piece": "▁ratings",
+          "probability": 0.03504203259944916
+        },
+        {
+          "piece": "▁comment",
+          "probability": 0.007802682463079691
+        },
+        {
+          "piece": "▁the",
+          "probability": 0.006258352659642696
+        },
+        {
+          "piece": "▁points",
+          "probability": 0.005881382618099451
+        },
+        {
+          "piece": "▁people",
+          "probability": 0.00560257863253355
+        },
+        {
+          "piece": "▁languages",
+          "probability": 0.005554129835218191
+        }
+      ]
+    },
+    {
+      "score": 1.01016104221344,
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "审察者除主耶稣基督不作他人想,他就是现在也审核我们的生活,而当我们在 Bema 处站於他面前时他会显露出我们所行所作的真正性质。",
+      "reference": "The Examiner at the Bema The Examiner is none other than the Lord Jesus Christ who is even now examining our lives and will bring to light the true nature of our walk and works when we stand before Him at the Bema.",
+      "gold_prefix": "The Examiner at the Bema The Examiner is none other than the Lord Jesus Christ who is even now examining our",
+      "gold_piece": "▁lives",
+      "position": 27,
+      "relative_position": 0.5294117647058824,
+      "entropy_k1": 4.127941131591797,
+      "entropy_k7": 5.09622859954834,
+      "js_k1_k7": 0.010468382388353348,
+      "k1": [
+        {
+          "piece": "▁lives",
+          "probability": 0.4908498227596283
+        },
+        {
+          "piece": "▁life",
+          "probability": 0.07012693583965302
+        },
+        {
+          "piece": "s",
+          "probability": 0.013629017397761345
+        },
+        {
+          "piece": "▁Life",
+          "probability": 0.009878567419946194
+        },
+        {
+          "piece": "▁way",
+          "probability": 0.006929423660039902
+        },
+        {
+          "piece": "▁world",
+          "probability": 0.005712071433663368
+        },
+        {
+          "piece": "▁hearts",
+          "probability": 0.004814126528799534
+        },
+        {
+          "piece": "▁own",
+          "probability": 0.004058562219142914
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁lives",
+          "probability": 0.3805220425128937
+        },
+        {
+          "piece": "▁life",
+          "probability": 0.047724734991788864
+        },
+        {
+          "piece": "s",
+          "probability": 0.01768995076417923
+        },
+        {
+          "piece": "▁way",
+          "probability": 0.008164829574525356
+        },
+        {
+          "piece": "▁Life",
+          "probability": 0.007699660025537014
+        },
+        {
+          "piece": "▁world",
+          "probability": 0.006510102655738592
+        },
+        {
+          "piece": "▁sins",
+          "probability": 0.005894538480788469
+        },
+        {
+          "piece": "▁hearts",
+          "probability": 0.005893830209970474
+        }
+      ]
+    },
+    {
+      "score": 1.003022313117981,
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "重要信息 请注意,客人必须在登记入住时支付150美元的损毁押金。",
+      "reference": "Önemli bilgiler Please note that a damage deposit $150 is required upon check in.",
+      "gold_prefix": "Önemli b",
+      "gold_piece": "il",
+      "position": 6,
+      "relative_position": 0.2608695652173913,
+      "entropy_k1": 3.718041181564331,
+      "entropy_k7": 4.622461318969727,
+      "js_k1_k7": 0.02465054951608181,
+      "k1": [
+        {
+          "piece": "▁Important",
+          "probability": 0.38429078459739685
+        },
+        {
+          "piece": "▁important",
+          "probability": 0.13020756840705872
+        },
+        {
+          "piece": "is",
+          "probability": 0.028759481385350227
+        },
+        {
+          "piece": "il",
+          "probability": 0.02448089048266411
+        },
+        {
+          "piece": "ik",
+          "probability": 0.022223392501473427
+        },
+        {
+          "piece": "ib",
+          "probability": 0.01842658966779709
+        },
+        {
+          "piece": "-",
+          "probability": 0.015042518265545368
+        },
+        {
+          "piece": "rian",
+          "probability": 0.009404851123690605
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁Important",
+          "probability": 0.21724113821983337
+        },
+        {
+          "piece": "▁important",
+          "probability": 0.10967046022415161
+        },
+        {
+          "piece": "il",
+          "probability": 0.03772321343421936
+        },
+        {
+          "piece": "ik",
+          "probability": 0.03307192772626877
+        },
+        {
+          "piece": "is",
+          "probability": 0.02704872190952301
+        },
+        {
+          "piece": "rian",
+          "probability": 0.019986357539892197
+        },
+        {
+          "piece": "-",
+          "probability": 0.018821274861693382
+        },
+        {
+          "piece": "ib",
+          "probability": 0.0181665550917387
+        }
+      ]
+    },
+    {
+      "score": 0.9604513049125671,
+      "seed": 9402,
+      "direction": "zh2en",
+      "source": "84 - 87 Lower Camden Street , 都柏林 显示地图",
+      "reference": "84 - 87 Lower Camden Street , Dublin Display map",
+      "gold_prefix": "84 - 87 Lower Camden Street",
+      "gold_piece": "▁,",
+      "position": 7,
+      "relative_position": 0.6363636363636364,
+      "entropy_k1": 3.2420411109924316,
+      "entropy_k7": 4.151308059692383,
+      "js_k1_k7": 0.012796090915799141,
+      "k1": [
+        {
+          "piece": ",",
+          "probability": 0.5513808131217957
+        },
+        {
+          "piece": "▁,",
+          "probability": 0.06828083842992783
+        },
+        {
+          "piece": "▁Street",
+          "probability": 0.025832610204815865
+        },
+        {
+          "piece": "▁St",
+          "probability": 0.02106529101729393
+        },
+        {
+          "piece": "▁City",
+          "probability": 0.014733235351741314
+        },
+        {
+          "piece": "▁and",
+          "probability": 0.011119241826236248
+        },
+        {
+          "piece": "▁Main",
+          "probability": 0.008267591707408428
+        },
+        {
+          "piece": "▁Sch",
+          "probability": 0.005231020040810108
+        }
+      ],
+      "k7": [
+        {
+          "piece": ",",
+          "probability": 0.42415958642959595
+        },
+        {
+          "piece": "▁,",
+          "probability": 0.06132373586297035
+        },
+        {
+          "piece": "▁St",
+          "probability": 0.03027082234621048
+        },
+        {
+          "piece": "▁Street",
+          "probability": 0.023945176973938942
+        },
+        {
+          "piece": "▁City",
+          "probability": 0.01536584459245205
+        },
+        {
+          "piece": "▁and",
+          "probability": 0.01441565528512001
+        },
+        {
+          "piece": "▁Main",
+          "probability": 0.010431344620883465
+        },
+        {
+          "piece": "den",
+          "probability": 0.008030804805457592
+        }
+      ]
+    },
+    {
+      "score": 0.8832192420959473,
+      "seed": 9402,
+      "direction": "en2zh",
+      "source": "Human Rights Watch interviewed three Rohingya men and three boys, the youngest 16, who were taken into custody at different times and in different locations in Maungdaw township.",
+      "reference": "人权观察访问到三名罗兴亚男性和三名男童,最小的16岁,分别在貌夺镇(Maungdaw)不同地点被捕。",
+      "gold_prefix": "人权观察访问到三名罗兴",
+      "gold_piece": "亚",
+      "position": 8,
+      "relative_position": 0.21621621621621623,
+      "entropy_k1": 3.0633535385131836,
+      "entropy_k7": 3.9017486572265625,
+      "js_k1_k7": 0.011206024326384068,
+      "k1": [
+        {
+          "piece": "亚",
+          "probability": 0.6098200082778931
+        },
+        {
+          "piece": "尼亚",
+          "probability": 0.016160227358341217
+        },
+        {
+          "piece": "ya",
+          "probability": 0.013424835167825222
+        },
+        {
+          "piece": "和",
+          "probability": 0.011021831072866917
+        },
+        {
+          "piece": "逊",
+          "probability": 0.008306331932544708
+        },
+        {
+          "piece": "雅",
+          "probability": 0.007314097601920366
+        },
+        {
+          "piece": "那",
+          "probability": 0.007283165585249662
+        },
+        {
+          "piece": "男女",
+          "probability": 0.0071355015970766544
+        }
+      ],
+      "k7": [
+        {
+          "piece": "亚",
+          "probability": 0.4768274426460266
+        },
+        {
+          "piece": "尼亚",
+          "probability": 0.0210554338991642
+        },
+        {
+          "piece": "ya",
+          "probability": 0.015196599066257477
+        },
+        {
+          "piece": "和",
+          "probability": 0.01345042698085308
+        },
+        {
+          "piece": "男女",
+          "probability": 0.011980251409113407
+        },
+        {
+          "piece": "逊",
+          "probability": 0.010950637981295586
+        },
+        {
+          "piece": "里亚",
+          "probability": 0.01082141324877739
+        },
+        {
+          "piece": "三个",
+          "probability": 0.010041498579084873
+        }
+      ]
+    },
+    {
+      "score": 0.8727259635925293,
+      "seed": 9403,
+      "direction": "en2zh",
+      "source": "Soon the light was strong, and a ray shone upon her unconscious form, peering under her eyelids and waking her. `What is it, Angel?' she said, starting up. `Have they come for me?'",
+      "reference": "不久天大亮了,太阳的光线照射在苔丝没有知觉的身上,透过她的眼睑射进她的眼里,把苔丝唤醒了 。 \" 怎么啦,安琪尔 ? \" 她醒过来说 。 \"",
+      "gold_prefix": "不久天大亮了,太阳的光线照射在苔丝没有知觉的身上,透过她的眼 ⁇ 射进她的眼里,把苔丝唤醒了 。 \" 怎么啦,安琪尔 ? \"",
+      "gold_piece": "▁她",
+      "position": 45,
+      "relative_position": 0.8823529411764706,
+      "entropy_k1": 1.532090663909912,
+      "entropy_k7": 2.341446876525879,
+      "js_k1_k7": 0.015842441469430923,
+      "k1": [
+        {
+          "piece": "</s>",
+          "probability": 0.7835404872894287
+        },
+        {
+          "piece": "▁她",
+          "probability": 0.029047472402453423
+        },
+        {
+          "piece": "▁她说",
+          "probability": 0.028579138219356537
+        },
+        {
+          "piece": "▁他",
+          "probability": 0.013667766936123371
+        },
+        {
+          "piece": "▁说",
+          "probability": 0.01265454851090908
+        },
+        {
+          "piece": "▁",
+          "probability": 0.009879594668745995
+        },
+        {
+          "piece": "▁\"",
+          "probability": 0.009669694118201733
+        },
+        {
+          "piece": "▁(",
+          "probability": 0.005621444433927536
+        }
+      ],
+      "k7": [
+        {
+          "piece": "</s>",
+          "probability": 0.6278347969055176
+        },
+        {
+          "piece": "▁她说",
+          "probability": 0.057495031505823135
+        },
+        {
+          "piece": "▁她",
+          "probability": 0.05108815059065819
+        },
+        {
+          "piece": "▁\"",
+          "probability": 0.024198384955525398
+        },
+        {
+          "piece": "▁他",
+          "probability": 0.020639589056372643
+        },
+        {
+          "piece": "▁说",
+          "probability": 0.020428821444511414
+        },
+        {
+          "piece": "▁",
+          "probability": 0.015206623822450638
+        },
+        {
+          "piece": "▁我",
+          "probability": 0.008987648412585258
+        }
+      ]
+    },
+    {
+      "score": 0.8551769256591797,
+      "seed": 9403,
+      "direction": "en2zh",
+      "source": "The Kings Lynn Knights Hill Hotel & Spa, BW Signature Collection is a lovely hotel in King's Lynn, just over four miles from the town center.",
+      "reference": "Kings Lynn Knights Hill Hotel & Spa, BW Signature Collection 是位于金斯林的一家美丽酒店,距市中心只有 4 英里多。",
+      "gold_prefix": "Kings Lynn Knights",
+      "gold_piece": "▁Hill",
+      "position": 5,
+      "relative_position": 0.15151515151515152,
+      "entropy_k1": 4.086041450500488,
+      "entropy_k7": 4.7766499519348145,
+      "js_k1_k7": 0.04114210605621338,
+      "k1": [
+        {
+          "piece": "▁Hill",
+          "probability": 0.3555893003940582
+        },
+        {
+          "piece": "▁&",
+          "probability": 0.1173919215798378
+        },
+        {
+          "piece": "▁Hotel",
+          "probability": 0.039916031062603
+        },
+        {
+          "piece": "▁Inn",
+          "probability": 0.038423165678977966
+        },
+        {
+          "piece": "(",
+          "probability": 0.02127888612449169
+        },
+        {
+          "piece": "▁Kn",
+          "probability": 0.015826605260372162
+        },
+        {
+          "piece": "和",
+          "probability": 0.014888997189700603
+        },
+        {
+          "piece": "酒店的",
+          "probability": 0.012133186683058739
+        }
+      ],
+      "k7": [
+        {
+          "piece": "▁Hill",
+          "probability": 0.1651742160320282
+        },
+        {
+          "piece": "▁&",
+          "probability": 0.10898811370134354
+        },
+        {
+          "piece": "▁Hotel",
+          "probability": 0.07736533880233765
+        },
+        {
+          "piece": "▁Inn",
+          "probability": 0.0618760921061039
+        },
+        {
+          "piece": "ights",
+          "probability": 0.05413604900240898
+        },
+        {
+          "piece": "(",
+          "probability": 0.027217306196689606
+        },
+        {
+          "piece": "▁Kn",
+          "probability": 0.019437190145254135
+        },
+        {
+          "piece": "酒店的",
+          "probability": 0.017544329166412354
+        }
+      ]
+    }
+  ],
+  "free_generation": [
+    {
+      "seed": 9401,
+      "direction": "en2zh",
+      "source": "Skills: Facebook Marketing , Social Media Marketing , Social Networking , YouTube",
+      "reference": "技能: Facebook营销 , 社交媒体营销 , 社交网络 , YouTube",
+      "common_prefix_pieces": 16,
+      "outputs": {
+        "k1": "技能: Facebook营销 , 社交媒体营销 , 社交网络 , 社交网络",
+        "k3": "技能: Facebook营销 , 社交媒体营销 , 社交网络 , 社交网络",
+        "k7": "技能: Facebook营销 , 社交媒体营销 , 社交网络 , 社交网络"
+      },
+      "mean_entropy": {
+        "k1": 1.7694467939436436,
+        "k3": 1.7401937348768115,
+        "k7": 1.7243313305079937
+      },
+      "first_divergence_candidates": {
+        "k1": [],
+        "k3": [],
+        "k7": []
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "技能: Facebook营销 , 社交媒体营销 , 社交网络 , YouTube",
+      "reference": "Skills: Facebook Marketing , Social Media Marketing , Social Networking , YouTube",
+      "common_prefix_pieces": 10,
+      "outputs": {
+        "k1": "Skills: Facebook Marketing , Social Media Marketing , Social networking , YouTube",
+        "k3": "Skills: Facebook Marketing , Social Media Marketing , Social networking , YouTube",
+        "k7": "Skills: Facebook Marketing , Social Media Marketing , Social , Social Media , YouTube"
+      },
+      "mean_entropy": {
+        "k1": 1.0912638322583266,
+        "k3": 1.0307596799518381,
+        "k7": 1.3664543880149722
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": "▁networking",
+            "probability": 0.3115975856781006
+          },
+          {
+            "piece": "▁,",
+            "probability": 0.27219241857528687
+          },
+          {
+            "piece": "▁Network",
+            "probability": 0.14538763463497162
+          },
+          {
+            "piece": "▁Media",
+            "probability": 0.07028012722730637
+          },
+          {
+            "piece": "e",
+            "probability": 0.052745018154382706
+          }
+        ],
+        "k3": [
+          {
+            "piece": "▁networking",
+            "probability": 0.32028278708457947
+          },
+          {
+            "piece": "▁,",
+            "probability": 0.28372371196746826
+          },
+          {
+            "piece": "▁Network",
+            "probability": 0.14574763178825378
+          },
+          {
+            "piece": "▁Media",
+            "probability": 0.06026096269488335
+          },
+          {
+            "piece": "e",
+            "probability": 0.0435352586209774
+          }
+        ],
+        "k7": [
+          {
+            "piece": "▁,",
+            "probability": 0.36008816957473755
+          },
+          {
+            "piece": "▁networking",
+            "probability": 0.2509661912918091
+          },
+          {
+            "piece": "▁Network",
+            "probability": 0.14834879338741302
+          },
+          {
+            "piece": "▁Media",
+            "probability": 0.04907270893454552
+          },
+          {
+            "piece": "e",
+            "probability": 0.042204029858112335
+          }
+        ]
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "en2zh",
+      "source": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+      "reference": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+      "common_prefix_pieces": 3,
+      "outputs": {
+        "k1": "换句话说,如果你想要创建美容美容,那么为什么专注于焦点?",
+        "k3": "换句话说如果你想要创建美容美容,那么为什么专注于焦点?",
+        "k7": "换句话说如果你想要创建美容美容,那么为什么专注于焦点?"
+      },
+      "mean_entropy": {
+        "k1": 2.8866310957819223,
+        "k3": 2.89080850481987,
+        "k7": 2.8287699858347577
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": ",",
+            "probability": 0.3778021037578583
+          },
+          {
+            "piece": "如果你",
+            "probability": 0.35968124866485596
+          },
+          {
+            "piece": "的话",
+            "probability": 0.18125657737255096
+          },
+          {
+            "piece": "如果",
+            "probability": 0.028211256489157677
+          },
+          {
+            "piece": "▁,",
+            "probability": 0.006612811237573624
+          }
+        ],
+        "k3": [
+          {
+            "piece": "如果你",
+            "probability": 0.39801889657974243
+          },
+          {
+            "piece": ",",
+            "probability": 0.3444717526435852
+          },
+          {
+            "piece": "的话",
+            "probability": 0.1758812516927719
+          },
+          {
+            "piece": "如果",
+            "probability": 0.027864545583724976
+          },
+          {
+            "piece": "▁,",
+            "probability": 0.006579759996384382
+          }
+        ],
+        "k7": [
+          {
+            "piece": "如果你",
+            "probability": 0.40865761041641235
+          },
+          {
+            "piece": ",",
+            "probability": 0.36059847474098206
+          },
+          {
+            "piece": "的话",
+            "probability": 0.14657825231552124
+          },
+          {
+            "piece": "如果",
+            "probability": 0.02758713625371456
+          },
+          {
+            "piece": "▁,",
+            "probability": 0.006864710710942745
+          }
+        ]
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "如果你想有一个峰与您的意见,以显示, 去获得 的gravatar !",
+      "reference": "In other words, if you want to create a site about beauty tips, why not focus on makeup for the face?",
+      "common_prefix_pieces": 14,
+      "outputs": {
+        "k1": "If you want to have a peaks with your views, to see what you need to get to see.",
+        "k3": "If you want to have a peaks with your views, to see what you need to get to see.",
+        "k7": "If you want to have a peaks with your views, to see the Vvatar"
+      },
+      "mean_entropy": {
+        "k1": 2.851855634347252,
+        "k3": 2.847230246533518,
+        "k7": 3.1931233225684417
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": "▁what",
+            "probability": 0.28881725668907166
+          },
+          {
+            "piece": "▁the",
+            "probability": 0.2711586058139801
+          },
+          {
+            "piece": "▁how",
+            "probability": 0.06248459219932556
+          },
+          {
+            "piece": "▁a",
+            "probability": 0.05968562141060829
+          },
+          {
+            "piece": "▁you",
+            "probability": 0.027119392529129982
+          }
+        ],
+        "k3": [
+          {
+            "piece": "▁what",
+            "probability": 0.29617077112197876
+          },
+          {
+            "piece": "▁the",
+            "probability": 0.29164859652519226
+          },
+          {
+            "piece": "▁a",
+            "probability": 0.060999445617198944
+          },
+          {
+            "piece": "▁how",
+            "probability": 0.05187903344631195
+          },
+          {
+            "piece": "▁you",
+            "probability": 0.023261956870555878
+          }
+        ],
+        "k7": [
+          {
+            "piece": "▁the",
+            "probability": 0.3123841881752014
+          },
+          {
+            "piece": "▁what",
+            "probability": 0.25544339418411255
+          },
+          {
+            "piece": "▁a",
+            "probability": 0.06426100432872772
+          },
+          {
+            "piece": "▁how",
+            "probability": 0.05962046980857849
+          },
+          {
+            "piece": "▁you",
+            "probability": 0.025003762915730476
+          }
+        ]
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "en2zh",
+      "source": "The eyes of the Deinonychus glinted even in the dim light.",
+      "reference": "这个疑问不止一次的出现在田歌的脑海之中了。",
+      "common_prefix_pieces": 6,
+      "outputs": {
+        "k1": "眼睛的眼睛,在暗淡的眼中闪闪发光。",
+        "k3": "眼睛的眼睛,在眼里,她光顾着。",
+        "k7": "眼睛的眼睛,在眼里,她平静了下来。"
+      },
+      "mean_entropy": {
+        "k1": 4.315469616651535,
+        "k3": 5.469581643385546,
+        "k7": 5.147404162929608
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": "暗",
+            "probability": 0.04368700087070465
+          },
+          {
+            "piece": "眼里",
+            "probability": 0.040564581751823425
+          },
+          {
+            "piece": "灯光",
+            "probability": 0.03277745470404625
+          },
+          {
+            "piece": "黑暗",
+            "probability": 0.02425631508231163
+          },
+          {
+            "piece": "光",
+            "probability": 0.018750682473182678
+          }
+        ],
+        "k3": [
+          {
+            "piece": "眼里",
+            "probability": 0.04258999973535538
+          },
+          {
+            "piece": "暗",
+            "probability": 0.03903130441904068
+          },
+          {
+            "piece": "灯光",
+            "probability": 0.03228289633989334
+          },
+          {
+            "piece": "黑暗",
+            "probability": 0.025134451687335968
+          },
+          {
+            "piece": "光",
+            "probability": 0.020383812487125397
+          }
+        ],
+        "k7": [
+          {
+            "piece": "眼里",
+            "probability": 0.04293537512421608
+          },
+          {
+            "piece": "暗",
+            "probability": 0.03782089427113533
+          },
+          {
+            "piece": "灯光",
+            "probability": 0.03135767579078674
+          },
+          {
+            "piece": "黑暗",
+            "probability": 0.02185901626944542
+          },
+          {
+            "piece": "心里",
+            "probability": 0.017457613721489906
+          }
+        ]
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "这个疑问不止一次的出现在田歌的脑海之中了。",
+      "reference": "The eyes of the Deinonychus glinted even in the dim light.",
+      "common_prefix_pieces": 0,
+      "outputs": {
+        "k1": "The room was a little more than one of the most of the censors.",
+        "k3": "This is not a matter of the time of the day.",
+        "k7": "This is not a matter of the time of the day."
+      },
+      "mean_entropy": {
+        "k1": 4.674589931550953,
+        "k3": 4.6707142637326164,
+        "k7": 4.666308256296011
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": "▁The",
+            "probability": 0.1590730994939804
+          },
+          {
+            "piece": "▁This",
+            "probability": 0.1504628211259842
+          },
+          {
+            "piece": "▁It",
+            "probability": 0.03557773306965828
+          },
+          {
+            "piece": "▁I",
+            "probability": 0.03243168443441391
+          },
+          {
+            "piece": "▁In",
+            "probability": 0.025341087952256203
+          }
+        ],
+        "k3": [
+          {
+            "piece": "▁This",
+            "probability": 0.15798930823802948
+          },
+          {
+            "piece": "▁The",
+            "probability": 0.1539408266544342
+          },
+          {
+            "piece": "▁It",
+            "probability": 0.036884963512420654
+          },
+          {
+            "piece": "▁I",
+            "probability": 0.030342362821102142
+          },
+          {
+            "piece": "▁In",
+            "probability": 0.021754492074251175
+          }
+        ],
+        "k7": [
+          {
+            "piece": "▁This",
+            "probability": 0.15884587168693542
+          },
+          {
+            "piece": "▁The",
+            "probability": 0.14713360369205475
+          },
+          {
+            "piece": "▁It",
+            "probability": 0.043054502457380295
+          },
+          {
+            "piece": "▁I",
+            "probability": 0.027611885219812393
+          },
+          {
+            "piece": "▁There",
+            "probability": 0.02331153117120266
+          }
+        ]
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "en2zh",
+      "source": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+      "reference": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+      "common_prefix_pieces": 0,
+      "outputs": {
+        "k1": "工作在工作室后,在 Studio 中,他加入了SAS Center,在2006年创建了新的工作岗位。",
+        "k3": "在工作后,在工作室中包括 Studio 109,他加入了 Design Center 中的中心。",
+        "k7": "在工作后,在工作室中,他包括工作室 Studio,10个加入了日本设计中心。"
+      },
+      "mean_entropy": {
+        "k1": 4.877779858616682,
+        "k3": 4.451234364509583,
+        "k7": 5.166563803499395
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": "▁工作",
+            "probability": 0.4010189473628998
+          },
+          {
+            "piece": "▁在",
+            "probability": 0.30898746848106384
+          },
+          {
+            "piece": "▁Studio",
+            "probability": 0.13210156559944153
+          },
+          {
+            "piece": "▁经过",
+            "probability": 0.03260159119963646
+          },
+          {
+            "piece": "工作室",
+            "probability": 0.02972552925348282
+          }
+        ],
+        "k3": [
+          {
+            "piece": "▁在",
+            "probability": 0.3645435571670532
+          },
+          {
+            "piece": "▁工作",
+            "probability": 0.35684478282928467
+          },
+          {
+            "piece": "▁Studio",
+            "probability": 0.1156521663069725
+          },
+          {
+            "piece": "工作室",
+            "probability": 0.02886408381164074
+          },
+          {
+            "piece": "▁经过",
+            "probability": 0.0230844859033823
+          }
+        ],
+        "k7": [
+          {
+            "piece": "▁在",
+            "probability": 0.4563260078430176
+          },
+          {
+            "piece": "▁工作",
+            "probability": 0.3284868896007538
+          },
+          {
+            "piece": "▁Studio",
+            "probability": 0.08856234699487686
+          },
+          {
+            "piece": "▁经过",
+            "probability": 0.017031868919730186
+          },
+          {
+            "piece": "工作室",
+            "probability": 0.01673651859164238
+          }
+        ]
+      }
+    },
+    {
+      "seed": 9401,
+      "direction": "zh2en",
+      "source": "曾在IMAGE Studio 109等多家公司任职,2006年入职日本设计中心。",
+      "reference": "After working at several graphics studios including Studio 109, he joined Nippon Design Center in 2006.",
+      "common_prefix_pieces": 0,
+      "outputs": {
+        "k1": "In the same year, the company has been a number of companies in the company, and 200 companies.",
+        "k3": "He has worked in many companies in the company, as a company in 2003, 2006.",
+        "k7": "In the same time, the company has been a number of companies in the company, and in 2006."
+      },
+      "mean_entropy": {
+        "k1": 4.768405535004356,
+        "k3": 4.254167368537502,
+        "k7": 4.822900446978482
+      },
+      "first_divergence_candidates": {
+        "k1": [
+          {
+            "piece": "▁In",
+            "probability": 0.07049818336963654
+          },
+          {
+            "piece": "▁The",
+            "probability": 0.057816281914711
+          },
+          {
+            "piece": "▁He",
+            "probability": 0.057494405657052994
+          },
+          {
+            "piece": "▁Many",
+            "probability": 0.04597079008817673
+          },
+          {
+            "piece": "▁There",
+            "probability": 0.040009841322898865
+          }
+        ],
+        "k3": [
+          {
+            "piece": "▁He",
+            "probability": 0.07006645202636719
+          },
+          {
+            "piece": "▁In",
+            "probability": 0.05555678531527519
+          },
+          {
+            "piece": "▁The",
+            "probability": 0.05222423002123833
+          },
+          {
+            "piece": "▁Unlike",
+            "probability": 0.043391551822423935
+          },
+          {
+            "piece": "▁Many",
+            "probability": 0.03763820230960846
+          }
+        ],
+        "k7": [
+          {
+            "piece": "▁In",
+            "probability": 0.06492764502763748
+          },
+          {
+            "piece": "▁He",
+            "probability": 0.06318392604589462
+          },
+          {
+            "piece": "▁The",
+            "probability": 0.059095028787851334
+          },
+          {
+            "piece": "▁Unlike",
+            "probability": 0.04932990297675133
+          },
+          {
+            "piece": "▁Many",
+            "probability": 0.047441501170396805
+          }
+        ]
+      }
+    }
+  ],
+  "boundary": "Exploratory audit of existing adapters. Higher entropy or coherent top-k sets alone do not prove Bayesian reasoning or logic."
+}

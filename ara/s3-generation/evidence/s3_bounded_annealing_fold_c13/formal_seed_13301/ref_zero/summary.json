@@ -1,0 +1,418 @@
+{
+  "claim": "S3-BOUNDED-ANNEALING-FOLD-C13",
+  "scope": "matched formal route probe",
+  "arm": "ref_zero",
+  "config": {
+    "arm": "ref_zero",
+    "config_checkpoint": "ara/s3-generation/evidence/s3_pretrain_task_posterior_pipeline/pilot_seed10101/pretrain/checkpoint_best.pt",
+    "evidence_dir": "ara/s3-generation/evidence/s3_bounded_annealing_fold_c13/formal_seed_13301/ref_zero",
+    "wmt_data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "device": "cuda",
+    "seed": 13301,
+    "steps": 8000,
+    "train_rows": 100000,
+    "eval_rows": 2048,
+    "batch_size": 16,
+    "lr": 0.002,
+    "log_every": 500,
+    "generation_rows": 2048,
+    "save_checkpoint": true
+  },
+  "common_initial_base_hash": "14f3995d9c2619fe10586e6131fe53a5c49c597c9b2b8dede9819ccfc2e05cbf",
+  "stream_sha256": "2b6868f439e95a827c2bdb6d54d63b5d30d05c32e710db498fc9690960761b61",
+  "rows": {
+    "train": 100000,
+    "valid": 1010,
+    "test": 1027
+  },
+  "parameters": 34448396,
+  "initial_valid_nll": 10.381693027685149,
+  "best_valid_nll": 6.779206384734888,
+  "best_step": 7000,
+  "test_nll": 6.588490121034353,
+  "source_shuffle_delta": 1.9941980116779154,
+  "pair_break_depth_0_delta": 0.28308169418628637,
+  "runtime_identity_delta": 0.11429374914153456,
+  "generation": {
+    "evaluated_sentences": 1027,
+    "standard": {
+      "en2zh": {
+        "sentences": 525,
+        "sacrebleu": 4.8504658194881864,
+        "chrf2": 6.863140780356952
+      },
+      "zh2en": {
+        "sentences": 502,
+        "sacrebleu": 5.963969318755442,
+        "chrf2": 16.678455969910388
+      }
+    },
+    "adjacent_repetition_rate": 0.08998895841001105,
+    "nonempty_rate": 1.0,
+    "examples": [
+      {
+        "direction": "zh2en",
+        "source": "谢文网未行使或执行本使用协议任何权利或规定,不构成对前述权利或权利之放弃; 4 ) .",
+        "reference": "ENTIRE AGREEMENT The failure of us to exercise or enforce any right or provision of these Terms of Service shall not constitute a waiver of such right or provision.",
+        "generation": "You may not disclose your agree that any provision of this agreement shall not affect this website or any applicable law."
+      },
+      {
+        "direction": "en2zh",
+        "source": "The parcel in relation to the construction project at Alto de Coloane has a land description number 6150. The registered parcel owner was \"Chui Lan\" starting from 1903. In July 1991, residents in Coloane Vong Tam Seng and Vong Tak Heng, represented by lawyer Paulo dos Remédios, brought a suit of confirming their eligibility as the heirs to the court, claiming that Vong Tam Kuong, who also named \"Choi Lan\", was their grandfather and requested to inherit the title of the parcel with a description no.",
+        "reference": " ⁇ 石塘山建筑项目地段的物业标示编号为6150,自1903年起登记的业权人一直是Chui Lan。 1991年7月,路环居民黄 ⁇ 胜和黄德兴委托律师李伯乐向法院提起确认继承人资格的诉讼,声称他们是祖父Vong Tam Kuong(又名Choi Lan)的唯一继承人,要求继承标示编号6150的土地。",
+        "generation": " ⁇ 三娘笑要成份在会议上,控制了由巴黎五次里,阿特斯·阿布的全国 ⁇ 的约克·玛格丽思卡了,其土著人民的剪刀,卷一例外,该决定,该第二届有法力。"
+      },
+      {
+        "direction": "en2zh",
+        "source": "NEIL ARMSTRONG ELEMENTARY SCHO",
+        "reference": "WOODROW WILSON ELEMENTARY SCHO",
+        "generation": "教学的颜色"
+      },
+      {
+        "direction": "en2zh",
+        "source": "By using the KMI website, you consent to the data practices described in this statement.",
+        "reference": "您在使用 Gerber Technology 网站时 ,即表明您同意本声明中所述的数据管理和收集方法。",
+        "generation": "配合片此3条网站,这个谈。"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Rayrigg Road, Windermere, United Kingdom (Show map )",
+        "reference": "Rayrigg Road, 温德米尔, 英国 (显示地图 )",
+        "generation": " ⁇ 湾区"
+      },
+      {
+        "direction": "zh2en",
+        "source": "此功能用于确认已检索的港口周围以外的海图的追加。 点击图廓,显示弹出菜单。 菜单里显示其海图的图号和图名。",
+        "reference": "This function is convenient to confirm the charts other than those for the port and its approaches targeted to search and retrieve. Click the frame of a chart on the Map to show a pop-up menu. The chart number and title of the chart will be shown on the menu.",
+        "generation": "The main causes of the project Science and the number of the project Science and the number of the project Science and the number of the cathedral, the cathedral, the cathedral, the cathedral, the express written consent of the cathedral."
+      },
+      {
+        "direction": "en2zh",
+        "source": "Tungsten ring is rich of texture and has high cost-performance, which make them become a good choice for many couples to express their feelings, to consolidate the love.",
+        "reference": "女士钨钢戒指不朽不坏、富有质感以及性价比极高的特性使其成为许多情侣用以表达心意、巩固爱情的绝佳之选。",
+        "generation": " ⁇ 是 ⁇ 成的是\"自我意识\"受感染一键,一副之为\"提供之所以为切入解释,就能够了相关的事,以及无相关水为\"的\"的\"图表,提供为提供帮助。"
+      },
+      {
+        "direction": "zh2en",
+        "source": "We need to have black黑色 and white白色 and Asian亚洲 and Hispanic西班牙",
+        "reference": "We need to have black and white and Asian and Hispanic",
+        "generation": " ⁇ 学山要图书馆,  ⁇ 萝改善无icicicicicicicicicicicicicicicicicic"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Chad turned to look at her, nose to nose, “Even if this isn't the real me?” “Always.”",
+        "reference": "还得把她接来,宁愿不再和她有那种关系,也要看着她,给她幸福。",
+        "generation": "“好了,就好了,我,我逼你好了,我,就像让就好了,就像去找,我看见了,就象去 。 ”"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Click HERE 0 responses",
+        "reference": "Davec369 说 纯粹spamming拿karma 0 responses",
+        "generation": "教学"
+      },
+      {
+        "direction": "zh2en",
+        "source": "TC1313-CR3EUNTR Datasheet(数据表) 2 Page - Microchip Technology",
+        "reference": "详细搜索 TC1303B-CP1EUN Datasheet(数据表) 2 Page - Microchip Technology",
+        "generation": "详细搜索 CD400X Datasheet(数据表) 4 Page - List"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Example: \"Poor Bob. He made quads against the big full house, but he was all-in on the second bet.\"",
+        "reference": "例 : \" 可怜的鲍勃,他对大满堂四边形,但他在第二次投注 。 \"",
+        "generation": "众人 众人 众人没有取了,但他们却并没有回答刻指的经历。"
+      },
+      {
+        "direction": "zh2en",
+        "source": "阅读关于 Bodega Hotel 在你自己的语言",
+        "reference": "Read about Zephyr Hotel in your own language",
+        "generation": "BJY Bao BY"
+      },
+      {
+        "direction": "en2zh",
+        "source": "GLAMIRA Ring Carlotta",
+        "reference": "GLAMIRA 戒指 Jill",
+        "generation": " ⁇ "
+      },
+      {
+        "direction": "zh2en",
+        "source": "上奥地利州市镇列表",
+        "reference": "Municipalities in the district of Zell am See",
+        "generation": "I ever I don't watch"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Marx and Engels characterised all these tendencies as utopian socialism, while what they were advocating was something quite different - scientific socialism.",
+        "reference": "马克 思和恩格斯把所有这些主张都统称为空想社会主义,而他们自己所倡导的 则是另外一种 - 科学社会主义。",
+        "generation": "这个的在某种方式,我们被发现发现,但是他们被看似什么,但是他们也强调和工人。"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Then the two sprang together, swords clashing, and the fight was on in earnest.",
+        "reference": "薛诺的年纪和胆子都是最小的,紧紧的拉住了如云。",
+        "generation": "妻子珺梅珺梅和妻子,然后法,他将他们与他的上摆上摆上摆上摆摆摆上摆。"
+      },
+      {
+        "direction": "zh2en",
+        "source": "那你说一个,我听老公的,输了可不许赖 。 ”",
+        "reference": "The old lady laughed heartily, \"And I thought you were here to relax.\"",
+        "generation": "I don’t, I have to get him, and I don't, you want to get him."
+      },
+      {
+        "direction": "en2zh",
+        "source": "My Itinerary and Reservations",
+        "reference": "我的行程和预订",
+        "generation": "教学服务"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Where personal data is gathered on our site (e.g. name, address or e-mail), this is always done, where possible, on a voluntary basis.",
+        "reference": "数据保护 如果在我们的网页上出现需要填充个人信息的内容 , ( 例如姓名、地址或电子邮件地址 ) , 这都是在自愿的基础上进行的。",
+        "generation": "银行企业提供某些某些注册,我们的我们的合作伙伴,我们的合作伙伴或银行。"
+      },
+      {
+        "direction": "en2zh",
+        "source": "Tel Aviv metropolitan area definition v",
+        "reference": "(英文) 特拉维夫旅行指南",
+        "generation": " ⁇ 航阳航航阳航阳航阳航阳航阳航"
+      },
+      {
+        "direction": "zh2en",
+        "source": "我问你和她们都做了些什么,因为我想要和你做一样的事情,让你看看我比她们好多了。",
+        "reference": "At that I decided I'd had enough being the spectator, and remembered I wanted to do something when I'd ventured into these showers: hump Jim's ass again.",
+        "generation": "I don't tell you want to tell you want to tell you want to tell you."
+      },
+      {
+        "direction": "en2zh",
+        "source": "Airlines to Singapore",
+        "reference": "飞往 新加坡",
+        "generation": "教学教学"
+      },
+      {
+        "direction": "en2zh",
+        "source": "\"What is the matter?",
+        "reference": "什么时候还钱?",
+        "generation": "“那那是?"
+      }
+    ]
+  },
+  "closure": {
+    "mse": 2.7491538505310803e-15,
+    "max_abs": 2.7418136596679688e-06,
+    "root_rms": 0.046860743314027786
+  },
+  "final_gradient_groups": {
+    "encoder_embedding": 0.021542390201067952,
+    "communication": 0.05875643143005389,
+    "decoder": 0.3900237564071136
+  },
+  "trace": [
+    {
+      "step": 1,
+      "train_nll": 10.459749221801758,
+      "valid_nll": 10.371363309230556,
+      "grad_norm": 1.7369240522384644,
+      "gradient_groups": {
+        "encoder_embedding": 0.02966848665686942,
+        "communication": 0.03876956905018319,
+        "decoder": 1.7362380329460132
+      },
+      "seconds": 8.793083429336548
+    },
+    {
+      "step": 500,
+      "train_nll": 5.276308059692383,
+      "valid_nll": 7.523489230301219,
+      "grad_norm": 0.45320165157318115,
+      "gradient_groups": {
+        "encoder_embedding": 0.01697937308184287,
+        "communication": 0.1053219215119293,
+        "decoder": 0.44046648925645987
+      },
+      "seconds": 441.21910309791565
+    },
+    {
+      "step": 1000,
+      "train_nll": 7.2249579429626465,
+      "valid_nll": 7.376137257126419,
+      "grad_norm": 0.698655366897583,
+      "gradient_groups": {
+        "encoder_embedding": 0.028044707870702987,
+        "communication": 0.06581785428923541,
+        "decoder": 0.6949825912637223
+      },
+      "seconds": 921.1395425796509
+    },
+    {
+      "step": 1500,
+      "train_nll": 0.41610220074653625,
+      "valid_nll": 7.375301660613793,
+      "grad_norm": 0.46231213212013245,
+      "gradient_groups": {
+        "encoder_embedding": 0.020648861512580233,
+        "communication": 0.06428185293559549,
+        "decoder": 0.4573554243658578
+      },
+      "seconds": 1393.882947921753
+    },
+    {
+      "step": 2000,
+      "train_nll": 4.340668201446533,
+      "valid_nll": 7.079779737583437,
+      "grad_norm": 0.5426799654960632,
+      "gradient_groups": {
+        "encoder_embedding": 0.026226580527620138,
+        "communication": 0.06542655139762679,
+        "decoder": 0.5380827437356404
+      },
+      "seconds": 1843.1817953586578
+    },
+    {
+      "step": 2500,
+      "train_nll": 0.3956923186779022,
+      "valid_nll": 7.275832467764286,
+      "grad_norm": 0.3764953911304474,
+      "gradient_groups": {
+        "encoder_embedding": 0.01976027175677039,
+        "communication": 0.05937790347541182,
+        "decoder": 0.37125806366470826
+      },
+      "seconds": 2348.334797859192
+    },
+    {
+      "step": 3000,
+      "train_nll": 1.02280855178833,
+      "valid_nll": 7.011011080945815,
+      "grad_norm": 0.2983691692352295,
+      "gradient_groups": {
+        "encoder_embedding": 0.012070706418547643,
+        "communication": 0.06219749724537332,
+        "decoder": 0.29156462559916174
+      },
+      "seconds": 2786.5085139274597
+    },
+    {
+      "step": 3500,
+      "train_nll": 6.750557899475098,
+      "valid_nll": 7.071076280482969,
+      "grad_norm": 0.9857568144798279,
+      "gradient_groups": {
+        "encoder_embedding": 0.049355496126143934,
+        "communication": 0.10076976280688892,
+        "decoder": 0.9793497465302547
+      },
+      "seconds": 3271.1201560497284
+    },
+    {
+      "step": 4000,
+      "train_nll": 0.02681877091526985,
+      "valid_nll": 7.044046450921517,
+      "grad_norm": 0.05049062892794609,
+      "gradient_groups": {
+        "encoder_embedding": 0.0027490263896751813,
+        "communication": 0.01101701983907646,
+        "decoder": 0.049197275840527674
+      },
+      "seconds": 3737.057954311371
+    },
+    {
+      "step": 4500,
+      "train_nll": 4.524062633514404,
+      "valid_nll": 6.902471850503814,
+      "grad_norm": 0.6862801909446716,
+      "gradient_groups": {
+        "encoder_embedding": 0.030656930335481412,
+        "communication": 0.08517545767641048,
+        "decoder": 0.680283669319693
+      },
+      "seconds": 4191.499008178711
+    },
+    {
+      "step": 5000,
+      "train_nll": 0.10693659633398056,
+      "valid_nll": 7.026724926546638,
+      "grad_norm": 0.2377644032239914,
+      "gradient_groups": {
+        "encoder_embedding": 0.01034651915426595,
+        "communication": 0.03654018305555763,
+        "decoder": 0.23471190483203752
+      },
+      "seconds": 4690.155101299286
+    },
+    {
+      "step": 5500,
+      "train_nll": 0.7646533250808716,
+      "valid_nll": 6.873507534982148,
+      "grad_norm": 0.30430352687835693,
+      "gradient_groups": {
+        "encoder_embedding": 0.017318090351571124,
+        "communication": 0.05253428285423578,
+        "decoder": 0.2992337935984676
+      },
+      "seconds": 5131.494796991348
+    },
+    {
+      "step": 6000,
+      "train_nll": 6.275176048278809,
+      "valid_nll": 7.01468487454973,
+      "grad_norm": 1.167313814163208,
+      "gradient_groups": {
+        "encoder_embedding": 0.09415088811307118,
+        "communication": 0.11223395908852342,
+        "decoder": 1.1580849059394083
+      },
+      "seconds": 5625.865622520447
+    },
+    {
+      "step": 6500,
+      "train_nll": 0.19967199862003326,
+      "valid_nll": 6.890583972115175,
+      "grad_norm": 0.2522365152835846,
+      "gradient_groups": {
+        "encoder_embedding": 0.03810328614198425,
+        "communication": 0.057010594750149156,
+        "decoder": 0.242736872238657
+      },
+      "seconds": 6082.437767744064
+    },
+    {
+      "step": 7000,
+      "train_nll": 5.234736442565918,
+      "valid_nll": 6.779206384734888,
+      "grad_norm": 0.7811458706855774,
+      "gradient_groups": {
+        "encoder_embedding": 0.043596456582125485,
+        "communication": 0.10357763410983072,
+        "decoder": 0.7730199630254739
+      },
+      "seconds": 6547.851196050644
+    },
+    {
+      "step": 7500,
+      "train_nll": 0.003436301602050662,
+      "valid_nll": 6.876136990959171,
+      "grad_norm": 0.016232935711741447,
+      "gradient_groups": {
+        "encoder_embedding": 0.0009826843943232199,
+        "communication": 0.003357997944712433,
+        "decoder": 0.015851385617042007
+      },
+      "seconds": 7039.4364585876465
+    },
+    {
+      "step": 8000,
+      "train_nll": 1.0149154663085938,
+      "valid_nll": 6.786511669681372,
+      "grad_norm": 0.3950125575065613,
+      "gradient_groups": {
+        "encoder_embedding": 0.021542390201067952,
+        "communication": 0.05875643143005389,
+        "decoder": 0.3900237564071136
+      },
+      "seconds": 7482.188378572464
+    }
+  ],
+  "seconds": 7559.621067285538,
+  "finite": true
+}

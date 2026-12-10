@@ -1,0 +1,132 @@
+{
+  "claim": "S3-BOUNDED-ANNEALING-FOLD-C13",
+  "scope": "matched smoke training only",
+  "arm": "learned",
+  "config": {
+    "arm": "learned",
+    "config_checkpoint": "ara/s3-generation/evidence/s3_pretrain_task_posterior_pipeline/pilot_seed10101/pretrain/checkpoint_best.pt",
+    "evidence_dir": "ara/s3-generation/evidence/s3_bounded_annealing_fold_c13/train_smoke_seed13201/learned",
+    "wmt_data": "/home/nio/datasets/wmt_massive/train.massive.zh-en.tsv",
+    "spm_model": "/home/nio/datasets/wmt_massive/sp_bpe_massive.model",
+    "device": "cuda",
+    "seed": 13201,
+    "steps": 300,
+    "train_rows": 4096,
+    "eval_rows": 256,
+    "batch_size": 16,
+    "lr": 0.002,
+    "log_every": 50
+  },
+  "common_initial_base_hash": "0b69d4905bce60363c17834f1fa21b80554162dccfed27658bf391041a48586a",
+  "stream_sha256": "b07c7bdb9a32080c3e7083d9c6f1d714dd8f199e572c9f63c9dc1f262bfc1ea8",
+  "rows": {
+    "train": 4096,
+    "valid": 256,
+    "test": 256
+  },
+  "parameters": 34448396,
+  "initial_valid_nll": 10.616575992468631,
+  "best_valid_nll": 8.056548517400568,
+  "test_nll": 8.051133632842399,
+  "source_shuffle_delta": 0.6657260291840075,
+  "pair_break_depth_0_delta": 0.035134012928146774,
+  "runtime_identity_delta": 0.15312662573550462,
+  "generation": {
+    "token_bleu4": 0.7613334094836814,
+    "adjacent_repetition_rate": 0.05539358600583091
+  },
+  "closure": null,
+  "final_gradient_groups": {
+    "encoder_embedding": 0.2313434843602627,
+    "communication": 1.2059182447983925,
+    "decoder": 3.193872962533902
+  },
+  "trace": [
+    {
+      "step": 1,
+      "train_nll": 10.596728324890137,
+      "valid_nll": 10.410554643110796,
+      "grad_norm": 4.775867938995361,
+      "gradient_groups": {
+        "encoder_embedding": 0.1060124529207285,
+        "communication": 0.20885974463315754,
+        "decoder": 4.684853822522461
+      },
+      "seconds": 2.362567186355591
+    },
+    {
+      "step": 50,
+      "train_nll": 8.478559494018555,
+      "valid_nll": 8.37477860884233,
+      "grad_norm": 1.45218825340271,
+      "gradient_groups": {
+        "encoder_embedding": 0.09952529930608982,
+        "communication": 0.5363182507865029,
+        "decoder": 1.202320625379459
+      },
+      "seconds": 17.6281635761261
+    },
+    {
+      "step": 100,
+      "train_nll": 9.38468074798584,
+      "valid_nll": 8.45860341389974,
+      "grad_norm": 2.2906999588012695,
+      "gradient_groups": {
+        "encoder_embedding": 0.09633247081825994,
+        "communication": 0.5861619353854978,
+        "decoder": 2.155833201897224
+      },
+      "seconds": 50.48623275756836
+    },
+    {
+      "step": 150,
+      "train_nll": 7.674784183502197,
+      "valid_nll": 8.056548517400568,
+      "grad_norm": 0.8173971772193909,
+      "gradient_groups": {
+        "encoder_embedding": 0.04100756055024493,
+        "communication": 0.22617397266456568,
+        "decoder": 0.7710540717712119
+      },
+      "seconds": 75.8714816570282
+    },
+    {
+      "step": 200,
+      "train_nll": 7.707963943481445,
+      "valid_nll": 8.459235243363814,
+      "grad_norm": 1.9210023880004883,
+      "gradient_groups": {
+        "encoder_embedding": 0.11238403834104332,
+        "communication": 0.6714913788195674,
+        "decoder": 1.7757933435994382
+      },
+      "seconds": 105.75218415260315
+    },
+    {
+      "step": 250,
+      "train_nll": 8.22884750366211,
+      "valid_nll": 8.095054626464844,
+      "grad_norm": 0.8265239596366882,
+      "gradient_groups": {
+        "encoder_embedding": 0.034622579062174155,
+        "communication": 0.1322476266917241,
+        "decoder": 0.8103324732190307
+      },
+      "seconds": 135.5682291984558
+    },
+    {
+      "step": 300,
+      "train_nll": 4.0599684715271,
+      "valid_nll": 8.678010605320786,
+      "grad_norm": 3.4220163822174072,
+      "gradient_groups": {
+        "encoder_embedding": 0.2313434843602627,
+        "communication": 1.2059182447983925,
+        "decoder": 3.193872962533902
+      },
+      "seconds": 160.67772126197815
+    }
+  ],
+  "seconds": 170.3077495098114,
+  "finite": true
+}

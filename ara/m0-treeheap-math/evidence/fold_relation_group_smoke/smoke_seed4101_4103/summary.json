@@ -1,0 +1,1069 @@
+{
+  "claim_scope": "mechanism smoke only",
+  "question": "Does explicit bilinear interaction improve recursive FOLD relation closure?",
+  "device": "cuda",
+  "torch_version": "2.12.0+cu130",
+  "python_version": "3.10.12",
+  "config": {
+    "output_dir": "ara/m0-treeheap-math/evidence/fold_relation_group_smoke/smoke_seed4101_4103",
+    "device": "cuda",
+    "dim": 24,
+    "steps": 2500,
+    "batch_size": 256,
+    "lr": 0.003,
+    "eval_samples": 4096,
+    "log_every": 250,
+    "seeds": [
+      4101,
+      4102,
+      4103
+    ]
+  },
+  "group": {
+    "name": "S3",
+    "elements": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        1,
+        0,
+        4,
+        5,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        0,
+        1,
+        5,
+        4
+      ],
+      [
+        3,
+        2,
+        5,
+        4,
+        0,
+        1
+      ],
+      [
+        4,
+        5,
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    ]
+  },
+  "parameter_count_spread_fraction": 0.008830022075055188,
+  "aggregate": {
+    "lifting": {
+      "parameters": 2718,
+      "mean_accuracy": {
+        "2": 1.0,
+        "4": 0.7494855967078188,
+        "8": 0.183349609375,
+        "16": 0.16666666666666666
+      },
+      "mean_swap_both_correct": 1.0,
+      "mean_rebracket_agreement": 0.22428385416666666
+    },
+    "mlp": {
+      "parameters": 2702,
+      "mean_accuracy": {
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0,
+        "16": 0.9864095052083334
+      },
+      "mean_swap_both_correct": 1.0,
+      "mean_rebracket_agreement": 0.22452799479166666
+    },
+    "bilinear": {
+      "parameters": 2694,
+      "mean_accuracy": {
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.9983723958333334,
+        "16": 0.9734700520833334
+      },
+      "mean_swap_both_correct": 1.0,
+      "mean_rebracket_agreement": 0.262451171875,
+      "mean_ablation_accuracy": {
+        "2": 0.1574074074074074,
+        "4": 0.17001028806584362,
+        "8": 0.16682942708333334,
+        "16": 0.16145833333333334
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "lifting",
+      "seed": 4101,
+      "parameters": 2718,
+      "initial_state_sha256": "d37673c644857d807585175339845272e82065bbc51f52bbceed9538ae45edd5",
+      "final_state_sha256": "bc3b8c40755930b05d2d1bf6125616205111f86918dafca73ae44ddbe8a8bf9d",
+      "elapsed_sec": 7.658550500869751,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8629478216171265,
+          "batch_accuracy": 0.19140625
+        },
+        {
+          "step": 250,
+          "loss": 1.799417495727539,
+          "batch_accuracy": 0.171875
+        },
+        {
+          "step": 500,
+          "loss": 1.6061471700668335,
+          "batch_accuracy": 0.26171875
+        },
+        {
+          "step": 750,
+          "loss": 1.431257724761963,
+          "batch_accuracy": 0.29296875
+        },
+        {
+          "step": 1000,
+          "loss": 1.2593660354614258,
+          "batch_accuracy": 0.41796875
+        },
+        {
+          "step": 1250,
+          "loss": 1.0663493871688843,
+          "batch_accuracy": 0.50390625
+        },
+        {
+          "step": 1500,
+          "loss": 1.0113266706466675,
+          "batch_accuracy": 0.54296875
+        },
+        {
+          "step": 1750,
+          "loss": 0.9311035871505737,
+          "batch_accuracy": 0.59375
+        },
+        {
+          "step": 2000,
+          "loss": 0.810748815536499,
+          "batch_accuracy": 0.63671875
+        },
+        {
+          "step": 2250,
+          "loss": 0.7592270374298096,
+          "batch_accuracy": 0.67578125
+        },
+        {
+          "step": 2500,
+          "loss": 0.5957256555557251,
+          "batch_accuracy": 0.7734375
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.017232689592573378,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.6337407665488161,
+          "accuracy": 0.7430555555555556,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 3.1692434549331665,
+          "accuracy": 0.18115234375,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 3.80720591545105,
+          "accuracy": 0.166015625,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.30859375,
+        "balanced_accuracy": 0.1826171875,
+        "left_accuracy": 0.17138671875
+      },
+      "relation_ablation": null
+    },
+    {
+      "arm": "mlp",
+      "seed": 4101,
+      "parameters": 2702,
+      "initial_state_sha256": "28358e237f113a2d6ca7a979313e0acdedefa740fa113d51296ac519162899ab",
+      "final_state_sha256": "7c64b023a96db87a85cdd3d978538b6c62cdc8c0b9ff56c185eb485e87597b9d",
+      "elapsed_sec": 4.226466417312622,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8560456037521362,
+          "batch_accuracy": 0.15234375
+        },
+        {
+          "step": 250,
+          "loss": 0.010689583607017994,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 500,
+          "loss": 0.003345199627801776,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 750,
+          "loss": 0.0017284795176237822,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1000,
+          "loss": 0.001071940758265555,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1250,
+          "loss": 0.0007369654485955834,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1500,
+          "loss": 0.0005275666480883956,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1750,
+          "loss": 0.00039987752097658813,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2000,
+          "loss": 0.00031466392101719975,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2250,
+          "loss": 0.00024881516583263874,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2500,
+          "loss": 0.00020162653527222574,
+          "batch_accuracy": 1.0
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.0001223241625767615,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.00019941869605746534,
+          "accuracy": 1.0,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 0.0003902943280991167,
+          "accuracy": 1.0,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 0.002378054050495848,
+          "accuracy": 0.999755859375,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.24267578125,
+        "balanced_accuracy": 1.0,
+        "left_accuracy": 0.24267578125
+      },
+      "relation_ablation": null
+    },
+    {
+      "arm": "bilinear",
+      "seed": 4101,
+      "parameters": 2694,
+      "initial_state_sha256": "2269bafa9b1b947e3b66cb9852dc61fedb6483d8babb2c4a05dbdd17f670371b",
+      "final_state_sha256": "205fc79e097398867114ea6562ab6f5892349c2f43b358ac995ea7ee96764701",
+      "elapsed_sec": 4.894205093383789,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8469970226287842,
+          "batch_accuracy": 0.2109375
+        },
+        {
+          "step": 250,
+          "loss": 0.011155162937939167,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 500,
+          "loss": 0.003444946138188243,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 750,
+          "loss": 0.001756948884576559,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1000,
+          "loss": 0.0010578945511952043,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1250,
+          "loss": 0.0007187658920884132,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1500,
+          "loss": 0.0005194403929635882,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1750,
+          "loss": 0.0003891878586728126,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2000,
+          "loss": 0.0003043417236767709,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2250,
+          "loss": 0.00023690095986239612,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2500,
+          "loss": 0.00019066405366174877,
+          "batch_accuracy": 1.0
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.00011198090699811776,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.0001883732016991686,
+          "accuracy": 1.0,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 0.00024801992549328133,
+          "accuracy": 1.0,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 0.00035721415042644367,
+          "accuracy": 1.0,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.174072265625,
+        "balanced_accuracy": 1.0,
+        "left_accuracy": 0.174072265625
+      },
+      "relation_ablation": {
+        "2": {
+          "nll": 4.593783908420139,
+          "accuracy": 0.19444444444444445,
+          "samples": 36
+        },
+        "4": {
+          "nll": 3.1669629885826582,
+          "accuracy": 0.17515432098765432,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 2.9461851119995117,
+          "accuracy": 0.1650390625,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 2.8496033549308777,
+          "accuracy": 0.165771484375,
+          "samples": 4096
+        }
+      }
+    },
+    {
+      "arm": "lifting",
+      "seed": 4102,
+      "parameters": 2718,
+      "initial_state_sha256": "184f3224d9a2fc4d0d180905601d6d2c4f8723c28d284be0b54d25943ce3ee82",
+      "final_state_sha256": "4b3cf8c186221f7dcb380d7ca26d0d6222da904071dac71a911f5b609bd159b4",
+      "elapsed_sec": 6.774134635925293,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8834333419799805,
+          "batch_accuracy": 0.12890625
+        },
+        {
+          "step": 250,
+          "loss": 1.7908802032470703,
+          "batch_accuracy": 0.19921875
+        },
+        {
+          "step": 500,
+          "loss": 1.576298713684082,
+          "batch_accuracy": 0.32421875
+        },
+        {
+          "step": 750,
+          "loss": 1.4258432388305664,
+          "batch_accuracy": 0.3203125
+        },
+        {
+          "step": 1000,
+          "loss": 1.2305129766464233,
+          "batch_accuracy": 0.40625
+        },
+        {
+          "step": 1250,
+          "loss": 1.2379951477050781,
+          "batch_accuracy": 0.3828125
+        },
+        {
+          "step": 1500,
+          "loss": 1.0802559852600098,
+          "batch_accuracy": 0.48046875
+        },
+        {
+          "step": 1750,
+          "loss": 1.08539617061615,
+          "batch_accuracy": 0.453125
+        },
+        {
+          "step": 2000,
+          "loss": 0.9841334819793701,
+          "batch_accuracy": 0.55859375
+        },
+        {
+          "step": 2250,
+          "loss": 0.9103349447250366,
+          "batch_accuracy": 0.640625
+        },
+        {
+          "step": 2500,
+          "loss": 0.7124706506729126,
+          "batch_accuracy": 0.73046875
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.024710804224014282,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.7228239082995757,
+          "accuracy": 0.7222222222222222,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 2.67609840631485,
+          "accuracy": 0.176025390625,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 2.8898386359214783,
+          "accuracy": 0.1669921875,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.19775390625,
+        "balanced_accuracy": 0.1875,
+        "left_accuracy": 0.175537109375
+      },
+      "relation_ablation": null
+    },
+    {
+      "arm": "mlp",
+      "seed": 4102,
+      "parameters": 2702,
+      "initial_state_sha256": "c986f9629385abb495c3d0a4ccbfa2a0c60d31c48cdb42046368b26c260e5717",
+      "final_state_sha256": "360ba167e07ae7ca0ef5215564029747cbefc0dd75dc215966bc7989af323da5",
+      "elapsed_sec": 4.0675318241119385,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.9467799663543701,
+          "batch_accuracy": 0.07421875
+        },
+        {
+          "step": 250,
+          "loss": 0.015141898766160011,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 500,
+          "loss": 0.0037839687429368496,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 750,
+          "loss": 0.001908269478008151,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1000,
+          "loss": 0.0011569627095013857,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1250,
+          "loss": 0.0007809220114722848,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1500,
+          "loss": 0.0005468889139592648,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1750,
+          "loss": 0.0004050802963320166,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2000,
+          "loss": 0.0003084064519498497,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2250,
+          "loss": 0.00023800117196515203,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2500,
+          "loss": 0.0001836573937907815,
+          "batch_accuracy": 1.0
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.0001409150944608781,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.00019046234219898412,
+          "accuracy": 1.0,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 0.0004722301964648068,
+          "accuracy": 1.0,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 0.02668378548696637,
+          "accuracy": 0.992431640625,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.179443359375,
+        "balanced_accuracy": 1.0,
+        "left_accuracy": 0.179443359375
+      },
+      "relation_ablation": null
+    },
+    {
+      "arm": "bilinear",
+      "seed": 4102,
+      "parameters": 2694,
+      "initial_state_sha256": "dad11680c8e935f40eeae9531d2e568c61a50fc6ba8ab8d8a6a2337afb8c09d6",
+      "final_state_sha256": "6efc598d0d9bb15e3860dd490bab9ecd39c7ecea0c1d8217c2dfdc53623b8cc4",
+      "elapsed_sec": 8.375093460083008,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8320977687835693,
+          "batch_accuracy": 0.16015625
+        },
+        {
+          "step": 250,
+          "loss": 0.015192778781056404,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 500,
+          "loss": 0.0042784325778484344,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 750,
+          "loss": 0.0020439615473151207,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1000,
+          "loss": 0.0012191204586997628,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1250,
+          "loss": 0.0008122100261971354,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1500,
+          "loss": 0.0005911463522352278,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1750,
+          "loss": 0.00043434184044599533,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2000,
+          "loss": 0.0003276749630458653,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2250,
+          "loss": 0.00025244822609238327,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2500,
+          "loss": 0.00021247364929877222,
+          "batch_accuracy": 1.0
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.0001550360531028774,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.00020984923582018157,
+          "accuracy": 1.0,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 0.01219153800047934,
+          "accuracy": 0.9951171875,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 0.250307559967041,
+          "accuracy": 0.92822265625,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.27001953125,
+        "balanced_accuracy": 0.99609375,
+        "left_accuracy": 0.269775390625
+      },
+      "relation_ablation": {
+        "2": {
+          "nll": 4.144279056125217,
+          "accuracy": 0.1388888888888889,
+          "samples": 36
+        },
+        "4": {
+          "nll": 3.091555936836902,
+          "accuracy": 0.16358024691358025,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 2.8831997513771057,
+          "accuracy": 0.17041015625,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 3.04559189081192,
+          "accuracy": 0.155029296875,
+          "samples": 4096
+        }
+      }
+    },
+    {
+      "arm": "lifting",
+      "seed": 4103,
+      "parameters": 2718,
+      "initial_state_sha256": "48e50f20d9ab2967751dff2f56b6110daa51e9ce7d28f67edc3398e5c146ad5a",
+      "final_state_sha256": "dc97971e5bbb8522ae7382e2db564bf38452ffe4288eb02ade95c97c01d97eae",
+      "elapsed_sec": 4.323982238769531,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.836655616760254,
+          "batch_accuracy": 0.0859375
+        },
+        {
+          "step": 250,
+          "loss": 1.8441225290298462,
+          "batch_accuracy": 0.1796875
+        },
+        {
+          "step": 500,
+          "loss": 1.5657570362091064,
+          "batch_accuracy": 0.28125
+        },
+        {
+          "step": 750,
+          "loss": 1.2359046936035156,
+          "batch_accuracy": 0.4296875
+        },
+        {
+          "step": 1000,
+          "loss": 1.2677782773971558,
+          "batch_accuracy": 0.3671875
+        },
+        {
+          "step": 1250,
+          "loss": 1.0425325632095337,
+          "batch_accuracy": 0.5078125
+        },
+        {
+          "step": 1500,
+          "loss": 1.0052192211151123,
+          "batch_accuracy": 0.53515625
+        },
+        {
+          "step": 1750,
+          "loss": 0.8266940116882324,
+          "batch_accuracy": 0.66015625
+        },
+        {
+          "step": 2000,
+          "loss": 0.6929895877838135,
+          "batch_accuracy": 0.734375
+        },
+        {
+          "step": 2250,
+          "loss": 0.6533185243606567,
+          "batch_accuracy": 0.765625
+        },
+        {
+          "step": 2500,
+          "loss": 0.652745246887207,
+          "batch_accuracy": 0.734375
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.022227042251163058,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.5905313020871009,
+          "accuracy": 0.783179012345679,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 2.9193379878997803,
+          "accuracy": 0.19287109375,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 2.986833333969116,
+          "accuracy": 0.1669921875,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.16650390625,
+        "balanced_accuracy": 0.185546875,
+        "left_accuracy": 0.169921875
+      },
+      "relation_ablation": null
+    },
+    {
+      "arm": "mlp",
+      "seed": 4103,
+      "parameters": 2702,
+      "initial_state_sha256": "f93ee8306c24184b5277f1db774305c33be8a59d4f1f928e2115c332073815fe",
+      "final_state_sha256": "453b9b37be674b1a60b7a06fe94b14dca0ffe3a94dddaaeb70e2c47ca1199379",
+      "elapsed_sec": 4.073962450027466,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8409898281097412,
+          "batch_accuracy": 0.19140625
+        },
+        {
+          "step": 250,
+          "loss": 0.016075804829597473,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 500,
+          "loss": 0.004163299687206745,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 750,
+          "loss": 0.001976898405700922,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1000,
+          "loss": 0.001142566790804267,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1250,
+          "loss": 0.0007272216025739908,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1500,
+          "loss": 0.0005195707781240344,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1750,
+          "loss": 0.0003817205724772066,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2000,
+          "loss": 0.00028707351884804666,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2250,
+          "loss": 0.00022151661687530577,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2500,
+          "loss": 0.0001663795264903456,
+          "batch_accuracy": 1.0
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.00012492013370825184,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.000171972743385,
+          "accuracy": 1.0,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 0.002422244695480913,
+          "accuracy": 1.0,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 0.11948743090033531,
+          "accuracy": 0.967041015625,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.25146484375,
+        "balanced_accuracy": 0.999267578125,
+        "left_accuracy": 0.25146484375
+      },
+      "relation_ablation": null
+    },
+    {
+      "arm": "bilinear",
+      "seed": 4103,
+      "parameters": 2694,
+      "initial_state_sha256": "727c17e8c099bb125e7aab0f09c5bfcf169338fe999055eb1287b78effda99f9",
+      "final_state_sha256": "a15ec28caf8f26a0c386275ba9d85a11258a47b4491c9f302c8006b85c5400ee",
+      "elapsed_sec": 7.941391468048096,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 1.8076881170272827,
+          "batch_accuracy": 0.09765625
+        },
+        {
+          "step": 250,
+          "loss": 0.013385352678596973,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 500,
+          "loss": 0.003591363551095128,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 750,
+          "loss": 0.0017968881875276566,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1000,
+          "loss": 0.0010939978528767824,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1250,
+          "loss": 0.0007546758861280978,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1500,
+          "loss": 0.000526043470017612,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 1750,
+          "loss": 0.0003948553930968046,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2000,
+          "loss": 0.00030137054272927344,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2250,
+          "loss": 0.00024116910935845226,
+          "batch_accuracy": 1.0
+        },
+        {
+          "step": 2500,
+          "loss": 0.00019321709987707436,
+          "batch_accuracy": 1.0
+        }
+      ],
+      "evaluation": {
+        "2": {
+          "nll": 0.00017952594336950115,
+          "accuracy": 1.0,
+          "samples": 36
+        },
+        "4": {
+          "nll": 0.00019547100937752812,
+          "accuracy": 1.0,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 0.0005175158294150606,
+          "accuracy": 1.0,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 0.020692956168204546,
+          "accuracy": 0.9921875,
+          "samples": 4096
+        }
+      },
+      "diagnostics": {
+        "noncommuting_pairs": 18,
+        "swap_both_correct": 1.0,
+        "rebracket_prediction_agreement": 0.34326171875,
+        "balanced_accuracy": 1.0,
+        "left_accuracy": 0.34326171875
+      },
+      "relation_ablation": {
+        "2": {
+          "nll": 5.049561394585504,
+          "accuracy": 0.1388888888888889,
+          "samples": 36
+        },
+        "4": {
+          "nll": 3.520277800383391,
+          "accuracy": 0.1712962962962963,
+          "samples": 1296
+        },
+        "8": {
+          "nll": 3.0502650141716003,
+          "accuracy": 0.1650390625,
+          "samples": 4096
+        },
+        "16": {
+          "nll": 2.881021022796631,
+          "accuracy": 0.16357421875,
+          "samples": 4096
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "claim": "S1-PAIR-RELATION-BACKGROUND-P03-C01",
+  "boundary": "Fixed-rule online relation-background formation; dependency labels are sealed audit only. No decoder or generation claim.",
+  "config": {
+    "evidence_dir": "ara/s1-echo/evidence/s1_pair_relation_background_fall_p03/smoke_seed20260926",
+    "corpus": "/home/nio/datasets/nio/releases/NioText-ZH-Integrity-2985K-v1/data.jsonl",
+    "spacy_model": "zh_core_web_sm",
+    "build_records": 500,
+    "eval_records": 100,
+    "test_mod": 20,
+    "max_chars": 1000,
+    "target_budget": 512,
+    "context_budget": 128,
+    "context_window": 3,
+    "pair_distance": 3,
+    "max_build_pairs": 20000,
+    "max_eval_pairs": 10000,
+    "leaves": 32,
+    "seed_tokens": 64,
+    "split_iters": 4,
+    "alpha": 0.05,
+    "channel_alpha": 0.0001,
+    "residual_clip": 8.0,
+    "beta": 8.0,
+    "min_label_count": 10,
+    "seed": 20260926
+  },
+  "material": {
+    "dataset_release_root_sha256": "75caafdc24058eb96a957fd680b41789843eb3726e4febb4a110b7c96b38be29",
+    "corpus_size_bytes": 5147059454,
+    "spacy_version": "3.8.14",
+    "spacy_model": "zh_core_web_sm",
+    "vocabulary": {
+      "records": 500,
+      "tokens": 203535,
+      "unique_tokens": 29409,
+      "top_tokens": [
+        [
+          "，",
+          14918
+        ],
+        [
+          "的",
+          8695
+        ],
+        [
+          "。",
+          5809
+        ],
+        [
+          "、",
+          3284
+        ],
+        [
+          "了",
+          1955
+        ],
+        [
+          "在",
+          1886
+        ],
+        [
+          "是",
+          1803
+        ],
+        [
+          "“",
+          1568
+        ],
+        [
+          "”",
+          1543
+        ],
+        [
+          "一",
+          1197
+        ],
+        [
+          "和",
+          1172
+        ],
+        [
+          "有",
+          984
+        ],
+        [
+          "不",
+          953
+        ],
+        [
+          "：",
+          874
+        ],
+        [
+          "也",
+          750
+        ],
+        [
+          "就",
+          632
+        ],
+        [
+          "为",
+          611
+        ],
+        [
+          "我",
+          591
+        ],
+        [
+          "与",
+          566
+        ],
+        [
+          ".",
+          562
+        ]
+      ]
+    },
+    "targets": 512,
+    "contexts": 128,
+    "build_pair_occurrences": 20000,
+    "build_pair_types": 10028,
+    "eval_pair_occurrences": 10000,
+    "eval_parsed_records": 34
+  },
+  "background": {
+    "initial_reconstruction_ce": 5.393925338595907,
+    "final_reconstruction_ce": 5.342785193468488,
+    "root_js_drift": 0.020254849102023048,
+    "mean_leaf_prototype_js_drift": 0.0798696036060835,
+    "hard_route_change_rate": 0.8979,
+    "leaf_used": 17,
+    "leaf_utilization": 0.53125,
+    "occupancy_entropy": 0.4972006887200518,
+    "root_mass": 20000.0
+  },
+  "syntax_audit": {
+    "initial": {
+      "rows": 1223,
+      "labels": {
+        "L:advmod": 163,
+        "L:amod": 23,
+        "L:aux": 29,
+        "L:case": 64,
+        "L:cc": 18,
+        "L:compound": 81,
+        "L:cop": 14,
+        "L:dep": 42,
+        "L:det": 28,
+        "L:discourse": 11,
+        "L:neg": 21,
+        "L:nmod": 36,
+        "L:nsubj": 56,
+        "L:nummod": 12,
+        "L:punct": 71,
+        "L:xcomp": 20,
+        "R:advmod": 14,
+        "R:aux": 48,
+        "R:case": 109,
+        "R:ccomp": 18,
+        "R:conj": 15,
+        "R:dep": 44,
+        "R:dobj": 48,
+        "R:mark": 119,
+        "R:punct": 119
+      },
+      "nmi": 0.13391231678322904,
+      "purity": 0.2019623875715454
+    },
+    "final": {
+      "rows": 1223,
+      "labels": {
+        "L:advmod": 163,
+        "L:amod": 23,
+        "L:aux": 29,
+        "L:case": 64,
+        "L:cc": 18,
+        "L:compound": 81,
+        "L:cop": 14,
+        "L:dep": 42,
+        "L:det": 28,
+        "L:discourse": 11,
+        "L:neg": 21,
+        "L:nmod": 36,
+        "L:nsubj": 56,
+        "L:nummod": 12,
+        "L:punct": 71,
+        "L:xcomp": 20,
+        "R:advmod": 14,
+        "R:aux": 48,
+        "R:case": 109,
+        "R:ccomp": 18,
+        "R:conj": 15,
+        "R:dep": 44,
+        "R:dobj": 48,
+        "R:mark": 119,
+        "R:punct": 119
+      },
+      "nmi": 0.1372310946059142,
+      "purity": 0.19787408013082583
+    },
+    "unseen_exact_pair_final": {
+      "rows": 657,
+      "labels": {
+        "L:advmod": 105,
+        "L:amod": 18,
+        "L:aux": 22,
+        "L:case": 42,
+        "L:cc": 14,
+        "L:compound": 58,
+        "L:dep": 33,
+        "L:det": 26,
+        "L:neg": 11,
+        "L:nmod": 30,
+        "L:nsubj": 46,
+        "L:nummod": 10,
+        "L:punct": 22,
+        "L:xcomp": 13,
+        "R:advmod": 11,
+        "R:aux": 11,
+        "R:case": 34,
+        "R:ccomp": 17,
+        "R:conj": 15,
+        "R:dep": 21,
+        "R:dobj": 38,
+        "R:mark": 28,
+        "R:punct": 32
+      },
+      "nmi": 0.15797466797450996,
+      "purity": 0.2161339421613394
+    },
+    "controls": {
+      "random": {
+        "nmi": 0.1037783134072812,
+        "purity": 0.1651676206050695
+      },
+      "pair_hash": {
+        "nmi": 0.14729761915184367,
+        "purity": 0.19787408013082583
+      },
+      "left_hash": {
+        "nmi": 0.2693348156274993,
+        "purity": 0.2902698282910875
+      },
+      "right_hash": {
+        "nmi": 0.30386348072325176,
+        "purity": 0.3589533932951758
+      },
+      "frequency": {
+        "nmi": 0.1744368596681693,
+        "purity": 0.21259198691741618
+      }
+    }
+  },
+  "gates": {
+    "mechanism": {
+      "finite": true,
+      "all_requested_updates": true,
+      "leaf_utilization_ge_0_50": true,
+      "frozen_reread_exact": true
+    },
+    "relation": {
+      "enough_labeled_rows": true,
+      "final_nmi_gt_initial": true,
+      "final_nmi_gt_all_controls": false
+    }
+  },
+  "mechanism_supported": true,
+  "relation_supported": false,
+  "elapsed_seconds": 105.82815670967102
+}

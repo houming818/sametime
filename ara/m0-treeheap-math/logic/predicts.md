@@ -1,5 +1,61 @@
 # M0 Predict Registry
 
+## P-BASE01: Centered log-evidence leaf base
+
+### Question
+
+Before changing recursive FOLD, can the induction base be made explicit: a leaf
+state whose legal domain, identity, inverse, composition and Decoder readout are
+known rather than left implicit in a random embedding?
+
+### Definition
+
+Fix a strictly positive prior `pi` over `K` candidates. Encode a strictly
+positive probability vector `p` as centered evidence:
+
+```text
+eta(p; pi) = center(log(p) - log(pi))
+center(x) = x - mean(x)
+H0 = {eta in R^K : sum(eta) = 0}
+```
+
+Decode and compose with:
+
+```text
+Decode(eta) = softmax(log(pi) + eta)
+eta1 (+) eta2 = eta1 + eta2
+NormalizeProbability(p1, p2) = Normalize(p1 * p2 / pi)
+```
+
+The zero vector is no evidence beyond the prior. The inverse is `-eta`.
+
+### Registered smoke
+
+Use deterministic float64 random positive priors and probability vectors, plus
+a finite `32 x 32` trainable evidence table. Check:
+
+```text
+E0 all values finite
+E1 Decode(eta(p; pi)) recovers p with max error <= 1e-10
+E2 eta1 + eta2 remains centered within 1e-10
+E3 identity error <= 1e-12
+E4 inverse error <= 1e-12
+E5 associativity error <= 1e-12
+E6 decoded addition agrees with Normalize(p1 * p2 / pi) within 1e-10
+E7 simultaneous candidate permutation is equivariant within 1e-10
+E8 zero-probability inputs are rejected rather than silently clipped
+E9 the evidence table reaches echo top-1 accuracy 1.0 and NLL < 0.05
+```
+
+### Boundary
+
+Passing establishes only a synthetic induction base and an exact probability
+interpretation. It does not show that words are atomic meanings, that natural
+language observations are conditionally independent, that the current
+TreeHeap embedding already uses these coordinates, or that a recursive FOLD
+preserves them. F20 already showed that the frozen production protocol cannot
+be interpreted as effective Bayesian evidence annealing.
+
 ## P-MATH01: Minimal TreeHeap algebra
 
 ### Predict
